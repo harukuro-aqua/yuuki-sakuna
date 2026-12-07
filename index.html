@@ -113,6 +113,15 @@
       -ms-overflow-style: none;
       scrollbar-width: none;
     }
+
+    /* 誕生日カウントダウン終盤のやわらかい光彩演出 */
+    @keyframes softPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(205, 135, 185, 0.25); }
+      50% { box-shadow: 0 0 24px 2px rgba(205, 135, 185, 0.38); }
+    }
+    .birthday-glow {
+      animation: softPulse 2.6s ease-in-out infinite;
+    }
   </style>
 </head>
 <body class="antialiased selection:bg-[#cd87b9] selection:text-white">
@@ -123,7 +132,7 @@
     <!-- =========================================================
          ヘッダーセクション（推し・制作物まとめが主役）
          ========================================================= -->
-    <header class="relative rounded-3xl p-6 sm:p-8 mb-7 overflow-hidden border border-[#f3d7eb]/20 bg-gradient-to-br from-[#3d2335]/90 via-[#2a1824]/88 to-[#1f111b]/92 shadow-2xl">
+    <header class="relative rounded-3xl p-6 sm:p-8 mb-6 overflow-hidden border border-[#f3d7eb]/20 bg-gradient-to-br from-[#3d2335]/90 via-[#2a1824]/88 to-[#1f111b]/92 shadow-2xl">
       <!-- 装飾オーブ -->
       <div class="pointer-events-none absolute -top-12 -right-12 w-44 h-44 rounded-full bg-[#cd87b9]/20 blur-2xl"></div>
       <div class="pointer-events-none absolute -bottom-14 -left-10 w-40 h-40 rounded-full bg-[#9e588a]/25 blur-2xl"></div>
@@ -171,6 +180,142 @@
         </div>
       </div>
     </header>
+
+    <!-- =========================================================
+         さくたんカウンター（現在地＆次の節目 ステータスボード）
+         ========================================================= -->
+    <section data-section="status" class="mb-6">
+      <div class="flex items-center justify-between mb-3 px-1">
+        <div class="flex items-center gap-2">
+          <span class="w-1.5 h-5 rounded-full bg-gradient-to-b from-[#f3d7eb] to-[#cd87b9]"></span>
+          <h2 class="font-maru text-lg sm:text-xl font-bold text-white">
+            さくたんカウンター
+          </h2>
+        </div>
+        <span class="text-xs text-[#f3d7eb]/60">Sakutan Counter</span>
+      </div>
+
+      <div class="glass-card rounded-3xl p-4 sm:p-6 border border-[#f3d7eb]/25">
+        <!-- メイン：現在年齢＋猫仕様の誕生日ゲージ -->
+        <div id="ageHeroBox" class="rounded-2xl p-4 sm:p-5 bg-gradient-to-r from-[#4a2940]/80 via-[#381e30]/80 to-[#2a1724]/80 border border-[#cd87b9]/30 mb-4">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-3">
+            <div>
+              <span class="inline-block text-xs font-semibold text-[#f3d7eb]/80 mb-1">
+                現在の年齢
+              </span>
+              <div class="flex items-baseline gap-2">
+                <span id="currentAgeText" class="font-maru text-4xl sm:text-5xl font-bold text-white tracking-tight">
+                  10003
+                </span>
+                <span class="font-maru text-lg sm:text-xl font-bold text-[#f3d7eb]">
+                  歳
+                </span>
+                <span id="stageBadge" class="hidden ml-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-[#cd87b9]/25 text-[#f3d7eb] border border-[#cd87b9]/40"></span>
+              </div>
+            </div>
+
+            <div class="sm:text-right">
+              <p id="nextBirthdayCountdown" class="font-maru text-sm sm:text-base text-[#f3d7eb]/90">
+                12/2の誕生日まで あと <span id="nextBirthdayDaysNum" class="text-xl sm:text-2xl font-bold text-white mx-0.5">--</span> 日
+              </p>
+              <p id="shortCountdownText" class="hidden font-maru text-xs sm:text-sm font-bold text-[#ffd1ea] mt-0.5 tabular-nums"></p>
+              <p id="stageSubMessage" class="text-xs text-[#f3d7eb]/75 mt-0.5"></p>
+            </div>
+          </div>
+
+          <!-- 猫仕様ゲージ：細いゲージ（h-2.5）の中心を4本指ピンク肉球バッジが進む＋下に余白 -->
+          <div class="pt-3 pb-5 mt-1">
+            <div class="relative w-full h-2.5 rounded-full bg-black/45 border border-white/15 overflow-visible">
+              <div
+                id="birthdayProgressBar"
+                class="h-full rounded-full bg-gradient-to-r from-[#cd87b9] via-[#e69bc8] to-[#f7c8e6] transition-all duration-500"
+                style="width: 0%;"
+              ></div>
+
+              <div
+                id="catPawBadge"
+                class="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-8 h-8 rounded-full bg-[#fff9fc] text-[#df75b6] border-2 border-[#f3d7eb] shadow-md flex items-center justify-center transition-all duration-500 pointer-events-none"
+                style="left: 18px;"
+                aria-hidden="true"
+              >
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+                  <ellipse cx="4.8" cy="10.2" rx="1.8" ry="2.4" transform="rotate(-22 4.8 10.2)" />
+                  <ellipse cx="9.2" cy="7.2" rx="1.9" ry="2.6" transform="rotate(-8 9.2 7.2)" />
+                  <ellipse cx="14.8" cy="7.2" rx="1.9" ry="2.6" transform="rotate(8 14.8 7.2)" />
+                  <ellipse cx="19.2" cy="10.2" rx="1.8" ry="2.4" transform="rotate(22 19.2 10.2)" />
+                  <path d="M12 11.4c-3.5 0-6.1 2.2-6.1 4.9 0 1.6 1.2 2.7 2.8 2.7 1.3 0 2.2-.5 3.3-.5s2 .5 3.3.5c1.6 0 2.8-1.1 2.8-2.7 0-2.7-2.6-4.9-6.1-4.9z" />
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- サブ：左＝活動ステータス / 右＝さくなだ王国 -->
+        <div class="grid grid-cols-2 gap-2.5 sm:gap-3.5">
+          <!-- 左：活動ステータス -->
+          <div class="rounded-2xl p-3 sm:p-4 bg-white/[0.04] border border-white/10 min-w-0">
+            <div class="flex flex-wrap items-center justify-between gap-1 mb-1.5">
+              <span class="text-xs font-semibold text-[#f3d7eb]/80">活動ステータス</span>
+              <span class="text-[11px] text-[#f3d7eb]/60">開始 2024/10/27</span>
+            </div>
+            <div class="flex flex-wrap items-baseline justify-between gap-1.5">
+              <p id="activityYearText" class="font-maru text-lg sm:text-xl font-bold text-white">
+                活動 3年目
+              </p>
+              <p id="activityDaysText" class="text-xs text-[#f3d7eb]/85">
+                <span class="px-1.5 py-0.5 rounded bg-white/10 text-[11px] text-[#f3d7eb]">通算</span>
+                <span id="activityDaysNum" class="text-base sm:text-lg font-extrabold text-white ml-0.5">772</span> 日目
+              </p>
+            </div>
+            <div class="flex items-baseline justify-between gap-2 mt-1.5">
+              <p id="activityNextText" class="text-xs text-[#f3d7eb]/70">
+                10/27の周年まで あと <span id="activityNextNum" class="font-bold text-white">324</span> 日
+              </p>
+              <p id="activityMilestoneText" class="text-xs text-[#f3d7eb]/65 text-right shrink-0">
+                <span id="activityTargetNum" class="font-semibold text-[#f3d7eb]">1000</span> 日まで あと <span id="activityMilestoneDays" class="font-bold text-white">228</span> 日
+              </p>
+            </div>
+          </div>
+
+          <!-- 右：さくなだ王国 -->
+          <div class="rounded-2xl p-3 sm:p-4 bg-white/[0.04] border border-white/10 min-w-0">
+            <div class="flex flex-wrap items-center justify-between gap-1 mb-1.5">
+              <span class="text-xs font-semibold text-[#f3d7eb]/80">さくなだ王国</span>
+              <span class="text-[11px] text-[#f3d7eb]/60">建国 2026/9/26</span>
+            </div>
+            <div class="flex flex-wrap items-baseline justify-between gap-1.5">
+              <p id="kingdomYearText" class="font-maru text-lg sm:text-xl font-bold text-white">
+                建国 1年目
+              </p>
+              <p id="kingdomDaysText" class="text-xs text-[#f3d7eb]/85">
+                <span class="px-1.5 py-0.5 rounded bg-white/10 text-[11px] text-[#f3d7eb]">通算</span>
+                <span id="kingdomDaysNum" class="text-base sm:text-lg font-extrabold text-white ml-0.5">73</span> 日目
+              </p>
+            </div>
+            <div class="flex items-baseline justify-between gap-2 mt-1.5">
+              <p id="kingdomNextText" class="text-xs text-[#f3d7eb]/70">
+                9/26の建国記念日まで あと <span id="kingdomNextNum" class="font-bold text-white">293</span> 日
+              </p>
+              <p id="kingdomMilestoneText" class="text-xs text-[#f3d7eb]/65 text-right shrink-0">
+                <span id="kingdomTargetNum" class="font-semibold text-[#f3d7eb]">100</span> 日まで あと <span id="kingdomMilestoneDays" class="font-bold text-white">27</span> 日
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 詳細集計ボタン -->
+        <div class="mt-4 pt-3.5 border-t border-white/10 flex justify-end">
+          <button
+            id="detailComingSoonBtn"
+            type="button"
+            class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-medium text-[#f3d7eb]/85 hover:text-white bg-[#cd87b9]/15 hover:bg-[#cd87b9]/30 border border-dashed border-[#cd87b9]/45 transition active:scale-95 cursor-pointer"
+          >
+            <span>🐾</span>
+            <span>さくたんのデータ集計中</span>
+          </button>
+        </div>
+      </div>
+    </section>
 
     <!-- =========================================================
          カテゴリ切り替えフィルタ
@@ -615,7 +760,7 @@
     </div>
   </div>
 
-  <!-- コピー完了トースト通知 -->
+  <!-- コピー完了・案内トースト通知 -->
   <div
     id="toast"
     role="status"
@@ -623,12 +768,351 @@
     class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-2 transition-all duration-300"
   >
     <div class="px-4 py-2.5 rounded-full bg-[#382131] text-white text-xs sm:text-sm font-medium border border-[#cd87b9]/60 shadow-xl flex items-center gap-2">
-      <span>🎀</span>
+      <span id="toastIcon" class="shrink-0">🎀🐾</span>
       <span id="toastText">ページURLをコピーしました！</span>
     </div>
   </div>
 
   <script>
+    // =========================================================
+    // ★編集箇所：日付＆年齢設定（JST基準）
+    // =========================================================
+    const BIRTHDAY_MONTH = 12;
+    const BIRTHDAY_DAY = 2;
+    const BASE_AGE_ON_2026_BDAY = 10003;
+    const ACTIVITY_START_DATE = '2024-10-27';
+    const KINGDOM_START_DATE = '2026-09-26';
+    const MS_PER_DAY = 24 * 60 * 60 * 1000;
+    const JST_OFFSET_MS = 9 * 60 * 60 * 1000;
+    const SHORT_COUNTDOWN_WINDOW_SEC = 10 * 60; // 残り10分（600秒）
+
+    let midnightTimerId = null;
+    let shortCountdownTimerId = null;
+
+    // URLに ?testDate=YYYY-MM-DD があればその日付（JST）でプレビュー、なければ本日のJST
+    function getTodayJST() {
+      const params = new URLSearchParams(window.location.search);
+      const testDateStr = params.get('testDate');
+      if (testDateStr && /^\d{4}-\d{2}-\d{2}$/.test(testDateStr)) {
+        return parseJSTDate(testDateStr);
+      }
+
+      const now = new Date();
+      const jstNow = new Date(now.getTime() + JST_OFFSET_MS);
+      return new Date(Date.UTC(
+        jstNow.getUTCFullYear(),
+        jstNow.getUTCMonth(),
+        jstNow.getUTCDate()
+      ));
+    }
+
+    // 'YYYY-MM-DD' を UTC 00:00:00 基準の Date としてパースする（JST暦日同士の差分計算用）
+    function parseJSTDate(ymdStr) {
+      const [y, m, d] = ymdStr.split('-').map(Number);
+      return new Date(Date.UTC(y, m - 1, d));
+    }
+
+    function diffDays(fromDate, toDate) {
+      return Math.round((toDate.getTime() - fromDate.getTime()) / MS_PER_DAY);
+    }
+
+    function calcBirthdayStatus(today) {
+      const year = today.getUTCFullYear();
+      let thisYearBday = new Date(Date.UTC(year, BIRTHDAY_MONTH - 1, BIRTHDAY_DAY));
+      let nextBday;
+      let prevBday;
+
+      if (today.getTime() >= thisYearBday.getTime()) {
+        prevBday = thisYearBday;
+        nextBday = new Date(Date.UTC(year + 1, BIRTHDAY_MONTH - 1, BIRTHDAY_DAY));
+      } else {
+        prevBday = new Date(Date.UTC(year - 1, BIRTHDAY_MONTH - 1, BIRTHDAY_DAY));
+        nextBday = thisYearBday;
+      }
+
+      const refBday2026 = new Date(Date.UTC(2026, BIRTHDAY_MONTH - 1, BIRTHDAY_DAY));
+      const completedBirthdaysSince2026 =
+        today.getTime() >= refBday2026.getTime()
+          ? (today.getUTCFullYear() - 2026) + (today.getUTCMonth() === BIRTHDAY_MONTH - 1 && today.getUTCDate() >= BIRTHDAY_DAY ? 0 : (today.getUTCFullYear() > 2026 ? 0 : -1))
+          : -1;
+
+      let age;
+      if (today.getUTCFullYear() === 2026 && today.getUTCMonth() === 11 && today.getUTCDate() < 2) {
+        age = BASE_AGE_ON_2026_BDAY - 1;
+      } else if (today.getUTCFullYear() < 2026) {
+        age = BASE_AGE_ON_2026_BDAY - (2026 - today.getUTCFullYear());
+      } else {
+        const passedThisYear = (today.getUTCMonth() > BIRTHDAY_MONTH - 1) ||
+          (today.getUTCMonth() === BIRTHDAY_MONTH - 1 && today.getUTCDate() >= BIRTHDAY_DAY);
+        age = BASE_AGE_ON_2026_BDAY + (today.getUTCFullYear() - 2026) - (passedThisYear ? 0 : 1);
+      }
+
+      const isToday = (today.getUTCMonth() === BIRTHDAY_MONTH - 1) && (today.getUTCDate() === BIRTHDAY_DAY);
+      const daysUntilNext = isToday ? 0 : Math.max(0, diffDays(today, nextBday));
+      const cycleTotalDays = Math.max(1, diffDays(prevBday, nextBday));
+      const elapsedInCycle = Math.min(cycleTotalDays, Math.max(0, diffDays(prevBday, today)));
+      const progressPct = isToday ? 100 : Math.min(100, Math.max(0, Math.round((elapsedInCycle / cycleTotalDays) * 100)));
+
+      return { age, isToday, daysUntilNext, progressPct, completedBirthdaysSince2026 };
+    }
+
+    function calcMilestoneStatus(today, startDateStr) {
+      const startDate = parseJSTDate(startDateStr);
+      const elapsedDays = Math.max(1, diffDays(startDate, today) + 1);
+      const startMonth = startDate.getUTCMonth() + 1;
+      const startDay = startDate.getUTCDate();
+
+      const year = today.getUTCFullYear();
+      let thisYearAnniv = new Date(Date.UTC(year, startMonth - 1, startDay));
+      let nextAnniv;
+
+      if (today.getTime() > thisYearAnniv.getTime()) {
+        nextAnniv = new Date(Date.UTC(year + 1, startMonth - 1, startDay));
+      } else {
+        nextAnniv = thisYearAnniv;
+      }
+
+      const isAnnivToday = (today.getUTCMonth() === startMonth - 1) && (today.getUTCDate() === startDay);
+      const daysUntilAnniv = isAnnivToday ? 0 : Math.max(0, diffDays(today, nextAnniv));
+
+      let completedYears = year - startDate.getUTCFullYear();
+      const beforeStartThisYear =
+        (today.getUTCMonth() < startMonth - 1) ||
+        (today.getUTCMonth() === startMonth - 1 && today.getUTCDate() < startDay);
+      if (beforeStartThisYear) completedYears -= 1;
+
+      const currentYearNumber = Math.max(1, completedYears + 1);
+
+      return {
+        elapsedDays,
+        daysUntilAnniv,
+        isAnnivToday,
+        currentYearNumber,
+        startMonth,
+        startDay
+      };
+    }
+
+    function formatZeroPadMinSec(totalSeconds) {
+      const safe = Math.max(0, Math.floor(totalSeconds));
+      const mins = String(Math.floor(safe / 60)).padStart(2, '0');
+      const secs = String(safe % 60).padStart(2, '0');
+      return `あと ${mins}分 ${secs}秒`;
+    }
+
+    // 誕生日（12/2 JST 0:00）と周年（10/27 JST 0:00）の次の目標 JST 0:00 エポックミリ秒を返す
+    function getNextBirthdayAndAnnivTargetsJstMs() {
+      const now = new Date();
+      const jstNow = new Date(now.getTime() + JST_OFFSET_MS);
+      const y = jstNow.getUTCFullYear();
+      const nowJstMs = jstNow.getTime();
+
+      let bdayTargetUTC = Date.UTC(y, BIRTHDAY_MONTH - 1, BIRTHDAY_DAY, 0, 0, 0, 0);
+      if (nowJstMs >= bdayTargetUTC) {
+        bdayTargetUTC = Date.UTC(y + 1, BIRTHDAY_MONTH - 1, BIRTHDAY_DAY, 0, 0, 0, 0);
+      }
+
+      const startDate = parseJSTDate(ACTIVITY_START_DATE);
+      const annivMonth = startDate.getUTCMonth();
+      const annivDay = startDate.getUTCDate();
+      let annivTargetUTC = Date.UTC(y, annivMonth, annivDay, 0, 0, 0, 0);
+      if (nowJstMs >= annivTargetUTC) {
+        annivTargetUTC = Date.UTC(y + 1, annivMonth, annivDay, 0, 0, 0, 0);
+      }
+
+      return [
+        { label: '12/2の誕生日まで', targetJstMs: bdayTargetUTC },
+        { label: `${annivMonth + 1}/${annivDay}の周年まで`, targetJstMs: annivTargetUTC }
+      ];
+    }
+
+    // 誕生日・周年の残り10分以内だけゼロ埋め「あと 00分 00秒」を1秒更新で表示
+    function updateShortCountdown() {
+      const countdownEl = document.getElementById('shortCountdownText');
+      if (!countdownEl) return;
+
+      const targets = getNextBirthdayAndAnnivTargetsJstMs();
+
+      const renderOnce = () => {
+        const now = new Date();
+        const jstNowMs = now.getTime() + JST_OFFSET_MS;
+
+        let nearest = null;
+        for (const item of targets) {
+          const remSec = Math.floor((item.targetJstMs - jstNowMs) / 1000);
+          if (remSec > 0 && remSec <= SHORT_COUNTDOWN_WINDOW_SEC) {
+            if (!nearest || remSec < nearest.remSec) {
+              nearest = { ...item, remSec };
+            }
+          }
+        }
+
+        if (nearest) {
+          countdownEl.classList.remove('hidden');
+          countdownEl.textContent = `${nearest.label} ${formatZeroPadMinSec(nearest.remSec)}`;
+          return true;
+        } else {
+          countdownEl.classList.add('hidden');
+          countdownEl.textContent = '';
+          return false;
+        }
+      };
+
+      if (shortCountdownTimerId !== null) {
+        clearInterval(shortCountdownTimerId);
+        shortCountdownTimerId = null;
+      }
+
+      const activeNow = renderOnce();
+      if (activeNow) {
+        shortCountdownTimerId = setInterval(() => {
+          const stillActive = renderOnce();
+          if (!stillActive && shortCountdownTimerId !== null) {
+            clearInterval(shortCountdownTimerId);
+            shortCountdownTimerId = null;
+          }
+        }, 1000);
+      }
+    }
+
+    // 次の JST 00:00:00 までの残りミリ秒を計算
+    function getMsUntilNextJSTMidnight() {
+      const now = new Date();
+      const jstNow = new Date(now.getTime() + JST_OFFSET_MS);
+      const nextMidnightJstMs = Date.UTC(
+        jstNow.getUTCFullYear(),
+        jstNow.getUTCMonth(),
+        jstNow.getUTCDate() + 1,
+        0, 0, 0, 0
+      );
+      return Math.max(250, (nextMidnightJstMs - jstNow.getTime()) + 50);
+    }
+
+    // 0:00:00 に更新したら、また次の 0:00:00 を自動で予約し直す
+    function scheduleNextMidnightRefresh() {
+      if (midnightTimerId !== null) {
+        clearTimeout(midnightTimerId);
+        midnightTimerId = null;
+      }
+
+      const delayMs = getMsUntilNextJSTMidnight();
+      midnightTimerId = setTimeout(() => {
+        renderStatusBoard();
+        scheduleNextMidnightRefresh();
+      }, delayMs);
+    }
+
+    function renderStatusBoard() {
+      const today = getTodayJST();
+      const bday = calcBirthdayStatus(today);
+      const activity = calcMilestoneStatus(today, ACTIVITY_START_DATE);
+      const kingdom = calcMilestoneStatus(today, KINGDOM_START_DATE);
+
+      document.getElementById('currentAgeText').textContent = String(bday.age);
+      document.getElementById('birthdayProgressBar').style.width = `${bday.progressPct}%`;
+
+      const pawBadge = document.getElementById('catPawBadge');
+      if (pawBadge) {
+        if (bday.isToday || bday.progressPct >= 100) {
+          pawBadge.style.left = '100%';
+        } else {
+          pawBadge.style.left = `clamp(16px, ${bday.progressPct}%, calc(100% - 16px))`;
+        }
+      }
+
+      const ageHeroBox = document.getElementById('ageHeroBox');
+      const stageBadge = document.getElementById('stageBadge');
+      const nextBdayDaysEl = document.getElementById('nextBirthdayDaysNum');
+      const stageSubEl = document.getElementById('stageSubMessage');
+
+      function setStageBadge(text) {
+        const clean = (text || '').trim();
+        stageBadge.textContent = clean;
+        stageBadge.classList.toggle('hidden', clean.length === 0);
+      }
+
+      ageHeroBox.classList.remove('birthday-glow');
+
+      if (bday.isToday) {
+        if (nextBdayDaysEl) nextBdayDaysEl.textContent = '0';
+        setStageBadge('誕生日当日');
+        stageSubEl.textContent = 'お誕生日おめでとうございます🎉🎉🎉';
+        ageHeroBox.classList.add('birthday-glow');
+      } else if (bday.daysUntilNext <= 30) {
+        if (nextBdayDaysEl) nextBdayDaysEl.textContent = String(bday.daysUntilNext);
+        setStageBadge('カウントダウン直前');
+        stageSubEl.textContent = 'あと1ヶ月以内！12/2に向けてカウントダウン中🕛️';
+        ageHeroBox.classList.add('birthday-glow');
+      } else if (bday.daysUntilNext <= 100) {
+        if (nextBdayDaysEl) nextBdayDaysEl.textContent = String(bday.daysUntilNext);
+        setStageBadge('100日カウントダウン中');
+        stageSubEl.textContent = '100日を切って12/2に少しずつ接近中';
+      } else {
+        if (nextBdayDaysEl) nextBdayDaysEl.textContent = String(bday.daysUntilNext);
+        setStageBadge('');
+        stageSubEl.textContent = '';
+      }
+
+      document.getElementById('activityYearText').textContent = `活動 ${activity.currentYearNumber}年目`;
+      const actDaysNumEl = document.getElementById('activityDaysNum');
+      const actNextNumEl = document.getElementById('activityNextNum');
+      if (actDaysNumEl) actDaysNumEl.textContent = String(activity.elapsedDays);
+      if (actNextNumEl) {
+        actNextNumEl.textContent = activity.isAnnivToday ? '0' : String(activity.daysUntilAnniv);
+      }
+
+      document.getElementById('kingdomYearText').textContent = `建国 ${kingdom.currentYearNumber}年目`;
+      const kingDaysNumEl = document.getElementById('kingdomDaysNum');
+      const kingNextNumEl = document.getElementById('kingdomNextNum');
+      if (kingDaysNumEl) kingDaysNumEl.textContent = String(kingdom.elapsedDays);
+      if (kingNextNumEl) {
+        kingNextNumEl.textContent = kingdom.isAnnivToday ? '0' : String(kingdom.daysUntilAnniv);
+      }
+
+      const SPECIAL_MILESTONES = [222, 777];
+
+      function getNextMilestone(elapsedDays, firstTarget, stepAfter) {
+        const candidates = [];
+
+        // 100日刻みの次の節目
+        if (elapsedDays < firstTarget) {
+          candidates.push(firstTarget);
+        } else {
+          candidates.push((Math.floor(elapsedDays / stepAfter) + 1) * stepAfter);
+        }
+
+        // まだ到達していない特別キリ番（222, 777など）
+        for (const m of SPECIAL_MILESTONES) {
+          if (elapsedDays < m) {
+            candidates.push(m);
+          }
+        }
+
+        const nextTarget = Math.min(...candidates);
+        return {
+          target: nextTarget,
+          daysLeft: Math.max(0, nextTarget - elapsedDays)
+        };
+      }
+
+      const actMilestone = getNextMilestone(activity.elapsedDays, 1000, 100);
+      const actTargetEl = document.getElementById('activityTargetNum');
+      const actMilestoneDaysEl = document.getElementById('activityMilestoneDays');
+      if (actTargetEl) actTargetEl.textContent = String(actMilestone.target);
+      if (actMilestoneDaysEl) actMilestoneDaysEl.textContent = String(actMilestone.daysLeft);
+
+      const kingMilestone = getNextMilestone(kingdom.elapsedDays, 100, 100);
+      const kingTargetEl = document.getElementById('kingdomTargetNum');
+      const kingMilestoneDaysEl = document.getElementById('kingdomMilestoneDays');
+      if (kingTargetEl) kingTargetEl.textContent = String(kingMilestone.target);
+      if (kingMilestoneDaysEl) kingMilestoneDaysEl.textContent = String(kingMilestone.daysLeft);
+
+      updateShortCountdown();
+      scheduleNextMidnightRefresh();
+    }
+
+    renderStatusBoard();
+
     // =========================================================
     // ★編集箇所：歌詞カード＆YouTubeリンクデータ
     // ytId にYouTube動画ID（watch?v=〇〇 の11文字）を入れると、
@@ -791,11 +1275,15 @@
     // 3. URLコピー＆トースト通知処理
     // =========================================================
     const copyBtn = document.getElementById('copyUrlBtn');
+    const detailComingSoonBtn = document.getElementById('detailComingSoonBtn');
     const toast = document.getElementById('toast');
     const toastText = document.getElementById('toastText');
     let toastTimer = null;
 
-    function showToast(message) {
+    const toastIcon = document.getElementById('toastIcon');
+
+    function showToast(message, icon = '🎀🐾') {
+      if (toastIcon) toastIcon.textContent = icon;
       toastText.textContent = message;
       toast.classList.remove('opacity-0', 'translate-y-2');
       toast.classList.add('opacity-100', 'translate-y-0');
@@ -805,6 +1293,12 @@
         toast.classList.remove('opacity-100', 'translate-y-0');
         toast.classList.add('opacity-0', 'translate-y-2');
       }, 2400);
+    }
+
+    if (detailComingSoonBtn) {
+      detailComingSoonBtn.addEventListener('click', () => {
+        showToast('まだデータ集計中なのでちょっと待ってね');
+      });
     }
 
     copyBtn.addEventListener('click', () => {
