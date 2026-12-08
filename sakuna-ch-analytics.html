@@ -1,0 +1,1026 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-6HCDZB19E9"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-6HCDZB19E9');
+  </script>
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>さくたん 配信まとめ 🎀🐾</title>
+  <meta name="description" content="Sakuna Ch. 結城さくな（※メン限除く）の配信内容を元に集計・分析したデータをまとめたページです" />
+
+  <!-- OGP設定 -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://harukuro-aqua.github.io/yuuki-sakuna/sakuna-ch-analytics.html" />
+  <meta property="og:title" content="さくたん 配信まとめ 🎀🐾" />
+  <meta property="og:description" content="Sakuna Ch. 結城さくな（※メン限除く）の配信内容を元に集計・分析したデータをまとめたページです" />
+  <meta property="og:image" content="https://harukuro-aqua.github.io/yuuki-sakuna/ogp-sakuna-ch-analytics.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="さくたん 配信まとめ 🎀🐾" />
+  <meta name="twitter:description" content="Sakuna Ch. 結城さくな（※メン限除く）の配信内容を元に集計・分析したデータをまとめたページです" />
+  <meta name="twitter:image" content="https://harukuro-aqua.github.io/yuuki-sakuna/ogp-sakuna-ch-analytics.jpg" />
+
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <link rel="apple-touch-icon" href="favicon.png" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans JP"', 'sans-serif'],
+            maru: ['"Zen Maru Gothic"', '"Noto Sans JP"', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #190f16;
+      background-image:
+        radial-gradient(circle at 15% 12%, rgba(205, 135, 185, 0.28) 0%, transparent 45%),
+        radial-gradient(circle at 85% 28%, rgba(158, 88, 138, 0.24) 0%, transparent 50%),
+        radial-gradient(circle at 50% 88%, rgba(205, 135, 185, 0.16) 0%, transparent 55%),
+        linear-gradient(180deg, #21141e 0%, #170e15 100%);
+      color: #fff9fc;
+      min-height: 100vh;
+    }
+
+    .glass-card {
+      background: rgba(45, 28, 40, 0.66);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(243, 215, 235, 0.16);
+      box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.45);
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.22s ease,
+                  background-color 0.22s ease,
+                  box-shadow 0.22s ease;
+    }
+
+    .glass-card:hover {
+      transform: translateY(-2px);
+      background: rgba(62, 37, 54, 0.78);
+      border-color: rgba(205, 135, 185, 0.48);
+      box-shadow: 0 14px 34px -8px rgba(205, 135, 185, 0.2);
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-[#cd87b9] selection:text-white">
+
+  <div class="max-w-[760px] sm:max-w-[920px] mx-auto px-4 sm:px-8 py-7 sm:py-10">
+
+    <!-- 上部ナビゲーション -->
+    <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+      <a
+        href="https://harukuro-aqua.github.io/yuuki-sakuna/index.html"
+        class="inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-1.5 sm:py-2 rounded-full text-xs sm:text-sm font-medium text-[#f3d7eb] bg-white/5 hover:bg-white/15 border border-white/15 transition"
+      >
+        <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#cd87b9]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+        </svg>
+        <span>さくたん 応援・制作物まとめ 🎀🐾 に戻る</span>
+      </a>
+    </div>
+
+    <!-- ヘッダー -->
+    <header class="relative rounded-3xl p-6 sm:p-8 mb-7 overflow-hidden border border-[#f3d7eb]/20 bg-gradient-to-br from-[#3d2335]/90 via-[#2a1824]/88 to-[#1f111b]/92 shadow-2xl">
+      <div class="pointer-events-none absolute -top-12 -right-12 w-44 h-44 rounded-full bg-[#cd87b9]/20 blur-2xl"></div>
+      <div class="pointer-events-none absolute -bottom-14 -left-10 w-40 h-40 rounded-full bg-[#9e588a]/25 blur-2xl"></div>
+
+      <div class="relative z-10">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium tracking-wider uppercase bg-[#cd87b9]/25 text-[#f3d7eb] border border-[#cd87b9]/40 backdrop-blur-sm">
+            <span>🎀🐾</span>
+            <span>Stats &amp; Analytics</span>
+          </span>
+        </div>
+
+        <h1 class="font-maru text-2xl sm:text-4xl font-bold tracking-tight text-white leading-snug mb-2.5 drop-shadow">
+          さくたん<br class="sm:hidden" /> 配信まとめ 🎀🐾
+        </h1>
+
+        <p class="text-sm sm:text-base text-[#f3d7eb]/90 leading-relaxed mb-5 drop-shadow-sm">
+          Sakuna Ch. 結城さくな（※メン限除く）の配信内容を元に集計・分析したデータをまとめたページです
+        </p>
+
+        <div class="flex flex-wrap gap-2">
+          <span class="px-3 py-1 rounded-full text-xs font-medium bg-[#cd87b9]/20 text-[#f3d7eb] border border-[#cd87b9]/30 backdrop-blur-sm">
+            #結城さくな
+          </span>
+          <span class="px-3 py-1 rounded-full text-xs font-medium bg-[#cd87b9]/20 text-[#f3d7eb] border border-[#cd87b9]/30 backdrop-blur-sm">
+            #さくなだふぁみりあ
+          </span>
+        </div>
+      </div>
+    </header>
+
+    <main class="space-y-9">
+
+      <!-- 1. 集計サマリー -->
+      <section aria-labelledby="summary-heading">
+        <div class="flex items-center justify-between mb-3.5 px-1">
+          <div class="flex items-center gap-2">
+            <span class="w-1.5 h-5 rounded-full bg-gradient-to-b from-[#f3d7eb] to-[#cd87b9]"></span>
+            <h2 id="summary-heading" class="font-maru text-lg sm:text-xl font-bold text-white">
+              集計サマリー
+            </h2>
+          </div>
+          <span class="text-xs text-[#f3d7eb]/60">Overview</span>
+        </div>
+
+        <div id="summaryCardsGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4"></div>
+      </section>
+
+      <!-- 2. 配信時間 -->
+      <section aria-labelledby="schedule-heading">
+        <div class="flex items-center justify-between mb-3.5 px-1">
+          <div class="flex items-center gap-2">
+            <span class="w-1.5 h-5 rounded-full bg-gradient-to-b from-[#f3d7eb] to-[#cd87b9]"></span>
+            <h2 id="schedule-heading" class="font-maru text-lg sm:text-xl font-bold text-white">
+              配信時間
+            </h2>
+          </div>
+          <span class="text-xs text-[#f3d7eb]/60">Live</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="glass-card rounded-2xl p-4 sm:p-5 flex flex-col">
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="font-maru text-base font-bold text-white">配信曜日</h3>
+              <span class="text-[11px] text-[#f3d7eb]/60">開始日起点（回）</span>
+            </div>
+            <div class="relative h-64 w-full">
+              <canvas id="weekdayChart"></canvas>
+            </div>
+          </div>
+
+          <div class="glass-card rounded-2xl p-4 sm:p-5 flex flex-col">
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="font-maru text-base font-bold text-white">配信開始時間</h3>
+              <span class="text-[11px] text-[#f3d7eb]/60">（回）</span>
+            </div>
+            <div class="relative h-64 w-full">
+              <canvas id="startHourChart"></canvas>
+            </div>
+          </div>
+
+          <div class="glass-card rounded-2xl p-4 sm:p-5 flex flex-col">
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="font-maru text-base font-bold text-white">配信時間</h3>
+              <span class="text-[11px] text-[#f3d7eb]/60">（回）</span>
+            </div>
+            <div class="relative h-72 w-full">
+              <canvas id="durationChart"></canvas>
+            </div>
+          </div>
+
+          <div class="glass-card rounded-2xl p-4 sm:p-5 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <h3 class="font-maru text-base font-bold text-white">配信時間帯</h3>
+                <span class="text-[11px] text-[#f3d7eb]/60"></span>
+              </div>
+              <div id="hourlyHeatmapGrid" class="grid grid-cols-6 sm:grid-cols-8 gap-2"></div>
+            </div>
+            <p class="text-[11px] text-[#f3d7eb]/60 leading-relaxed pt-3">
+              ※開始時刻と配信時間から、各時間帯に配信中だった枠数を集計しています。
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. 配信内容 -->
+      <section aria-labelledby="content-games-heading">
+        <div class="flex items-center justify-between mb-3.5 px-1">
+          <div class="flex items-center gap-2">
+            <span class="w-1.5 h-5 rounded-full bg-gradient-to-b from-[#f3d7eb] to-[#cd87b9]"></span>
+            <h2 id="content-games-heading" class="font-maru text-lg sm:text-xl font-bold text-white">
+              配信内容
+            </h2>
+          </div>
+          <span class="text-xs text-[#f3d7eb]/60">Genres</span>
+        </div>
+
+        <div class="grid grid-cols-1 gap-4">
+          <div class="glass-card rounded-2xl p-4 sm:p-5">
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="font-maru text-base font-bold text-white">配信ジャンル</h3>
+              <span class="text-[11px] text-[#f3d7eb]/60">雑談 / 歌枠 / ゲーム / 企画 / その他（回・%）</span>
+            </div>
+            <div class="flex flex-col sm:flex-row sm:items-center gap-2.5 sm:gap-3">
+              <div class="relative h-56 w-full sm:flex-1">
+                <canvas id="genreChart"></canvas>
+              </div>
+              <div id="genreShareList" class="w-full sm:w-32 shrink-0 space-y-1.5 tabular-nums"></div>
+            </div>
+          </div>
+
+          <div class="glass-card rounded-2xl p-4 sm:p-5 space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 class="font-maru text-base font-bold text-white">ゲームジャンル</h3>
+              <span class="text-[11px] text-[#f3d7eb]/60">独自分類（合計時間・回）</span>
+            </div>
+            <div id="gameGenreList" class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. ランキング -->
+      <section aria-labelledby="rankings-heading">
+        <div class="flex items-center justify-between mb-3.5 px-1">
+          <div class="flex items-center gap-2">
+            <span class="w-1.5 h-5 rounded-full bg-gradient-to-b from-[#f3d7eb] to-[#cd87b9]"></span>
+            <h2 id="rankings-heading" class="font-maru text-lg sm:text-xl font-bold text-white">
+              ランキング
+            </h2>
+          </div>
+          <span class="text-xs text-[#f3d7eb]/60">Rankings</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="glass-card rounded-2xl p-4 sm:p-5 space-y-2.5 sm:col-span-2">
+            <div class="flex items-center justify-between">
+              <h3 class="font-maru text-base font-bold text-white">コラボ相手ランキング TOP10</h3>
+              <span class="text-[11px] text-[#f3d7eb]/60">VTuber・共演者（回）</span>
+            </div>
+            <div id="collabRankingList" class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs"></div>
+          </div>
+
+          <div class="glass-card rounded-2xl p-4 sm:p-5 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <h3 class="font-maru text-base font-bold text-white">ゲーム別 配信時間 TOP10</h3>
+              <span class="text-[11px] text-[#f3d7eb]/60">合計時間（時間）</span>
+            </div>
+            <div id="gameHoursRankingList" class="space-y-2 text-xs"></div>
+          </div>
+
+          <div class="glass-card rounded-2xl p-4 sm:p-5 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <h3 class="font-maru text-base font-bold text-white">ゲーム別 枠数 TOP10</h3>
+              <span class="text-[11px] text-[#f3d7eb]/60">配信回数（回）</span>
+            </div>
+            <div id="gameCountRankingList" class="space-y-2 text-xs"></div>
+          </div>
+
+          <div class="glass-card rounded-2xl p-4 sm:p-5 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <h3 class="font-maru text-base font-bold text-white">最長配信 TOP5</h3>
+              <span class="text-[11px] text-[#f3d7eb]/60">長時間枠（5分単位）</span>
+            </div>
+            <div id="longestList" class="space-y-2 text-xs"></div>
+          </div>
+
+          <div class="glass-card rounded-2xl p-4 sm:p-5 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <h3 class="font-maru text-base font-bold text-white">最短配信 TOP5</h3>
+              <span class="text-[11px] text-[#f3d7eb]/60">短時間枠（5分単位）</span>
+            </div>
+            <div id="shortestList" class="space-y-2 text-xs"></div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- フッター -->
+    <footer class="mt-12 pt-6 border-t border-white/10 text-center">
+      <div class="inline-flex items-center justify-center gap-3.5 px-5 py-2.5 rounded-full bg-white/[0.04] border border-white/10">
+        <span class="text-xs sm:text-sm text-[#f3d7eb]/90 font-medium">
+          Created by <span class="font-maru font-bold text-white">はるくろ⚓️🎀🐾</span>
+        </span>
+
+        <a
+          href="https://x.com/harukuro_aqua"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="X プロフィールへ"
+          title="X (@harukuro_aqua)"
+          class="w-8 h-8 rounded-full bg-[#cd87b9]/25 hover:bg-[#cd87b9]/45 text-white border border-[#cd87b9]/45 flex items-center justify-center transition active:scale-95"
+        >
+          <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+          </svg>
+        </a>
+      </div>
+
+      <p class="mt-4 text-[11px] text-[#f3d7eb]/45 leading-relaxed">
+        ※本ページはファン個人による非公式のまとめページです。<br />
+        ※自枠（Sakuna Ch. 結城さくな ※メン限除く）のみの集計です。
+      </p>
+    </footer>
+
+  </div>
+
+  <script>
+    const GAS_WEBAPP_URL = 'https://script.google.com/macros/s/AKfycbyRmuxmtDrpDjxI6kDIg_yvTI-OdtOema9J-6FujkbSCaslO500qBYz_ZbqqvE4xL72aA/exec';
+    const CACHE_KEY = 'sakuna_stats_cache_v12';
+    const TARGET_CHANNEL = 'Sakuna Ch. 結城さくな';
+
+    const WEEKDAY_ORDER = ['月', '火', '水', '木', '金', '土', '日'];
+    const CIRCLED_NUMBERS = [
+      '①','②','③','④','⑤','⑥','⑦','⑧','⑨','⑩',
+      '⑪','⑫','⑬','⑭','⑮','⑯','⑰','⑱','⑲','⑳'
+    ];
+    const chartInstances = {};
+
+    function formatRankLabel(rank) {
+      const n = Number(rank);
+      if (n >= 1 && n <= CIRCLED_NUMBERS.length) {
+        return CIRCLED_NUMBERS[n - 1];
+      }
+      return `${n}.`;
+    }
+
+    function renderRankText(rank) {
+      return `<span class="font-maru text-sm sm:text-base font-bold text-[#f7c8e6] tabular-nums shrink-0 leading-none">${formatRankLabel(rank)}</span>`;
+    }
+
+    function normalizeRowsFromPayload(payload) {
+      let rows = [];
+      if (Array.isArray(payload)) {
+        rows = payload;
+      } else if (payload && Array.isArray(payload.rows)) {
+        rows = payload.rows;
+      }
+      if (!Array.isArray(rows) || rows.length === 0) return [];
+      const first = rows[0];
+      if (Array.isArray(first) && String(first[0] || '').trim() === '日付') {
+        return rows.slice(1);
+      }
+      return rows;
+    }
+
+    function normalizeWeekday(rawWeekday, dateStr) {
+      const cleaned = String(rawWeekday ?? '').trim().replace(/曜日$/, '');
+      if (WEEKDAY_ORDER.includes(cleaned)) return cleaned;
+      if (dateStr) {
+        const d = new Date(dateStr);
+        if (!Number.isNaN(d.getTime())) {
+          const map = ['日', '月', '火', '水', '木', '金', '土'];
+          return map[d.getDay()];
+        }
+      }
+      return null;
+    }
+
+    function parseStartMinutes(startTimeStr) {
+      if (startTimeStr instanceof Date && !Number.isNaN(startTimeStr.getTime())) {
+        return startTimeStr.getHours() * 60 + startTimeStr.getMinutes();
+      }
+      const normalized = String(startTimeStr ?? '').trim().replace(/：/g, ':');
+      const m = normalized.match(/^(\d{1,2}):(\d{2})(?::\d{2})?$/);
+      if (!m) return null;
+      const h = Number(m[1]);
+      const min = Number(m[2]);
+      if (h < 0 || h > 23 || min < 0 || min > 59) return null;
+      return h * 60 + min;
+    }
+
+    function addActiveHoursToHeatmap(hourCounts, startTimeStr, durMins) {
+      const startMin = parseStartMinutes(startTimeStr);
+      if (startMin === null || !Number.isFinite(durMins) || durMins <= 0) return;
+
+      const clampedDur = Math.min(durMins, 1440);
+      const endMin = startMin + clampedDur;
+
+      for (let h = 0; h < 24; h++) {
+        const slotStart = h * 60;
+        const slotEnd = slotStart + 60;
+        const overlapsToday = startMin < slotEnd && endMin > slotStart;
+        const wrappedStart = startMin - 1440;
+        const wrappedEnd = endMin - 1440;
+        const overlapsPrevWrap = wrappedStart < slotEnd && wrappedEnd > slotStart;
+        const nextWrapStart = startMin + 1440;
+        const nextWrapEnd = endMin + 1440;
+        const overlapsNextWrap = nextWrapStart < slotEnd && nextWrapEnd > slotStart;
+
+        if (overlapsToday || overlapsPrevWrap || overlapsNextWrap) {
+          hourCounts[h] += 1;
+        }
+      }
+    }
+
+    function withCompetitionRanks(items, getValue) {
+      let currentRank = 0;
+      let prevVal = null;
+      return items.map((item, idx) => {
+        const val = getValue(item);
+        if (idx === 0 || val !== prevVal) {
+          currentRank = idx + 1;
+          prevVal = val;
+        }
+        return { ...item, rank: currentRank };
+      });
+    }
+
+    function aggregateSheetRows(rawRows) {
+      const genreOrder = ['ゲーム', '雑談', '歌枠', '企画', 'その他'];
+      const genreCounts = { ゲーム: 0, 雑談: 0, 歌枠: 0, 企画: 0, その他: 0 };
+
+      const weekdayCounts = { 月: 0, 火: 0, 水: 0, 木: 0, 金: 0, 土: 0, 日: 0 };
+      const weekdayMins = { 月: 0, 火: 0, 水: 0, 木: 0, 金: 0, 土: 0, 日: 0 };
+
+      const hourLabels = [
+        '0時','1時','2時','3時','4時','5時','6時','7時','8時','9時','10時','11時',
+        '12時','13時','14時','15時','16時','17時','18時','19時','20時','21時','22時','23時'
+      ];
+      const hourCounts = new Array(24).fill(0);
+      const activeHourCounts = new Array(24).fill(0);
+
+      const durationBuckets = [
+        { label: '〜 0.5h', min: 0, max: 30, count: 0 },
+        { label: '〜 1h', min: 30, max: 60, count: 0 },
+        { label: '〜 2h', min: 60, max: 120, count: 0 },
+        { label: '〜 3h', min: 120, max: 180, count: 0 },
+        { label: '〜 4h', min: 180, max: 240, count: 0 },
+        { label: '〜 6h', min: 240, max: 360, count: 0 },
+        { label: '6h超', min: 360, max: Infinity, count: 0 },
+      ];
+
+      const gameMinsMap = new Map();
+      const gameCountMap = new Map();
+      const gameGenreStatsMap = new Map();
+      const collabCountMap = new Map();
+
+      const streamRecords = [];
+      let streamCount = 0;
+      let personCollabCount = 0;
+      let totalStreamMins = 0;
+
+      for (const r of rawRows) {
+        if (!Array.isArray(r) || r.every((v) => String(v ?? '').trim() === '')) continue;
+
+        const channel = String(r[4] ?? '').trim();
+        if (channel !== TARGET_CHANNEL) continue;
+
+        const date = String(r[0] ?? '').trim();
+        const title = String(r[1] ?? '').trim();
+        const genre = String(r[2] ?? '').trim();
+        const kind = String(r[8] ?? '').trim();
+        const startTime = r[9];
+        const durNum = Number(String(r[11] ?? '').replace(/,/g, '').trim());
+        const collabPartnersRaw = String(r[12] ?? '').trim();
+        const gameTitle = String(r[13] ?? '').trim();
+        const collabType = String(r[14] ?? '').trim();
+        const weekdayRaw = r[15];
+        const gameGenre = String(r[16] ?? '').trim();
+
+        if (collabType === 'VTuber・共演者') {
+          personCollabCount += 1;
+          if (collabPartnersRaw) {
+            const names = collabPartnersRaw.split('、').map((s) => s.trim()).filter(Boolean);
+            for (const name of names) {
+              collabCountMap.set(name, (collabCountMap.get(name) || 0) + 1);
+            }
+          }
+        }
+
+        if (kind === '配信') {
+          streamCount += 1;
+
+          if (Object.prototype.hasOwnProperty.call(genreCounts, genre)) {
+            genreCounts[genre] += 1;
+          } else if (genre) {
+            genreCounts['その他'] += 1;
+          }
+
+          if (gameTitle) {
+            gameCountMap.set(gameTitle, (gameCountMap.get(gameTitle) || 0) + 1);
+          }
+
+          const wd = normalizeWeekday(weekdayRaw, date);
+          if (wd && Object.prototype.hasOwnProperty.call(weekdayCounts, wd)) {
+            weekdayCounts[wd] += 1;
+          }
+
+          const startMin = parseStartMinutes(startTime);
+          if (startMin !== null) {
+            const h = Math.floor(startMin / 60);
+            if (h >= 0 && h <= 23) {
+              hourCounts[h] += 1;
+            }
+          }
+
+          if (Number.isFinite(durNum) && durNum > 0) {
+            totalStreamMins += durNum;
+
+            if (wd && Object.prototype.hasOwnProperty.call(weekdayMins, wd)) {
+              weekdayMins[wd] += durNum;
+            }
+
+            addActiveHoursToHeatmap(activeHourCounts, startTime, durNum);
+
+            const bucket = durationBuckets.find((b) =>
+              b.max === Infinity ? durNum > b.min : durNum <= b.max && durNum > (b.min === 0 ? -1 : b.min)
+            );
+            if (bucket) bucket.count += 1;
+
+            if (gameTitle) {
+              gameMinsMap.set(gameTitle, (gameMinsMap.get(gameTitle) || 0) + durNum);
+            }
+
+            if (gameGenre) {
+              const cur = gameGenreStatsMap.get(gameGenre) || { genre: gameGenre, count: 0, mins: 0 };
+              cur.count += 1;
+              cur.mins += durNum;
+              gameGenreStatsMap.set(gameGenre, cur);
+            }
+
+            streamRecords.push({ date, title, mins: durNum });
+          } else if (gameGenre) {
+            const cur = gameGenreStatsMap.get(gameGenre) || { genre: gameGenre, count: 0, mins: 0 };
+            cur.count += 1;
+            gameGenreStatsMap.set(gameGenre, cur);
+          }
+        }
+      }
+
+      const avgHours = streamCount > 0 ? ((totalStreamMins / 60) / streamCount).toFixed(1) : '0.0';
+
+      const gameHoursRanking = withCompetitionRanks(
+        Array.from(gameMinsMap.entries())
+          .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'ja'))
+          .slice(0, 10)
+          .map(([name, mins]) => ({ name, mins })),
+        (item) => item.mins
+      );
+
+      const gameCountRanking = withCompetitionRanks(
+        Array.from(gameCountMap.entries())
+          .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'ja'))
+          .slice(0, 10)
+          .map(([name, count]) => ({ name, count })),
+        (item) => item.count
+      );
+
+      const gameGenres = withCompetitionRanks(
+        Array.from(gameGenreStatsMap.values())
+          .sort((a, b) => b.mins - a.mins || b.count - a.count || a.genre.localeCompare(b.genre, 'ja')),
+        (item) => item.mins
+      );
+
+      const collabRanking = withCompetitionRanks(
+        Array.from(collabCountMap.entries())
+          .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'ja'))
+          .slice(0, 10)
+          .map(([name, count]) => ({ name, count })),
+        (item) => item.count
+      );
+
+      const longest = withCompetitionRanks(
+        [...streamRecords].sort((a, b) => b.mins - a.mins).slice(0, 5),
+        (item) => item.mins
+      );
+      const shortest = withCompetitionRanks(
+        [...streamRecords].sort((a, b) => a.mins - b.mins).slice(0, 5),
+        (item) => item.mins
+      );
+
+      const genreTotal = genreOrder.reduce((acc, g) => acc + genreCounts[g], 0);
+      const genreShares = genreOrder.map((g) => {
+        const cnt = genreCounts[g];
+        const pct = genreTotal > 0 ? ((cnt / genreTotal) * 100).toFixed(1) : '0.0';
+        return { label: g, count: cnt, pct };
+      });
+
+      return {
+        summary: [
+          { label: '配信回数', value: String(streamCount), unit: '回' },
+          { label: '総配信時間', value: (totalStreamMins / 60).toFixed(1), unit: '時間' },
+          { label: '平均配信時間', value: avgHours, unit: '時間' },
+          { label: 'コラボ回数', value: String(personCollabCount), unit: '回' },
+        ],
+        weekdays: {
+          labels: WEEKDAY_ORDER,
+          counts: WEEKDAY_ORDER.map((d) => weekdayCounts[d]),
+          hours: WEEKDAY_ORDER.map((d) => Number((weekdayMins[d] / 60).toFixed(1))),
+        },
+        genres: {
+          labels: genreOrder,
+          values: genreOrder.map((g) => genreCounts[g]),
+          shares: genreShares,
+          total: genreTotal,
+        },
+        startHours: {
+          labels: hourLabels,
+          values: hourCounts,
+        },
+        hourlyHeatmap: {
+          labels: hourLabels,
+          values: activeHourCounts,
+        },
+        durations: {
+          labels: durationBuckets.map((b) => b.label),
+          values: durationBuckets.map((b) => b.count),
+        },
+        gameHoursRanking,
+        gameCountRanking,
+        gameGenres,
+        collabRanking,
+        longest,
+        shortest,
+      };
+    }
+
+    function formatHoursFromMins(mins) {
+      return `${(mins / 60).toFixed(1)} 時間（${mins} 分）`;
+    }
+
+    function makeVerticalGradient(ctx, topColor, bottomColor) {
+      const chartArea = ctx.chart.chartArea;
+      if (!chartArea) return topColor;
+      const grad = ctx.chart.ctx.createLinearGradient(0, chartArea.top, 0, chartArea.bottom);
+      grad.addColorStop(0, topColor);
+      grad.addColorStop(1, bottomColor);
+      return grad;
+    }
+
+    function makeHorizontalGradient(ctx, leftColor, rightColor) {
+      const chartArea = ctx.chart.chartArea;
+      if (!chartArea) return rightColor;
+      const grad = ctx.chart.ctx.createLinearGradient(chartArea.left, 0, chartArea.right, 0);
+      grad.addColorStop(0, leftColor);
+      grad.addColorStop(1, rightColor);
+      return grad;
+    }
+
+    function renderSummary(data) {
+      document.getElementById('summaryCardsGrid').innerHTML = data.summary.map((item) => `
+        <div class="glass-card rounded-2xl p-3.5 sm:p-4">
+          <p class="text-[11px] text-[#f3d7eb]/70 mb-1">${item.label}</p>
+          <p class="font-maru text-xl sm:text-2xl font-bold text-white tabular-nums text-right">
+            ${item.value}<span class="text-xs sm:text-sm font-normal text-[#f3d7eb]/80 ml-1">${item.unit}</span>
+          </p>
+        </div>
+      `).join('');
+    }
+
+    function renderHourlyHeatmap(data) {
+      const vals = data.hourlyHeatmap?.values || new Array(24).fill(0);
+      const labels = data.hourlyHeatmap?.labels || [];
+      const maxVal = Math.max(1, ...vals);
+
+      document.getElementById('hourlyHeatmapGrid').innerHTML = vals.map((v, idx) => {
+        const ratio = v / maxVal;
+        const alpha = v === 0 ? 0.05 : (0.16 + ratio * 0.72).toFixed(2);
+        const borderAlpha = v === 0 ? 0.1 : (0.25 + ratio * 0.65).toFixed(2);
+        return `
+          <div
+            title="${labels[idx] ?? `${idx}時`}: ${v}枠"
+            style="background-color: rgba(205, 135, 185, ${alpha}); border-color: rgba(247, 200, 230, ${borderAlpha});"
+            class="rounded-xl border px-1.5 py-2 text-center transition"
+          >
+            <div class="text-[10px] text-[#f3d7eb]/80">${labels[idx] ?? `${idx}時`}</div>
+            <div class="font-maru text-[12px] font-bold text-white tabular-nums mt-0.5">${v}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderGenreShareList(data) {
+      const shares = data.genres?.shares || [];
+      document.getElementById('genreShareList').innerHTML = shares.map((s) => `
+        <div class="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-xl bg-white/[0.04] border border-white/10">
+          <span class="text-xs text-[#f3d7eb]/90 font-medium">${s.label}</span>
+          <span class="text-sm sm:text-base font-bold text-white text-right">${s.pct}%</span>
+        </div>
+      `).join('');
+    }
+
+    function destroyChartIfExists(key) {
+      if (chartInstances[key]) {
+        chartInstances[key].destroy();
+        chartInstances[key] = null;
+      }
+    }
+
+    function renderCharts(data) {
+      if (typeof Chart === 'undefined') return;
+
+      const commonScaleStyle = {
+        ticks: { color: 'rgba(255, 249, 252, 0.78)', font: { size: 11 } },
+        grid: { color: 'rgba(243, 215, 235, 0.10)' },
+      };
+
+      destroyChartIfExists('weekday');
+      const wdVals = data.weekdays.counts;
+      const maxWdVal = Math.max(...wdVals, 0);
+      chartInstances.weekday = new Chart(document.getElementById('weekdayChart'), {
+        type: 'bar',
+        data: {
+          labels: data.weekdays.labels,
+          datasets: [{
+            label: '回数',
+            data: wdVals,
+            backgroundColor: (ctx) => {
+              const v = wdVals[ctx.dataIndex] ?? 0;
+              return v > 0 && v === maxWdVal
+                ? makeVerticalGradient(ctx, 'rgba(255, 196, 236, 0.96)', 'rgba(205, 102, 173, 0.55)')
+                : makeVerticalGradient(ctx, 'rgba(205, 135, 185, 0.78)', 'rgba(120, 56, 102, 0.35)');
+            },
+            borderColor: (ctx) => {
+              const v = wdVals[ctx.dataIndex] ?? 0;
+              return v > 0 && v === maxWdVal ? '#ffffff' : '#e59cc9';
+            },
+            borderWidth: (ctx) => (wdVals[ctx.dataIndex] > 0 && wdVals[ctx.dataIndex] === maxWdVal ? 2 : 1),
+            borderRadius: { topLeft: 8, topRight: 8 },
+            borderSkipped: 'bottom',
+          }],
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                label: (ctx) => {
+                  const h = data.weekdays.hours?.[ctx.dataIndex] ?? 0;
+                  return ` ${ctx.parsed.y} 回（${h} 時間）`;
+                },
+              },
+            },
+          },
+          scales: {
+            x: { ...commonScaleStyle, ticks: { color: '#fff9fc', font: { size: 11 } } },
+            y: { ...commonScaleStyle, beginAtZero: true },
+          },
+        },
+      });
+
+      destroyChartIfExists('startHour');
+      const hourVals = data.startHours.values;
+      const maxHourVal = Math.max(...hourVals, 0);
+      chartInstances.startHour = new Chart(document.getElementById('startHourChart'), {
+        type: 'bar',
+        data: {
+          labels: data.startHours.labels,
+          datasets: [{
+            label: '回数',
+            data: hourVals,
+            backgroundColor: (ctx) => {
+              const v = hourVals[ctx.dataIndex] ?? 0;
+              return v > 0 && v === maxHourVal
+                ? makeVerticalGradient(ctx, 'rgba(255, 196, 236, 0.96)', 'rgba(205, 102, 173, 0.55)')
+                : makeVerticalGradient(ctx, 'rgba(205, 135, 185, 0.78)', 'rgba(120, 56, 102, 0.35)');
+            },
+            borderColor: (ctx) => {
+              const v = hourVals[ctx.dataIndex] ?? 0;
+              return v > 0 && v === maxHourVal ? '#ffffff' : '#e59cc9';
+            },
+            borderWidth: (ctx) => (hourVals[ctx.dataIndex] > 0 && hourVals[ctx.dataIndex] === maxHourVal ? 2 : 1),
+            borderRadius: { topLeft: 8, topRight: 8 },
+            borderSkipped: 'bottom',
+          }],
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: { callbacks: { label: (ctx) => ` ${ctx.parsed.y} 回` } },
+          },
+          scales: {
+            x: {
+              ...commonScaleStyle,
+              ticks: { color: 'rgba(255, 249, 252, 0.75)', font: { size: 9.5 }, maxRotation: 0 },
+            },
+            y: { ...commonScaleStyle, beginAtZero: true },
+          },
+        },
+      });
+
+      destroyChartIfExists('duration');
+      const durVals = data.durations.values;
+      const maxDurVal = Math.max(...durVals, 0);
+      chartInstances.duration = new Chart(document.getElementById('durationChart'), {
+        type: 'bar',
+        data: {
+          labels: data.durations.labels,
+          datasets: [{
+            label: '回数',
+            data: durVals,
+            backgroundColor: (ctx) => {
+              const v = durVals[ctx.dataIndex] ?? 0;
+              return v > 0 && v === maxDurVal
+                ? makeVerticalGradient(ctx, 'rgba(255, 214, 242, 0.96)', 'rgba(186, 86, 156, 0.55)')
+                : makeVerticalGradient(ctx, 'rgba(176, 102, 155, 0.76)', 'rgba(98, 45, 84, 0.35)');
+            },
+            borderColor: (ctx) => {
+              const v = durVals[ctx.dataIndex] ?? 0;
+              return v > 0 && v === maxDurVal ? '#ffffff' : '#d68ec0';
+            },
+            borderWidth: (ctx) => (durVals[ctx.dataIndex] > 0 && durVals[ctx.dataIndex] === maxDurVal ? 2 : 1),
+            borderRadius: { topLeft: 8, topRight: 8 },
+            borderSkipped: 'bottom',
+          }],
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: { callbacks: { label: (ctx) => ` ${ctx.parsed.y} 回` } },
+          },
+          scales: {
+            x: {
+              ...commonScaleStyle,
+              ticks: { color: 'rgba(255, 249, 252, 0.78)', font: { size: 10 } },
+            },
+            y: { ...commonScaleStyle, beginAtZero: true },
+          },
+        },
+      });
+
+      destroyChartIfExists('genre');
+      const genreVals = data.genres.values;
+      const genreTotal = data.genres.total || 0;
+      chartInstances.genre = new Chart(document.getElementById('genreChart'), {
+        type: 'bar',
+        data: {
+          labels: data.genres.labels,
+          datasets: [{
+            label: '回数',
+            data: genreVals,
+            backgroundColor: (ctx) => {
+              const alphaBoost = Math.max(0.45, 0.94 - ctx.dataIndex * 0.11);
+              return makeHorizontalGradient(
+                ctx,
+                `rgba(158, 88, 138, ${alphaBoost * 0.78})`,
+                `rgba(255, 168, 226, ${alphaBoost})`
+              );
+            },
+            borderColor: '#f7c8e6',
+            borderWidth: 1.5,
+            borderRadius: { topRight: 8, bottomRight: 8 },
+            borderSkipped: 'left',
+          }],
+        },
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                label: (ctx) => {
+                  const val = ctx.parsed.x ?? 0;
+                  const pct = genreTotal > 0 ? ((val / genreTotal) * 100).toFixed(1) : '0.0';
+                  return ` ${val} 回（${pct}%）`;
+                },
+              },
+            },
+          },
+          scales: {
+            x: { ...commonScaleStyle, beginAtZero: true },
+            y: {
+              ticks: { color: '#fff9fc', font: { size: 11 } },
+              grid: { display: false },
+            },
+          },
+        },
+      });
+    }
+
+    function renderRankingsAndGenres(data) {
+      document.getElementById('gameGenreList').innerHTML = (data.gameGenres || []).map((g) => `
+        <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-white/[0.04] border border-white/10">
+          <div class="flex items-center gap-2 min-w-0">
+            ${renderRankText(g.rank)}
+            <span class="text-white font-medium break-words leading-snug">${g.genre}</span>
+          </div>
+          <span class="text-[#f3d7eb] font-semibold tabular-nums shrink-0">
+            ${(g.mins / 60).toFixed(1)} 時間（${g.count} 回）
+          </span>
+        </div>
+      `).join('');
+
+      document.getElementById('collabRankingList').innerHTML = (data.collabRanking || []).map((row) => `
+        <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-white/[0.04] border border-white/10">
+          <div class="flex items-center gap-2 min-w-0">
+            ${renderRankText(row.rank)}
+            <span class="text-white font-medium break-words leading-snug">${row.name}</span>
+          </div>
+          <span class="font-bold text-[#f3d7eb] tabular-nums shrink-0">${row.count} 回</span>
+        </div>
+      `).join('');
+
+      document.getElementById('gameHoursRankingList').innerHTML = (data.gameHoursRanking || []).map((row) => `
+        <div class="p-2.5 rounded-xl bg-white/[0.04] border border-white/10 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2 min-w-0">
+            ${renderRankText(row.rank)}
+            <span class="text-white font-medium break-words leading-snug">${row.name}</span>
+          </div>
+          <span class="font-bold text-[#f3d7eb] tabular-nums shrink-0">${(row.mins / 60).toFixed(1)} 時間</span>
+        </div>
+      `).join('');
+
+      document.getElementById('gameCountRankingList').innerHTML = (data.gameCountRanking || []).map((row) => `
+        <div class="p-2.5 rounded-xl bg-white/[0.04] border border-white/10 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2 min-w-0">
+            ${renderRankText(row.rank)}
+            <span class="text-white font-medium break-words leading-snug">${row.name}</span>
+          </div>
+          <span class="font-bold text-[#f3d7eb] tabular-nums shrink-0">${row.count} 回</span>
+        </div>
+      `).join('');
+
+      document.getElementById('longestList').innerHTML = data.longest.map((item) => `
+        <div class="p-2.5 rounded-xl bg-white/[0.04] border border-white/10 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2 min-w-0">
+            ${renderRankText(item.rank)}
+            <span class="text-white break-words leading-snug">${item.title}</span>
+          </div>
+          <span class="text-[#f3d7eb] font-semibold tabular-nums shrink-0">${formatHoursFromMins(item.mins)}</span>
+        </div>
+      `).join('');
+
+      document.getElementById('shortestList').innerHTML = data.shortest.map((item) => `
+        <div class="p-2.5 rounded-xl bg-white/[0.04] border border-white/10 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2 min-w-0">
+            ${renderRankText(item.rank)}
+            <span class="text-white break-words leading-snug">${item.title}</span>
+          </div>
+          <span class="text-[#f3d7eb] font-semibold tabular-nums shrink-0">${formatHoursFromMins(item.mins)}</span>
+        </div>
+      `).join('');
+    }
+
+    function applyAggregatedData(data) {
+      renderSummary(data);
+      renderHourlyHeatmap(data);
+      renderGenreShareList(data);
+      renderRankingsAndGenres(data);
+      renderCharts(data);
+    }
+
+    function readSessionCache() {
+      try {
+        const raw = window.sessionStorage.getItem(CACHE_KEY);
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        return parsed && parsed.summary ? parsed : null;
+      } catch (_) {
+        return null;
+      }
+    }
+
+    function writeSessionCache(data) {
+      try {
+        window.sessionStorage.setItem(CACHE_KEY, JSON.stringify(data));
+      } catch (_) {
+        // ストレージ容量超過や制限時は無視
+      }
+    }
+
+    async function initStatsPage() {
+      const cached = readSessionCache();
+      if (cached) {
+        applyAggregatedData(cached);
+      }
+
+      try {
+        const res = await fetch(GAS_WEBAPP_URL, { cache: 'no-store' });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const payload = await res.json();
+        const rows = normalizeRowsFromPayload(payload);
+        if (rows.length > 0) {
+          const freshData = aggregateSheetRows(rows);
+          writeSessionCache(freshData);
+          applyAggregatedData(freshData);
+        }
+      } catch (_) {
+        // 読み込み失敗時は既存表示を維持
+      }
+    }
+
+    initStatsPage();
+  </script>
+</body>
+</html>
