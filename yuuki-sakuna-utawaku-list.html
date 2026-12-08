@@ -24,7 +24,7 @@
   <meta name="twitter:title" content="さくたん 歌枠リスト 🎀🐾｜さくたん 応援・制作物まとめ" />
   <meta name="twitter:description" content="さくたんが歌枠で歌った楽曲・セトリ・キー・歌唱回数をまとめた非公式アーカイブ" />
   <meta name="twitter:image" content="https://harukuro-aqua.github.io/yuuki-sakuna/ogp-utawaku-list.jpg" />
-  
+
   <link rel="icon" type="image/png" href="favicon.png" />
   <link rel="apple-touch-icon" href="favicon.png" />
 
@@ -34,7 +34,7 @@
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;800&family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet" />
 
   <script>
     tailwind.config = {
@@ -75,6 +75,20 @@
       color: #fff9fc;
       border-color: rgba(255, 249, 252, 0.45);
       box-shadow: 0 4px 14px rgba(205, 135, 185, 0.35);
+    }
+
+    .badge-first-gold {
+      background: linear-gradient(135deg, #fff1a8 0%, #f5b935 48%, #c98216 100%);
+      color: #2b1600;
+      border: 1px solid rgba(255, 244, 186, 0.85);
+      box-shadow: 0 0 10px rgba(245, 185, 53, 0.42);
+    }
+
+    .badge-count-pink {
+      background: rgba(205, 135, 185, 0.16);
+      color: #f3d7eb;
+      border: 1px solid rgba(205, 135, 185, 0.42);
+      font-variant-numeric: tabular-nums;
     }
   </style>
 </head>
@@ -326,13 +340,48 @@
 
   </div>
 
+  <!-- 実キー補足ポップアップ -->
+  <div id="keyPopupOverlay" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/65 backdrop-blur-xs">
+    <div id="keyPopupCard" class="w-full max-w-sm rounded-2xl p-5 bg-[#291724] border border-[#f3d7eb]/25 shadow-2xl space-y-3.5">
+      <div class="flex items-start justify-between gap-2">
+        <div>
+          <span class="inline-block px-2 py-0.5 rounded text-[10px] font-bold bg-[#cd87b9]/25 text-[#f3d7eb] border border-[#cd87b9]/40 mb-1">
+            🎤 キー情報の補足
+          </span>
+          <h3 id="popupSongTitle" class="font-maru text-base font-bold text-white leading-snug"></h3>
+          <p id="popupSongArtist" class="text-xs text-[#f3d7eb]/70 mt-0.5"></p>
+        </div>
+        <button id="closeKeyPopupBtn" type="button" class="text-[#f3d7eb]/70 hover:text-white text-lg leading-none px-1 cursor-pointer">
+          ×
+        </button>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2.5 text-center">
+        <div class="rounded-xl bg-black/30 border border-white/10 p-2.5">
+          <div class="text-[10px] text-[#f3d7eb]/65">さくたんの歌唱キー</div>
+          <div id="popupStreamKey" class="text-sm font-bold text-white mt-0.5">-</div>
+        </div>
+        <div class="rounded-xl bg-[#cd87b9]/15 border border-[#cd87b9]/40 p-2.5">
+          <div class="text-[10px] text-[#f3d7eb]/80">実際の歌唱キー</div>
+          <div id="popupKaraokeKey" class="text-sm font-bold text-amber-200 mt-0.5">-</div>
+        </div>
+      </div>
+
+      <p class="text-[9px] text-[#f3d7eb]/65 leading-relaxed">
+        ※さくたんの配信での音源キーとカラオケ等で使用する場合の<br>　歌唱キーが異なる場合に表示しています。
+      </p>
+    </div>
+  </div>
+
   <script>
     const GAS_API_URL = 'https://script.google.com/macros/s/AKfycbw2eEQ5IkJ_AJzdYtEuM9fTrt2MmmSXp_qq6x3pRHeha4UIC4ANF73dsifwYQh0Yariiw/exec';
+    const CACHE_STORAGE_KEY = 'sakuna_utawaku_cache_v1';
 
     let ALL_STREAMS = [];
     let currentMode = 'streams';
     let currentStatTab = 'year';
     let selectedYearFilter = '';
+    let isRevalidating = false;
 
     const mainContent = document.getElementById('mainContent');
     const searchInput = document.getElementById('searchInput');
@@ -349,18 +398,8 @@
     const jumpToSongsBtn = document.getElementById('jumpToSongsBtn');
     const songsFilterSection = document.getElementById('songsFilterSection');
 
-    function renderKeyBadge(keyText) {
-      if (!keyText) return '';
-      let styleClass = 'bg-white/10 text-[#f3d7eb]/80 border-white/15';
-      if (keyText.includes('原曲')) {
-        styleClass = 'bg-rose-500/20 text-rose-200 border-rose-400/35';
-      } else if (keyText.startsWith('+') || keyText.startsWith('＋')) {
-        styleClass = 'bg-amber-500/20 text-amber-200 border-amber-400/35';
-      } else if (keyText.startsWith('-') || keyText.startsWith('－') || keyText.startsWith('−')) {
-        styleClass = 'bg-sky-500/20 text-sky-200 border-sky-400/35';
-      }
-      return `<span class="inline-block px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-md text-[11px] sm:text-xs font-semibold border ${styleClass}">${escapeHtml(keyText)}</span>`;
-    }
+    const keyPopupOverlay = document.getElementById('keyPopupOverlay');
+    const closeKeyPopupBtn = document.getElementById('closeKeyPopupBtn');
 
     function escapeHtml(str) {
       return String(str || '')
@@ -368,6 +407,236 @@
         .replace(/</g, '&lt;')
         .replace(/>/g, '&gt;')
         .replace(/"/g, '&quot;');
+    }
+
+    function normalizeSongIdentity(song) {
+      const t = String(song.title || '')
+        .replace(/[（(]初[）)]/g, '')
+        .replace(/[\s\u3000]+/g, '')
+        .replace(/[〜～]/g, '〜')
+        .toLowerCase();
+      const a = String(song.artist || '')
+        .replace(/[\s\u3000]+/g, '')
+        .toLowerCase();
+      return `${t}___${a}`;
+    }
+
+    function cleanNoteText(note) {
+      if (!note) return '';
+      return String(note)
+        .replace(/[（(]初[）)]/g, '')
+        .replace(/^[／/、,\s]+|[／/、,\s]+$/g, '')
+        .trim();
+    }
+
+    function getKaraokeKey(song) {
+      const raw = song.karaokeKey ?? song.actualKey ?? song.realKey ?? song.joysoundKey ?? '';
+      return String(raw || '').trim();
+    }
+
+    function hasDifferentKaraokeKey(song) {
+      const kKey = getKaraokeKey(song);
+      if (!kKey) return false;
+      const sKey = String(song.key || '').trim();
+      return kKey !== sKey;
+    }
+
+    // 歌唱回数（1回目＝初、2回目以降＝2〜99）を全歌唱履歴から算出
+    function computePlayCountMap(streams) {
+      const counter = new Map();
+      const map = new WeakMap();
+
+      streams.forEach((stream) => {
+        (stream.songs || []).forEach((song) => {
+          const id = normalizeSongIdentity(song);
+          const nextCount = (counter.get(id) || 0) + 1;
+          counter.set(id, nextCount);
+          map.set(song, nextCount);
+        });
+      });
+
+      return map;
+    }
+
+    function renderPlayCountBadge(playCount) {
+      if (!playCount || playCount < 1) return '';
+      if (playCount === 1) {
+        return `
+          <span class="badge-first-gold inline-flex items-center justify-center w-6 h-6 sm:w-7 sm:h-7 rounded-full text-[10px] sm:text-xs font-extrabold leading-none shrink-0" title="初歌唱">
+            初
+          </span>
+        `;
+      }
+      const displayNum = playCount > 99 ? '99+' : String(playCount);
+      return `
+        <span class="badge-count-pink inline-flex items-center justify-center w-6 h-6 sm:w-7 sm:h-7 rounded-full text-[10px] sm:text-xs font-bold leading-none shrink-0" title="通算 ${playCount} 回目">
+          ${escapeHtml(displayNum)}
+        </span>
+      `;
+    }
+
+    function renderKaraokeKeyIcon(song) {
+      if (!hasDifferentKaraokeKey(song)) return '';
+      const kKey = getKaraokeKey(song);
+      return `
+        <button
+          type="button"
+          data-song-title="${escapeHtml(song.title || '')}"
+          data-song-artist="${escapeHtml(song.artist || '')}"
+          data-stream-key="${escapeHtml(song.key || '未記載')}"
+          data-karaoke-key="${escapeHtml(kKey)}"
+          class="karaoke-info-btn inline-flex items-center justify-center w-7 h-6 rounded-md bg-white/95 hover:bg-white text-[#2b1600] border border-white shadow-sm transition cursor-pointer shrink-0"
+          title="実キー補足を表示（${escapeHtml(kKey)}）"
+          aria-label="実キー補足を表示"
+        >
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z" />
+            <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+            <line x1="12" y1="19" x2="12" y2="22" />
+          </svg>
+        </button>
+      `;
+    }
+
+    function openKeyPopup(title, artist, streamKey, karaokeKey) {
+      document.getElementById('popupSongTitle').textContent = title;
+      document.getElementById('popupSongArtist').textContent = artist;
+      document.getElementById('popupStreamKey').textContent = streamKey;
+      document.getElementById('popupKaraokeKey').textContent = karaokeKey;
+      keyPopupOverlay.classList.remove('hidden');
+      keyPopupOverlay.classList.add('flex');
+    }
+
+    function closeKeyPopup() {
+      keyPopupOverlay.classList.add('hidden');
+      keyPopupOverlay.classList.remove('flex');
+    }
+
+    function toFullWidthKeyText(str) {
+      if (!str) return '';
+      return String(str)
+        .replace(/[\-－−]/g, '－')
+        .replace(/[\+＋]/g, '＋')
+        .replace(/[A-Za-z0-9]/g, (ch) => String.fromCharCode(ch.charCodeAt(0) + 0xFEE0))
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
+    function renderKeyBadge(keyText) {
+      if (!keyText) return '';
+      const fullKeyText = toFullWidthKeyText(keyText);
+      let styleClass = 'bg-white/10 text-[#f3d7eb]/90 border-white/20';
+      if (fullKeyText.includes('原曲')) {
+        styleClass = 'bg-rose-500/20 text-rose-100 border-rose-300/35';
+      } else if (fullKeyText.startsWith('＋')) {
+        styleClass = 'bg-amber-500/20 text-amber-100 border-amber-300/35';
+      } else if (fullKeyText.startsWith('－')) {
+        styleClass = 'bg-sky-500/20 text-sky-100 border-sky-300/35';
+      }
+      return `<span class="inline-block px-2.5 py-1 rounded-md text-xs sm:text-sm font-medium tracking-wide leading-none whitespace-nowrap border ${styleClass}" style="font-variant-numeric: tabular-nums; font-family: 'M PLUS Rounded 1c', 'Zen Maru Gothic', 'Hiragino Maru Gothic ProN', sans-serif;">${escapeHtml(fullKeyText)}</span>`;
+    }
+
+    function openKaraokeKeyInfo(btn) {
+      const overlay = document.getElementById('keyPopupOverlay');
+      if (!overlay) return;
+
+      const title = btn.dataset.songTitle || '';
+      const artist = btn.dataset.songArtist || '';
+      const mainKey = btn.dataset.mainKey ? toFullWidthKeyText(btn.dataset.mainKey) : '-';
+      const karaokeKey = btn.dataset.karaokeKey ? toFullWidthKeyText(btn.dataset.karaokeKey) : '-';
+
+      const titleEl = document.getElementById('popupSongTitle');
+      const artistEl = document.getElementById('popupSongArtist');
+      const streamKeyEl = document.getElementById('popupStreamKey');
+      const karaokeKeyEl = document.getElementById('popupKaraokeKey');
+
+      if (titleEl) titleEl.textContent = title;
+      if (artistEl) artistEl.textContent = artist;
+      if (streamKeyEl) streamKeyEl.textContent = mainKey;
+      if (karaokeKeyEl) karaokeKeyEl.textContent = karaokeKey;
+
+      overlay.classList.remove('hidden');
+      overlay.classList.add('flex');
+    }
+
+    function closeKaraokeKeyInfo() {
+      const overlay = document.getElementById('keyPopupOverlay');
+      if (!overlay) return;
+      overlay.classList.add('hidden');
+      overlay.classList.remove('flex');
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const closeBtn = document.getElementById('closeKeyPopupBtn');
+      const overlay = document.getElementById('keyPopupOverlay');
+
+      if (closeBtn) {
+        closeBtn.addEventListener('click', closeKaraokeKeyInfo);
+      }
+      if (overlay) {
+        overlay.addEventListener('click', (e) => {
+          if (e.target === overlay) {
+            closeKaraokeKeyInfo();
+          }
+        });
+      }
+    });
+
+    function renderKeyArea(song) {
+      const fullKeyText = toFullWidthKeyText(song.key || '');
+      if (!fullKeyText) return '';
+
+      let styleClass = 'bg-white/10 text-[#f3d7eb]/90 border-white/20';
+      if (fullKeyText.includes('原曲')) {
+        styleClass = 'bg-rose-500/20 text-rose-100 border-rose-300/35';
+      } else if (fullKeyText.startsWith('＋')) {
+        styleClass = 'bg-amber-500/20 text-amber-100 border-amber-300/35';
+      } else if (fullKeyText.startsWith('－')) {
+        styleClass = 'bg-sky-500/20 text-sky-100 border-sky-300/35';
+      }
+
+      const rawKaraoke = song.karaokeKey || song.realKey || '';
+      const hasNote = Boolean(String(rawKaraoke).trim());
+
+      // 補足情報がない曲はただのバッジ表示（押せない）
+      if (!hasNote) {
+        return `
+          <span class="inline-block px-2.5 py-1 rounded-md text-xs sm:text-sm font-medium tracking-wide leading-none whitespace-nowrap border ${styleClass}" style="font-variant-numeric: tabular-nums; font-family: 'M PLUS Rounded 1c', 'Zen Maru Gothic', 'Hiragino Maru Gothic ProN', sans-serif;">
+            ${escapeHtml(fullKeyText)}
+          </span>
+        `;
+      }
+
+      const karaokeAttr = escapeHtml(String(rawKaraoke));
+      const mainKeyAttr = escapeHtml(String(song.key || ''));
+      const titleAttr = escapeHtml(String(song.title || ''));
+      const rawArtist = song.artist || song.artistName || song.singer || '';
+      const artistAttr = escapeHtml(String(rawArtist));
+      const hoverClass = fullKeyText.includes('原曲')
+        ? 'hover:bg-rose-500/30'
+        : fullKeyText.startsWith('＋')
+          ? 'hover:bg-amber-500/30'
+          : fullKeyText.startsWith('－')
+            ? 'hover:bg-sky-500/30'
+            : 'hover:bg-white/15';
+
+      // 補足がある曲はキー枠ごとボタン化
+      return `
+        <button
+          type="button"
+          aria-label="キーの補足を表示"
+          data-song-title="${titleAttr}"
+          data-song-artist="${artistAttr}"
+          data-main-key="${mainKeyAttr}"
+          data-karaoke-key="${karaokeAttr}"
+          onclick="openKaraokeKeyInfo(this)"
+          class="inline-flex items-center gap-1.5 pl-2.5 pr-1.5 py-1 rounded-md text-xs sm:text-sm font-medium tracking-wide leading-none whitespace-nowrap border transition cursor-pointer ${styleClass} ${hoverClass}"
+          style="font-variant-numeric: tabular-nums; font-family: 'M PLUS Rounded 1c', 'Zen Maru Gothic', 'Hiragino Maru Gothic ProN', sans-serif;"
+        >
+          <span>${escapeHtml(fullKeyText)}</span>
+          <span aria-hidden="true" class="inline-flex items-center justify-center w-4 h-4 rounded-full text-[10px] font-serif italic font-bold leading-none bg-white/15 border border-white/25">i</span>
+        </button>
+      `;
     }
 
     function normalizeYear(releaseStr) {
@@ -396,6 +665,7 @@
       const q = searchInput.value.trim().toLowerCase();
       const g = genreFilter.value;
       const k = keyFilter.value;
+      const kKey = getKaraokeKey(song);
 
       if (selectedYearFilter) {
         const y = normalizeYear(song.release);
@@ -403,7 +673,7 @@
       }
 
       if (q) {
-        const hay = `${song.title} ${song.artist} ${song.tieup} ${song.release} ${song.note}`.toLowerCase();
+        const hay = `${song.title} ${song.artist} ${song.tieup} ${song.release} ${cleanNoteText(song.note)} ${kKey}`.toLowerCase();
         if (!hay.includes(q)) return false;
       }
       if (g && song.genre !== g) return false;
@@ -419,7 +689,7 @@
     function getAllSongs() {
       const list = [];
       ALL_STREAMS.forEach((st) => {
-        st.songs.forEach((s) => list.push(s));
+        (st.songs || []).forEach((s) => list.push(s));
       });
       return list;
     }
@@ -545,28 +815,27 @@
       });
     }
 
-    function render() {
-      if (currentMode === 'streams') {
-        renderStreamsView();
-      } else {
-        renderRankingView();
-      }
+    function bindDynamicEvents() {
+      document.querySelectorAll('.karaoke-info-btn').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          openKeyPopup(
+            btn.getAttribute('data-song-title') || '',
+            btn.getAttribute('data-song-artist') || '',
+            btn.getAttribute('data-stream-key') || '未記載',
+            btn.getAttribute('data-karaoke-key') || ''
+          );
+        });
+      });
     }
 
-    function renderAll() {
-      updateActiveYearUi();
-      renderYearDistribution();
-      renderStatRanking();
-      render();
-    }
-
-    function renderStreamsView() {
+    function renderStreamsView(playCountMap) {
       const orderedStreams = [...ALL_STREAMS].reverse();
       let matchedSongCount = 0;
       let matchedStreamCount = 0;
 
       const html = orderedStreams.map((stream) => {
-        const filteredSongs = stream.songs.filter(matchesFilter);
+        const filteredSongs = (stream.songs || []).filter(matchesFilter);
         if (filteredSongs.length === 0) return '';
 
         matchedStreamCount++;
@@ -582,23 +851,27 @@
           : '';
 
         const songsRowsHtml = filteredSongs.map((s) => {
-          const noteBadge = s.note
-            ? `<span class="px-1.5 sm:px-2 py-0.5 rounded text-[10px] sm:text-xs font-bold bg-[#cd87b9]/25 text-[#f3d7eb] border border-[#cd87b9]/40">${escapeHtml(s.note)}</span>`
+          const cleanedNote = cleanNoteText(s.note);
+          const noteBadge = cleanedNote
+            ? `<span class="px-2 sm:px-2.5 py-0.5 rounded text-xs sm:text-sm font-bold bg-[#cd87b9]/25 text-[#f3d7eb] border border-[#cd87b9]/40">${escapeHtml(cleanedNote)}</span>`
             : '';
           const genreBadge = s.genre
-            ? `<span class="px-1.5 sm:px-2 py-0.5 rounded text-[10px] sm:text-xs bg-white/5 text-[#f3d7eb]/70 border border-white/10">${escapeHtml(s.genre)}</span>`
+            ? `<span class="px-2 sm:px-2.5 py-0.5 sm:py-1 rounded text-xs sm:text-sm bg-white/5 text-[#f3d7eb]/70 border border-white/10">${escapeHtml(s.genre)}</span>`
             : '';
+          const playCountBadge = renderPlayCountBadge(playCountMap.get(s));
+          const karaokeIcon = renderKaraokeKeyIcon(s);
 
           return `
-            <div class="flex items-start sm:items-center justify-between gap-3 py-2.5 sm:py-3.5 px-3 sm:px-4 rounded-xl bg-white/[0.025] hover:bg-white/[0.06] border border-white/[0.06] transition">
+            <div class="flex items-start sm:items-center justify-between gap-3 py-3 sm:py-4 px-3.5 sm:px-4 rounded-xl bg-white/[0.025] hover:bg-white/[0.06] border border-white/[0.06] transition">
               <div class="flex items-start gap-2.5 sm:gap-3.5 min-w-0 flex-1">
-                <span class="shrink-0 w-6 sm:w-7 text-right font-maru text-xs sm:text-base font-bold text-[#cd87b9] pt-0.5">${s.no}.</span>
+                <span class="shrink-0 w-6 sm:w-8 text-right font-maru text-sm sm:text-lg font-bold text-[#cd87b9] pt-0.5">${s.no}.</span>
                 <div class="min-w-0 flex-1">
                   <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
-                    <span class="font-bold text-xs sm:text-lg text-white leading-snug">${escapeHtml(s.title)}</span>
+                    <span class="font-bold text-sm sm:text-xl text-white leading-snug">${escapeHtml(s.title)}</span>
                     ${noteBadge}
+                    ${playCountBadge}
                   </div>
-                  <div class="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] sm:text-xs text-[#f3d7eb]/70 mt-0.5 sm:mt-1">
+                  <div class="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs sm:text-sm text-[#f3d7eb]/70 mt-1">
                     <span>${escapeHtml(s.artist)}</span>
                     ${s.tieup ? `<span class="text-[#f3d7eb]/45">／ ${escapeHtml(s.tieup)}</span>` : ''}
                     ${s.release ? `<span class="text-[#f3d7eb]/40">(${escapeHtml(s.release)})</span>` : ''}
@@ -608,7 +881,9 @@
 
               <div class="shrink-0 flex flex-col sm:flex-row items-end sm:items-center gap-1.5 sm:gap-2">
                 ${genreBadge}
-                ${renderKeyBadge(s.key)}
+                <div class="flex items-center gap-1.5">
+                  ${renderKeyArea(s)}
+                </div>
               </div>
             </div>
           `;
@@ -623,7 +898,7 @@
                   <span class="px-2.5 sm:px-3 py-0.5 rounded-full text-[11px] sm:text-xs font-bold bg-[#cd87b9]/25 text-[#f3d7eb] border border-[#cd87b9]/40">
                     ${escapeHtml(stream.date)}
                   </span>
-                  <span class="text-[11px] sm:text-xs text-[#f3d7eb]/65">全 ${stream.songs.length} 曲</span>
+                  <span class="text-[11px] sm:text-xs text-[#f3d7eb]/65">全 ${(stream.songs || []).length} 曲</span>
                 </div>
                 <h2 class="font-maru text-base sm:text-2xl font-bold text-white leading-snug">
                   ${escapeHtml(stream.title)}
@@ -640,26 +915,31 @@
 
       resultCountLabel.textContent = `${matchedStreamCount} 回の配信・${matchedSongCount} 曲を表示中`;
       mainContent.innerHTML = html || `<div class="glass-card rounded-2xl p-8 text-center text-sm text-[#f3d7eb]/70">条件に一致する楽曲が見つかりませんでした</div>`;
+      bindDynamicEvents();
     }
 
     function renderRankingView() {
       const map = new Map();
 
       ALL_STREAMS.forEach((stream) => {
-        stream.songs.forEach((song) => {
+        (stream.songs || []).forEach((song) => {
           if (!matchesFilter(song)) return;
-          const key = `${song.title}___${song.artist}`;
+          const key = normalizeSongIdentity(song);
           if (!map.has(key)) {
             map.set(key, {
               title: song.title,
               artist: song.artist,
               tieup: song.tieup,
               keys: new Set(),
+              karaokeKeys: new Set(),
               history: []
             });
           }
           const entry = map.get(key);
           if (song.key) entry.keys.add(song.key);
+          if (hasDifferentKaraokeKey(song)) {
+            entry.karaokeKeys.add(`🎤 ${getKaraokeKey(song)}`);
+          }
           entry.history.push({
             date: song.date,
             url: song.streamUrl
@@ -681,6 +961,10 @@
           : 'bg-white/5 text-[#f3d7eb]/70 border-white/10';
 
         const keyBadges = Array.from(item.keys).map(renderKeyBadge).join(' ');
+        const karaokeBadges = Array.from(item.karaokeKeys)
+          .map((kk) => `<span class="inline-block px-2 py-0.5 rounded-md text-[11px] font-semibold bg-amber-400/20 text-amber-200 border border-amber-300/45">${escapeHtml(kk)}</span>`)
+          .join(' ');
+
         const datesHtml = item.history.slice().reverse().map((h) => {
           if (h.url) {
             return `<a href="${escapeHtml(h.url)}" target="_blank" rel="noopener noreferrer" class="px-2 sm:px-2.5 py-0.5 sm:py-1 rounded bg-white/5 hover:bg-[#cd87b9]/25 text-[10px] sm:text-xs text-[#f3d7eb]/80 border border-white/10 transition">${escapeHtml(h.date)} ↗</a>`;
@@ -715,6 +999,7 @@
             <div class="flex flex-wrap items-center justify-between gap-2 pt-2 sm:pt-2.5 border-t border-white/10">
               <div class="flex flex-wrap items-center gap-1.5">
                 ${keyBadges}
+                ${karaokeBadges}
               </div>
               <div class="flex flex-wrap items-center gap-1 sm:gap-1.5">
                 ${datesHtml}
@@ -727,39 +1012,118 @@
       mainContent.innerHTML = html || `<div class="glass-card rounded-2xl p-8 text-center text-sm text-[#f3d7eb]/70">条件に一致する楽曲が見つかりませんでした</div>`;
     }
 
-    async function init() {
+    function render() {
+      const playCountMap = computePlayCountMap(ALL_STREAMS);
+      if (currentMode === 'streams') {
+        renderStreamsView(playCountMap);
+      } else {
+        renderRankingView();
+      }
+    }
+
+    function renderAll() {
+      updateActiveYearUi();
+      renderYearDistribution();
+      renderStatRanking();
+      render();
+    }
+
+    function applyDataset(data, { preserveScroll = false } = {}) {
+      const prevScrollY = preserveScroll ? window.scrollY : 0;
+      const prevGenre = genreFilter.value;
+
+      ALL_STREAMS = data.streams || [];
+      document.getElementById('lastUpdatedBadge').textContent = `最終同期：${data.updatedAt || '-'}`;
+
+      let totalSongs = 0;
+      const uniqueSet = new Set();
+      const genreSet = new Set();
+
+      ALL_STREAMS.forEach((st) => {
+        (st.songs || []).forEach((s) => {
+          totalSongs++;
+          uniqueSet.add(normalizeSongIdentity(s));
+          if (s.genre) genreSet.add(s.genre);
+        });
+      });
+
+      document.getElementById('statStreams').textContent = `${ALL_STREAMS.length} 回`;
+      document.getElementById('statTotalSongs').textContent = `${totalSongs} 曲`;
+      document.getElementById('statUniqueSongs').textContent = `${uniqueSet.size} 曲`;
+
+      genreFilter.innerHTML = '<option value="">ジャンル：すべて</option>';
+      Array.from(genreSet).sort().forEach((g) => {
+        const opt = document.createElement('option');
+        opt.value = g;
+        opt.textContent = g;
+        genreFilter.appendChild(opt);
+      });
+      if (prevGenre && Array.from(genreSet).includes(prevGenre)) {
+        genreFilter.value = prevGenre;
+      }
+
+      renderAll();
+
+      if (preserveScroll && prevScrollY > 0) {
+        requestAnimationFrame(() => {
+          window.scrollTo({ top: prevScrollY, behavior: 'instant' });
+        });
+      }
+    }
+
+    function readCachedData() {
       try {
-        const res = await fetch(GAS_API_URL);
-        const data = await res.json();
-        if (data.error) throw new Error(data.error);
+        const raw = sessionStorage.getItem(CACHE_STORAGE_KEY);
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        if (parsed && Array.isArray(parsed.streams)) return parsed;
+      } catch (_) {}
+      return null;
+    }
 
-        ALL_STREAMS = data.streams || [];
-        document.getElementById('lastUpdatedBadge').textContent = `最終同期：${data.updatedAt || '-'}`;
+    function writeCachedData(data) {
+      try {
+        sessionStorage.setItem(CACHE_STORAGE_KEY, JSON.stringify(data));
+      } catch (_) {}
+    }
 
-        let totalSongs = 0;
-        const uniqueSet = new Set();
-        const genreSet = new Set();
+    async function fetchLatestData() {
+      const res = await fetch(GAS_API_URL, { cache: 'no-store' });
+      const data = await res.json();
+      if (data.error) throw new Error(data.error);
+      return data;
+    }
 
-        ALL_STREAMS.forEach((st) => {
-          st.songs.forEach((s) => {
-            totalSongs++;
-            uniqueSet.add(`${s.title}___${s.artist}`);
-            if (s.genre) genreSet.add(s.genre);
-          });
-        });
+    async function revalidateInBackground(currentSerialized) {
+      if (isRevalidating) return;
+      isRevalidating = true;
+      try {
+        const latest = await fetchLatestData();
+        const latestSerialized = JSON.stringify(latest);
+        if (latestSerialized !== currentSerialized) {
+          writeCachedData(latest);
+          applyDataset(latest, { preserveScroll: true });
+        }
+      } catch (err) {
+        console.warn('裏側更新スキップ:', err);
+      } finally {
+        isRevalidating = false;
+      }
+    }
 
-        document.getElementById('statStreams').textContent = `${ALL_STREAMS.length} 回`;
-        document.getElementById('statTotalSongs').textContent = `${totalSongs} 曲`;
-        document.getElementById('statUniqueSongs').textContent = `${uniqueSet.size} 曲`;
+    async function init() {
+      const cached = readCachedData();
+      if (cached) {
+        const cachedSerialized = JSON.stringify(cached);
+        applyDataset(cached, { preserveScroll: false });
+        revalidateInBackground(cachedSerialized);
+        return;
+      }
 
-        Array.from(genreSet).sort().forEach((g) => {
-          const opt = document.createElement('option');
-          opt.value = g;
-          opt.textContent = g;
-          genreFilter.appendChild(opt);
-        });
-
-        renderAll();
+      try {
+        const data = await fetchLatestData();
+        writeCachedData(data);
+        applyDataset(data, { preserveScroll: false });
       } catch (err) {
         console.error(err);
         mainContent.innerHTML = `
@@ -770,6 +1134,11 @@
         `;
       }
     }
+
+    closeKeyPopupBtn.addEventListener('click', closeKeyPopup);
+    keyPopupOverlay.addEventListener('click', (e) => {
+      if (e.target === keyPopupOverlay) closeKeyPopup();
+    });
 
     jumpToSongsBtn.addEventListener('click', () => {
       songsFilterSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
