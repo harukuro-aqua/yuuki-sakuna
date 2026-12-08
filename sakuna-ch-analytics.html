@@ -129,7 +129,7 @@
         </p>
 
         <!-- さくたん 公式リンク -->
-        <div class="flex flex-wrap items-center gap-2 mb-5">
+        <div class="flex flex-wrap items-center gap-2">
           <span class="text-[11px] sm:text-xs text-[#f3d7eb]/70 font-medium mr-1">さくたん公式リンク：</span>
           <a
             href="https://yuuki-sakuna.com/"
@@ -156,6 +156,7 @@
             <span>X (@yuki_sakuna) ↗</span>
           </a>
         </div>
+      </div>
     </header>
 
     <main class="space-y-9">
@@ -284,7 +285,7 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div class="glass-card rounded-2xl p-4 sm:p-5 space-y-2.5 sm:col-span-2">
             <div class="flex items-center justify-between">
-              <h3 class="font-maru text-base font-bold text-white">コラボ相手ランキング TOP10</h3>
+              <h3 class="font-maru text-base font-bold text-white">コラボ相手一覧（ランキング）</h3>
               <span class="text-[11px] text-[#f3d7eb]/60">VTuber・共演者（回）</span>
             </div>
             <div id="collabRankingList" class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs"></div>
@@ -509,18 +510,18 @@
         const weekdayRaw = r[15];
         const gameGenre = String(r[16] ?? '').trim();
 
-        if (collabType === 'VTuber・共演者') {
-          personCollabCount += 1;
-          if (collabPartnersRaw) {
-            const names = collabPartnersRaw.split('、').map((s) => s.trim()).filter(Boolean);
-            for (const name of names) {
-              collabCountMap.set(name, (collabCountMap.get(name) || 0) + 1);
-            }
-          }
-        }
-
         if (kind === '配信') {
           streamCount += 1;
+
+          if (collabType === 'VTuber・共演者') {
+            personCollabCount += 1;
+            if (collabPartnersRaw) {
+              const names = collabPartnersRaw.split('、').map((s) => s.trim()).filter(Boolean);
+              for (const name of names) {
+                collabCountMap.set(name, (collabCountMap.get(name) || 0) + 1);
+              }
+            }
+          }
 
           if (Object.prototype.hasOwnProperty.call(genreCounts, genre)) {
             genreCounts[genre] += 1;
@@ -606,7 +607,7 @@
       const collabRanking = withCompetitionRanks(
         Array.from(collabCountMap.entries())
           .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'ja'))
-          .slice(0, 10)
+          //.slice(0, 10)
           .map(([name, count]) => ({ name, count })),
         (item) => item.count
       );
