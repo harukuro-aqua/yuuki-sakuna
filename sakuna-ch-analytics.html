@@ -88,6 +88,30 @@
     .tabular-nums {
       font-variant-numeric: tabular-nums;
     }
+
+    .rank-crown-gold {
+      background: linear-gradient(135deg, #fff1a8 0%, #f5b935 50%, #c98216 100%);
+      border: 1.5px solid rgba(255, 246, 194, 0.92);
+      box-shadow: 0 0 10px rgba(245, 185, 53, 0.35);
+    }
+
+    .rank-crown-silver {
+      background: linear-gradient(135deg, #f8fafc 0%, #cbd5e1 52%, #64748b 100%);
+      border: 2px solid #94a3b8;
+      box-shadow: 0 0 0 1px rgba(15, 23, 42, 0.55), 0 2px 8px rgba(148, 163, 184, 0.3);
+    }
+
+    .rank-crown-bronze {
+      background: linear-gradient(135deg, #fed7aa 0%, #d97706 55%, #7c2d12 100%);
+      border: 1.5px solid rgba(253, 186, 116, 0.82);
+      box-shadow: 0 2px 8px rgba(180, 83, 9, 0.28);
+    }
+
+    .rank-circle-pink {
+      background: rgba(205, 135, 185, 0.16);
+      color: #f7c8e6;
+      border: 1px solid rgba(205, 135, 185, 0.42);
+    }
   </style>
 </head>
 <body class="antialiased selection:bg-[#cd87b9] selection:text-white">
@@ -185,7 +209,7 @@
               配信時間
             </h2>
           </div>
-          <span class="text-xs text-[#f3d7eb]/60">Live</span>
+          <span class="text-xs text-[#f3d7eb]/60">Streams</span>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -227,9 +251,6 @@
               </div>
               <div id="hourlyHeatmapGrid" class="grid grid-cols-6 sm:grid-cols-8 gap-2"></div>
             </div>
-            <p class="text-[11px] text-[#f3d7eb]/60 leading-relaxed pt-3">
-              ※開始時刻と配信時間から、各時間帯に配信中だった枠数を集計しています。
-            </p>
           </div>
         </div>
       </section>
@@ -288,7 +309,7 @@
               <h3 class="font-maru text-base font-bold text-white">コラボ相手一覧（ランキング）</h3>
               <span class="text-[11px] text-[#f3d7eb]/60">VTuber・共演者（回）</span>
             </div>
-            <div id="collabRankingList" class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs"></div>
+            <div id="collabRankingList" class="grid grid-cols-1 gap-2 text-xs"></div>
           </div>
 
           <div class="glass-card rounded-2xl p-4 sm:p-5 space-y-2.5">
@@ -296,7 +317,7 @@
               <h3 class="font-maru text-base font-bold text-white">ゲーム別 配信時間 TOP10</h3>
               <span class="text-[11px] text-[#f3d7eb]/60">合計時間（時間）</span>
             </div>
-            <div id="gameHoursRankingList" class="space-y-2 text-xs"></div>
+            <div id="gameHoursRankingList" class="space-y-2.5 text-xs"></div>
           </div>
 
           <div class="glass-card rounded-2xl p-4 sm:p-5 space-y-2.5">
@@ -304,12 +325,12 @@
               <h3 class="font-maru text-base font-bold text-white">ゲーム別 枠数 TOP10</h3>
               <span class="text-[11px] text-[#f3d7eb]/60">配信回数（回）</span>
             </div>
-            <div id="gameCountRankingList" class="space-y-2 text-xs"></div>
+            <div id="gameCountRankingList" class="space-y-2.5 text-xs"></div>
           </div>
 
           <div class="glass-card rounded-2xl p-4 sm:p-5 space-y-2.5">
             <div class="flex items-center justify-between">
-              <h3 class="font-maru text-base font-bold text-white">最長配信 TOP5</h3>
+              <h3 class="font-maru text-base font-bold text-white">最長配信 TOP10</h3>
               <span class="text-[11px] text-[#f3d7eb]/60">長時間枠（5分単位）</span>
             </div>
             <div id="longestList" class="space-y-2 text-xs"></div>
@@ -317,7 +338,7 @@
 
           <div class="glass-card rounded-2xl p-4 sm:p-5 space-y-2.5">
             <div class="flex items-center justify-between">
-              <h3 class="font-maru text-base font-bold text-white">最短配信 TOP5</h3>
+              <h3 class="font-maru text-base font-bold text-white">最短配信 TOP10</h3>
               <span class="text-[11px] text-[#f3d7eb]/60">短時間枠（5分単位）</span>
             </div>
             <div id="shortestList" class="space-y-2 text-xs"></div>
@@ -358,26 +379,110 @@
 
   <script>
     const GAS_WEBAPP_URL = 'https://script.google.com/macros/s/AKfycbyRmuxmtDrpDjxI6kDIg_yvTI-OdtOema9J-6FujkbSCaslO500qBYz_ZbqqvE4xL72aA/exec';
-    const CACHE_KEY = 'sakuna_stats_cache_v12';
+    const CACHE_KEY = 'sakuna_stats_cache_v16';
     const TARGET_CHANNEL = 'Sakuna Ch. 結城さくな';
 
     const WEEKDAY_ORDER = ['月', '火', '水', '木', '金', '土', '日'];
-    const CIRCLED_NUMBERS = [
-      '①','②','③','④','⑤','⑥','⑦','⑧','⑨','⑩',
-      '⑪','⑫','⑬','⑭','⑮','⑯','⑰','⑱','⑲','⑳'
-    ];
     const chartInstances = {};
 
-    function formatRankLabel(rank) {
-      const n = Number(rank);
-      if (n >= 1 && n <= CIRCLED_NUMBERS.length) {
-        return CIRCLED_NUMBERS[n - 1];
-      }
-      return `${n}.`;
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
     }
 
+    function sanitizeUrl(url) {
+      const trimmed = String(url ?? '').trim();
+      if (!trimmed) return '';
+      if (/^https?:\/\//i.test(trimmed)) return trimmed;
+      return '';
+    }
+
+    // 1〜3位は数字入りの王冠SVG、4位以降は普通の数字丸バッジ
     function renderRankText(rank) {
-      return `<span class="font-maru text-sm sm:text-base font-bold text-[#f7c8e6] tabular-nums shrink-0 leading-none">${formatRankLabel(rank)}</span>`;
+      const n = Number(rank);
+      if (n === 1 || n === 2 || n === 3) {
+        const cfg = n === 1
+          ? {
+              cls: 'rank-crown-gold',
+              crownFill: '#7c2d12',
+              numFill: '#fffbeb',
+              numStroke: '#7c2d12',
+            }
+          : n === 2
+            ? {
+              cls: 'rank-crown-silver',
+              crownFill: '#334155',
+              numFill: '#f8fafc',
+              numStroke: '#0f172a',
+            }
+            : {
+              cls: 'rank-crown-bronze',
+              crownFill: '#451a03',
+              numFill: '#fff7ed',
+              numStroke: '#451a03',
+            };
+
+        return `
+          <span
+            title="${n}位"
+            class="${cfg.cls} w-8 h-8 sm:w-9 sm:h-9 rounded-xl flex items-center justify-center shrink-0 select-none"
+          >
+            <svg class="w-7 h-7 sm:w-8 sm:h-8" viewBox="0 0 28 28" aria-hidden="true">
+              <path
+                fill="${cfg.crownFill}"
+                d="M2.5 21.5h23v2.5h-23v-2.5zm0-13.5 5.8 5.8L14 5l5.7 8.8 5.8-5.8-2 11.5h-19L2.5 8z"
+              />
+              <text
+                x="14"
+                y="17.8"
+                text-anchor="middle"
+                fill="${cfg.numFill}"
+                stroke="${cfg.numStroke}"
+                stroke-width="2.5"
+                paint-order="stroke fill"
+                font-size="12.5"
+                font-weight="900"
+                font-family="'Zen Maru Gothic', 'Noto Sans JP', sans-serif"
+              >${n}</text>
+            </svg>
+          </span>
+        `;
+      }
+
+      return `
+        <span
+          title="${n}位"
+          class="rank-circle-pink w-7 h-7 sm:w-8 sm:h-8 rounded-full flex items-center justify-center font-maru text-xs sm:text-sm font-bold tabular-nums shrink-0 leading-none select-none"
+        >
+          ${n}
+        </span>
+      `;
+    }
+
+    function normalizeDateKey(rawDate) {
+      if (rawDate instanceof Date && !Number.isNaN(rawDate.getTime())) {
+        const y = rawDate.getFullYear();
+        const m = String(rawDate.getMonth() + 1).padStart(2, '0');
+        const d = String(rawDate.getDate()).padStart(2, '0');
+        return `${y}-${m}-${d}`;
+      }
+      const s = String(rawDate ?? '').trim();
+      if (!s) return '';
+      const m = s.match(/^(\d{4})[\/\-](\d{1,2})[\/\-](\d{1,2})/);
+      if (m) {
+        return `${m[1]}-${m[2].padStart(2, '0')}-${m[3].padStart(2, '0')}`;
+      }
+      const parsed = new Date(s);
+      if (!Number.isNaN(parsed.getTime())) {
+        const y = parsed.getFullYear();
+        const mo = String(parsed.getMonth() + 1).padStart(2, '0');
+        const da = String(parsed.getDate()).padStart(2, '0');
+        return `${y}-${mo}-${da}`;
+      }
+      return s;
     }
 
     function normalizeRowsFromPayload(payload) {
@@ -458,6 +563,14 @@
       });
     }
 
+    function splitCollabNames(raw) {
+      if (!raw) return [];
+      return String(raw)
+        .split(/[、,，]/)
+        .map((s) => s.trim())
+        .filter(Boolean);
+    }
+
     function aggregateSheetRows(rawRows) {
       const genreOrder = ['ゲーム', '雑談', '歌枠', '企画', 'その他'];
       const genreCounts = { ゲーム: 0, 雑談: 0, 歌枠: 0, 企画: 0, その他: 0 };
@@ -484,8 +597,10 @@
 
       const gameMinsMap = new Map();
       const gameCountMap = new Map();
+      const gameHistoryMap = new Map();
       const gameGenreStatsMap = new Map();
       const collabCountMap = new Map();
+      const collabHistoryMap = new Map();
 
       const streamRecords = [];
       let streamCount = 0;
@@ -498,9 +613,10 @@
         const channel = String(r[4] ?? '').trim();
         if (channel !== TARGET_CHANNEL) continue;
 
-        const date = String(r[0] ?? '').trim();
+        const date = normalizeDateKey(r[0]);
         const title = String(r[1] ?? '').trim();
         const genre = String(r[2] ?? '').trim();
+        const url = sanitizeUrl(r[5]);
         const kind = String(r[8] ?? '').trim();
         const startTime = r[9];
         const durNum = Number(String(r[11] ?? '').replace(/,/g, '').trim());
@@ -513,12 +629,16 @@
         if (kind === '配信') {
           streamCount += 1;
 
+          const historyEntry = { date, url, title };
+
           if (collabType === 'VTuber・共演者') {
             personCollabCount += 1;
             if (collabPartnersRaw) {
-              const names = collabPartnersRaw.split('、').map((s) => s.trim()).filter(Boolean);
+              const names = splitCollabNames(collabPartnersRaw);
               for (const name of names) {
                 collabCountMap.set(name, (collabCountMap.get(name) || 0) + 1);
+                if (!collabHistoryMap.has(name)) collabHistoryMap.set(name, []);
+                collabHistoryMap.get(name).push(historyEntry);
               }
             }
           }
@@ -531,6 +651,8 @@
 
           if (gameTitle) {
             gameCountMap.set(gameTitle, (gameCountMap.get(gameTitle) || 0) + 1);
+            if (!gameHistoryMap.has(gameTitle)) gameHistoryMap.set(gameTitle, []);
+            gameHistoryMap.get(gameTitle).push(historyEntry);
           }
 
           const wd = normalizeWeekday(weekdayRaw, date);
@@ -586,7 +708,11 @@
         Array.from(gameMinsMap.entries())
           .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'ja'))
           .slice(0, 10)
-          .map(([name, mins]) => ({ name, mins })),
+          .map(([name, mins]) => ({
+            name,
+            mins,
+            history: gameHistoryMap.get(name) || [],
+          })),
         (item) => item.mins
       );
 
@@ -594,7 +720,11 @@
         Array.from(gameCountMap.entries())
           .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'ja'))
           .slice(0, 10)
-          .map(([name, count]) => ({ name, count })),
+          .map(([name, count]) => ({
+            name,
+            count,
+            history: gameHistoryMap.get(name) || [],
+          })),
         (item) => item.count
       );
 
@@ -607,17 +737,20 @@
       const collabRanking = withCompetitionRanks(
         Array.from(collabCountMap.entries())
           .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'ja'))
-          //.slice(0, 10)
-          .map(([name, count]) => ({ name, count })),
+          .map(([name, count]) => ({
+            name,
+            count,
+            history: collabHistoryMap.get(name) || [],
+          })),
         (item) => item.count
       );
 
       const longest = withCompetitionRanks(
-        [...streamRecords].sort((a, b) => b.mins - a.mins).slice(0, 5),
+        [...streamRecords].sort((a, b) => b.mins - a.mins).slice(0, 10),
         (item) => item.mins
       );
       const shortest = withCompetitionRanks(
-        [...streamRecords].sort((a, b) => a.mins - b.mins).slice(0, 5),
+        [...streamRecords].sort((a, b) => a.mins - b.mins).slice(0, 10),
         (item) => item.mins
       );
 
@@ -671,6 +804,38 @@
       return `${(mins / 60).toFixed(1)} 時間（${mins} 分）`;
     }
 
+    function renderDateHistoryChips(history) {
+      const list = Array.isArray(history) ? history : [];
+      if (list.length === 0) return '';
+
+      return `
+        <div class="flex flex-wrap items-center gap-1.5 pt-2 border-t border-white/10">
+          ${list.map((h) => {
+            const label = escapeHtml(h.date || '日付不明');
+            const safeUrl = sanitizeUrl(h.url);
+            if (safeUrl) {
+              return `
+                <a
+                  href="${escapeHtml(safeUrl)}"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  title="${escapeHtml(h.title || label)}"
+                  class="px-2 py-0.5 rounded bg-white/5 hover:bg-[#cd87b9]/25 text-[10px] sm:text-xs text-[#f3d7eb]/85 border border-white/10 transition"
+                >
+                  ${label} ↗
+                </a>
+              `;
+            }
+            return `
+              <span class="px-2 py-0.5 rounded bg-white/5 text-[10px] sm:text-xs text-[#f3d7eb]/70 border border-white/10">
+                ${label}
+              </span>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+
     function makeVerticalGradient(ctx, topColor, bottomColor) {
       const chartArea = ctx.chart.chartArea;
       if (!chartArea) return topColor;
@@ -692,9 +857,9 @@
     function renderSummary(data) {
       document.getElementById('summaryCardsGrid').innerHTML = data.summary.map((item) => `
         <div class="glass-card rounded-2xl p-3.5 sm:p-4">
-          <p class="text-[11px] text-[#f3d7eb]/70 mb-1">${item.label}</p>
+          <p class="text-[11px] text-[#f3d7eb]/70 mb-1">${escapeHtml(item.label)}</p>
           <p class="font-maru text-xl sm:text-2xl font-bold text-white tabular-nums text-right">
-            ${item.value}<span class="text-xs sm:text-sm font-normal text-[#f3d7eb]/80 ml-1">${item.unit}</span>
+            ${escapeHtml(item.value)}<span class="text-xs sm:text-sm font-normal text-[#f3d7eb]/80 ml-1">${escapeHtml(item.unit)}</span>
           </p>
         </div>
       `).join('');
@@ -711,11 +876,11 @@
         const borderAlpha = v === 0 ? 0.1 : (0.25 + ratio * 0.65).toFixed(2);
         return `
           <div
-            title="${labels[idx] ?? `${idx}時`}: ${v}枠"
+            title="${escapeHtml(labels[idx] ?? `${idx}時`)}: ${v}枠"
             style="background-color: rgba(205, 135, 185, ${alpha}); border-color: rgba(247, 200, 230, ${borderAlpha});"
             class="rounded-xl border px-1.5 py-2 text-center transition"
           >
-            <div class="text-[10px] text-[#f3d7eb]/80">${labels[idx] ?? `${idx}時`}</div>
+            <div class="text-[10px] text-[#f3d7eb]/80">${escapeHtml(labels[idx] ?? `${idx}時`)}</div>
             <div class="font-maru text-[12px] font-bold text-white tabular-nums mt-0.5">${v}</div>
           </div>
         `;
@@ -726,8 +891,8 @@
       const shares = data.genres?.shares || [];
       document.getElementById('genreShareList').innerHTML = shares.map((s) => `
         <div class="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-xl bg-white/[0.04] border border-white/10">
-          <span class="text-xs text-[#f3d7eb]/90 font-medium">${s.label}</span>
-          <span class="text-sm sm:text-base font-bold text-white text-right">${s.pct}%</span>
+          <span class="text-xs text-[#f3d7eb]/90 font-medium">${escapeHtml(s.label)}</span>
+          <span class="text-sm sm:text-base font-bold text-white text-right">${escapeHtml(s.pct)}%</span>
         </div>
       `).join('');
     }
@@ -931,9 +1096,9 @@
     function renderRankingsAndGenres(data) {
       document.getElementById('gameGenreList').innerHTML = (data.gameGenres || []).map((g) => `
         <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-white/[0.04] border border-white/10">
-          <div class="flex items-center gap-2 min-w-0">
+          <div class="flex items-center gap-2.5 min-w-0">
             ${renderRankText(g.rank)}
-            <span class="text-white font-medium break-words leading-snug">${g.genre}</span>
+            <span class="text-white font-medium break-words leading-snug">${escapeHtml(g.genre)}</span>
           </div>
           <span class="text-[#f3d7eb] font-semibold tabular-nums shrink-0">
             ${(g.mins / 60).toFixed(1)} 時間（${g.count} 回）
@@ -942,20 +1107,23 @@
       `).join('');
 
       document.getElementById('collabRankingList').innerHTML = (data.collabRanking || []).map((row) => `
-        <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-white/[0.04] border border-white/10">
-          <div class="flex items-center gap-2 min-w-0">
-            ${renderRankText(row.rank)}
-            <span class="text-white font-medium break-words leading-snug">${row.name}</span>
+        <div class="p-3 rounded-xl bg-white/[0.04] border border-white/10 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5 min-w-0">
+              ${renderRankText(row.rank)}
+              <span class="text-white font-bold text-sm break-words leading-snug">${escapeHtml(row.name)}</span>
+            </div>
+            <span class="font-bold text-[#f3d7eb] tabular-nums shrink-0">${row.count} 回</span>
           </div>
-          <span class="font-bold text-[#f3d7eb] tabular-nums shrink-0">${row.count} 回</span>
+          ${renderDateHistoryChips(row.history)}
         </div>
       `).join('');
 
       document.getElementById('gameHoursRankingList').innerHTML = (data.gameHoursRanking || []).map((row) => `
         <div class="p-2.5 rounded-xl bg-white/[0.04] border border-white/10 flex items-center justify-between gap-2">
-          <div class="flex items-center gap-2 min-w-0">
+          <div class="flex items-center gap-2.5 min-w-0">
             ${renderRankText(row.rank)}
-            <span class="text-white font-medium break-words leading-snug">${row.name}</span>
+            <span class="text-white font-bold break-words leading-snug">${escapeHtml(row.name)}</span>
           </div>
           <span class="font-bold text-[#f3d7eb] tabular-nums shrink-0">${(row.mins / 60).toFixed(1)} 時間</span>
         </div>
@@ -963,9 +1131,9 @@
 
       document.getElementById('gameCountRankingList').innerHTML = (data.gameCountRanking || []).map((row) => `
         <div class="p-2.5 rounded-xl bg-white/[0.04] border border-white/10 flex items-center justify-between gap-2">
-          <div class="flex items-center gap-2 min-w-0">
+          <div class="flex items-center gap-2.5 min-w-0">
             ${renderRankText(row.rank)}
-            <span class="text-white font-medium break-words leading-snug">${row.name}</span>
+            <span class="text-white font-bold break-words leading-snug">${escapeHtml(row.name)}</span>
           </div>
           <span class="font-bold text-[#f3d7eb] tabular-nums shrink-0">${row.count} 回</span>
         </div>
@@ -973,21 +1141,21 @@
 
       document.getElementById('longestList').innerHTML = data.longest.map((item) => `
         <div class="p-2.5 rounded-xl bg-white/[0.04] border border-white/10 flex items-center justify-between gap-2">
-          <div class="flex items-center gap-2 min-w-0">
+          <div class="flex items-center gap-2.5 min-w-0">
             ${renderRankText(item.rank)}
-            <span class="text-white break-words leading-snug">${item.title}</span>
+            <span class="text-white break-words leading-snug">${escapeHtml(item.title)}</span>
           </div>
-          <span class="text-[#f3d7eb] font-semibold tabular-nums shrink-0">${formatHoursFromMins(item.mins)}</span>
+          <span class="text-[#f3d7eb] font-semibold tabular-nums shrink-0">${escapeHtml(formatHoursFromMins(item.mins))}</span>
         </div>
       `).join('');
 
       document.getElementById('shortestList').innerHTML = data.shortest.map((item) => `
         <div class="p-2.5 rounded-xl bg-white/[0.04] border border-white/10 flex items-center justify-between gap-2">
-          <div class="flex items-center gap-2 min-w-0">
+          <div class="flex items-center gap-2.5 min-w-0">
             ${renderRankText(item.rank)}
-            <span class="text-white break-words leading-snug">${item.title}</span>
+            <span class="text-white break-words leading-snug">${escapeHtml(item.title)}</span>
           </div>
-          <span class="text-[#f3d7eb] font-semibold tabular-nums shrink-0">${formatHoursFromMins(item.mins)}</span>
+          <span class="text-[#f3d7eb] font-semibold tabular-nums shrink-0">${escapeHtml(formatHoursFromMins(item.mins))}</span>
         </div>
       `).join('');
     }
