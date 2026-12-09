@@ -379,7 +379,7 @@
 
   <script>
     const GAS_WEBAPP_URL = 'https://script.google.com/macros/s/AKfycbyRmuxmtDrpDjxI6kDIg_yvTI-OdtOema9J-6FujkbSCaslO500qBYz_ZbqqvE4xL72aA/exec';
-    const CACHE_KEY = 'sakuna_stats_cache_v16';
+    const CACHE_KEY = 'sakuna_stats_cache_v17';
     const TARGET_CHANNEL = 'Sakuna Ch. 結城さくな';
 
     const WEEKDAY_ORDER = ['月', '火', '水', '木', '金', '土', '日'];
@@ -400,7 +400,6 @@
       return '';
     }
 
-    // 1〜3位は数字入りの王冠SVG、4位以降は普通の数字丸バッジ
     function renderRankText(rank) {
       const n = Number(rank);
       if (n === 1 || n === 2 || n === 3) {
@@ -622,7 +621,6 @@
         const durNum = Number(String(r[11] ?? '').replace(/,/g, '').trim());
         const collabPartnersRaw = String(r[12] ?? '').trim();
         const gameTitle = String(r[13] ?? '').trim();
-        const collabType = String(r[14] ?? '').trim();
         const weekdayRaw = r[15];
         const gameGenre = String(r[16] ?? '').trim();
 
@@ -631,15 +629,13 @@
 
           const historyEntry = { date, url, title };
 
-          if (collabType === 'VTuber・共演者') {
+          if (collabPartnersRaw) {
             personCollabCount += 1;
-            if (collabPartnersRaw) {
-              const names = splitCollabNames(collabPartnersRaw);
-              for (const name of names) {
-                collabCountMap.set(name, (collabCountMap.get(name) || 0) + 1);
-                if (!collabHistoryMap.has(name)) collabHistoryMap.set(name, []);
-                collabHistoryMap.get(name).push(historyEntry);
-              }
+            const names = splitCollabNames(collabPartnersRaw);
+            for (const name of names) {
+              collabCountMap.set(name, (collabCountMap.get(name) || 0) + 1);
+              if (!collabHistoryMap.has(name)) collabHistoryMap.set(name, []);
+              collabHistoryMap.get(name).push(historyEntry);
             }
           }
 
