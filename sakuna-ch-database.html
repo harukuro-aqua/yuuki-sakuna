@@ -510,7 +510,7 @@ function buildKaraokeSongsHtml(s) {
       const targetUrl = KARAOKE_LIST_PAGE_URL ? `${KARAOKE_LIST_PAGE_URL}${hashTarget}` : '';
 
       const linkHtml = targetUrl
-        ? `<button type="button" onclick="event.preventDefault(); event.stopPropagation(); window.open('${escapeHtml(targetUrl)}', '_blank', 'noopener,noreferrer');" class="text-[11px] font-bold text-[#f7c8e6] hover:underline whitespace-nowrap cursor-pointer">歌枠リストへ ↗</button>`
+        ? `<button type="button" onclick="event.preventDefault(); event.stopPropagation(); window.open('${escapeHtml(targetUrl)}', '_blank', 'noopener,noreferrer');" class="text-[11px] font-bold text-[#f7c8e6] hover:underline whitespace-nowrap cursor-pointer">歌枠リストで見る ↗</button>`
         : '';
 
       return `
@@ -1114,8 +1114,8 @@ function buildKaraokeSongsHtml(s) {
       // リスト（横長1列・左サムネ＋右詳細）
       const thumbDetailed = s.thumbnail
         ? `
-          <div data-thumb-wrap class="w-full sm:w-44 md:w-48 shrink-0">
-            <div class="aspect-video rounded-xl overflow-hidden bg-black/40 border border-white/10">
+          <div data-thumb-wrap class="w-24 xs:w-28 sm:w-44 md:w-48 shrink-0">
+            <div class="aspect-video rounded-lg sm:rounded-xl overflow-hidden bg-black/40 border border-white/10">
               <img
                 src="${escapeHtml(s.thumbnail)}"
                 alt="${escapeHtml(s.title || 'サムネイル')}"
@@ -1128,38 +1128,42 @@ function buildKaraokeSongsHtml(s) {
         `
         : '';
 
+      const karaokeHtml = buildKaraokeSongsHtml(s);
+
       return wrapCard(`
-        <div class="flex flex-col sm:flex-row gap-3.5 sm:gap-5 items-start">
-          ${thumbDetailed}
+        <div class="space-y-2">
+          <div class="flex flex-row gap-2.5 sm:gap-5 items-start">
+            ${thumbDetailed}
 
-          <div class="flex-1 min-w-0 space-y-2 w-full">
-            <div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-xs text-[#f3d7eb]/80 tabular-nums">
-              <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1">
-                <span class="font-bold text-white">${escapeHtml(s.date)}${s.weekday ? `（${escapeHtml(s.weekday)}）` : ''}</span>
-                ${s.startTime ? `<span>${escapeHtml(s.startTime)}〜</span>` : ''}
-                <span class="text-[#f3d7eb]/75">${escapeHtml(formatDurationLabel(s.mins))}</span>
+            <div class="flex-1 min-w-0 space-y-1 sm:space-y-2">
+              <div class="flex flex-wrap items-center justify-between gap-x-2 gap-y-1 text-[11px] sm:text-xs text-[#f3d7eb]/80 tabular-nums">
+                <div class="flex flex-wrap items-center gap-x-2 gap-y-0.5">
+                  <span class="font-bold text-white">${escapeHtml(s.date)}${s.weekday ? `（${escapeHtml(s.weekday)}）` : ''}</span>
+                  ${s.startTime ? `<span>${escapeHtml(s.startTime)}〜</span>` : ''}
+                  <span class="text-[#f3d7eb]/75">${escapeHtml(formatDurationLabel(s.mins))}</span>
+                </div>
+                <div class="flex flex-wrap items-center gap-1">
+                  ${metaBadges}
+                </div>
               </div>
-              <div class="flex flex-wrap items-center gap-1.5">
-                ${metaBadges}
-              </div>
+
+              <h3 class="font-maru text-xs sm:text-base font-bold text-white leading-snug sm:leading-relaxed break-words">
+                ${escapeHtml(s.title || '（タイトルなし）')}
+              </h3>
+
+              ${(s.gameTitle || s.collabPartnersRaw || s.tieupRaw) ? `
+                <div class="flex flex-wrap items-center gap-x-4 gap-y-0.5 text-[11px] sm:text-xs text-[#f3d7eb]/85 leading-relaxed">
+                  ${s.gameTitle ? `<div><span class="text-[#f3d7eb]/60">ゲーム：</span><span class="font-medium text-white">${escapeHtml(s.gameTitle)}</span></div>` : ''}
+                  ${s.collabPartnersRaw ? `<div><span class="text-[#f3d7eb]/60">コラボ相手：</span><span class="font-medium text-white">${escapeHtml(s.collabPartnersRaw)}</span></div>` : ''}
+                  ${s.tieupRaw ? `<div><span class="text-[#f3d7eb]/60">タイアップ：</span><span class="font-medium text-white">${escapeHtml(s.tieupRaw)}</span></div>` : ''}
+                </div>
+              ` : ''}
             </div>
-
-            <h3 class="font-maru text-sm sm:text-base font-bold text-white leading-relaxed break-words">
-              ${escapeHtml(s.title || '（タイトルなし）')}
-            </h3>
-
-            ${(s.gameTitle || s.collabPartnersRaw || s.tieupRaw) ? `
-              <div class="flex flex-wrap items-center gap-x-5 gap-y-1 text-xs text-[#f3d7eb]/85 leading-relaxed">
-                ${s.gameTitle ? `<div><span class="text-[#f3d7eb]/60">ゲーム：</span><span class="font-medium text-white">${escapeHtml(s.gameTitle)}</span></div>` : ''}
-                ${s.collabPartnersRaw ? `<div><span class="text-[#f3d7eb]/60">コラボ相手：</span><span class="font-medium text-white">${escapeHtml(s.collabPartnersRaw)}</span></div>` : ''}
-                ${s.tieupRaw ? `<div><span class="text-[#f3d7eb]/60">タイアップ：</span><span class="font-medium text-white">${escapeHtml(s.tieupRaw)}</span></div>` : ''}
-              </div>
-            ` : ''}
-
-            ${buildKaraokeSongsHtml(s)}
           </div>
+
+          ${karaokeHtml}
         </div>
-      `, 'p-4 sm:p-5');
+      `, 'p-3 sm:p-5');
     }
 
     function applyFiltersAndRender() {
