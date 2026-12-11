@@ -155,7 +155,7 @@
       </a>
     </div>
 
-    <!-- ヘッダー（コンパクト化＋スマホ小さめフォント・公式リンクはフッターへ移動） -->
+    <!-- ヘッダー -->
     <header class="relative rounded-2xl p-4 sm:p-6 mb-5 overflow-hidden border border-[#f3d7eb]/20 bg-gradient-to-br from-[#3d2335]/90 via-[#2a1824]/88 to-[#1f111b]/92 shadow-xl">
       <div class="pointer-events-none absolute -top-12 -right-12 w-36 h-36 rounded-full bg-[#cd87b9]/20 blur-2xl"></div>
       <div class="pointer-events-none absolute -bottom-14 -left-10 w-32 h-32 rounded-full bg-[#9e588a]/25 blur-2xl"></div>
@@ -337,7 +337,6 @@
           </div>
 
           <div class="flex flex-wrap items-center gap-2">
-            <!-- 表示切替（文字切れ防止のため whitespace-nowrap） -->
             <div id="viewModeGroup" class="inline-flex shrink-0 rounded-lg overflow-hidden border border-white/15 bg-[#190f16]/80">
               <button type="button" data-mode="detailed" class="view-mode-btn px-2.5 h-8 text-xs font-medium whitespace-nowrap transition">リスト</button>
               <button type="button" data-mode="standard" class="view-mode-btn px-2.5 h-8 text-xs font-medium whitespace-nowrap transition">グリッド</button>
@@ -363,7 +362,7 @@
 
     </main>
 
-    <!-- フッター（全ページ共通の公式リンク＋制作者クレジット） -->
+    <!-- フッター -->
     <footer class="mt-12 pt-6 border-t border-white/10 text-center space-y-5">
       <div class="space-y-2">
         <p class="text-[11px] sm:text-xs text-[#f3d7eb]/70 font-medium">さくたん公式リンク</p>
@@ -434,6 +433,150 @@
     const MEDIA_CATEGORY_OPTIONS = ['すべて', 'オリ曲', 'カバー曲', 'その他'];
     const WEEKDAY_ORDER = ['月', '火', '水', '木', '金', '土', '日'];
     const VALID_VIEW_MODES = ['detailed', 'standard', 'compact'];
+
+    const KARAOKE_GAS_URL = 'https://script.google.com/macros/s/AKfycbw2eEQ5IkJ_AJzdYtEuM9fTrt2MmmSXp_qq6x3pRHeha4UIC4ANF73dsifwYQh0Yariiw/exec';
+    const KARAOKE_LIST_PAGE_URL = 'https://harukuro-aqua.github.io/yuuki-sakuna/yuuki-sakuna-utawaku-list.html';
+
+    let karaokeByYtId = new Map();
+    let karaokeSongsByDate = new Map();
+
+    function normalizeKaraokeDate(raw) {
+      if (raw instanceof Date && !Number.isNaN(raw.getTime())) {
+        const y = raw.getFullYear();
+        const m = String(raw.getMonth() + 1).padStart(2, '0');
+        const d = String(raw.getDate()).padStart(2, '0');
+        return `${y}-${m}-${d}`;
+      }
+      const s = String(raw ?? '').trim();
+      if (!s) return '';
+      const m = s.match(/(\d{4})\s*[\/\-年]\s*(\d{1,2})\s*[\/\-月]\s*(\d{1,2})/);
+      if (m) {
+        return `${m[1]}-${m[2].padStart(2, '0')}-${m[3].padStart(2, '0')}`;
+      }
+      return s;
+    }
+
+    function extractSongTitle(item) {
+      if (typeof item === 'string') return item.trim();
+      if (!item || typeof item !== 'object') return '';
+      return String(
+        item.title ??
+        item.songTitle ??
+        item.song ??
+        item.name ??
+        item.曲名 ??
+        ''
+      ).trim();
+    }
+
+    function getMatchedSongTitles(s) {
+      const ytId = extractYouTubeId(s.url);
+      if (ytId && karaokeByYtId.has(ytId)) {
+        const list = karaokeByYtId.get(ytId) || [];
+        if (list.length > 0) return list;
+      }
+
+      const keyDate = normalizeKaraokeDate(s.date);
+      if (keyDate && karaokeSongsByDate.has(keyDate)) {
+        return karaokeSongsByDate.get(keyDate) || [];
+      }
+
+      return [];
+    }
+
+    function openKaraokeListPage(e) {
+      if (e) {
+        e.preventDefault();
+        e.stopPropagation();
+      }
+      if (!KARAOKE_LIST_PAGE_URL) return;
+      window.open(KARAOKE_LIST_PAGE_URL, '_blank', 'noopener,noreferrer');
+    }
+
+function buildKaraokeSongsHtml(s) {
+      const titles = getMatchedSongTitles(s);
+      if (titles.length === 0) return '';
+
+      const listHtml = titles
+        .map((t, i) => `<span>${i + 1}. ${escapeHtml(t)}</span>`)
+        .join('<span class="text-[#f3d7eb]/40 mx-1.5">/</span>');
+
+      const ytId = extractYouTubeId(s.url);
+      const normDate = normalizeKaraokeDate(s.date);
+      const hashTarget = ytId
+        ? `#stream-yt-${encodeURIComponent(ytId)}`
+        : (normDate ? `#stream-date-${encodeURIComponent(normDate)}` : '');
+
+      const targetUrl = KARAOKE_LIST_PAGE_URL ? `${KARAOKE_LIST_PAGE_URL}${hashTarget}` : '';
+
+      const linkHtml = targetUrl
+        ? `<button type="button" onclick="event.preventDefault(); event.stopPropagation(); window.open('${escapeHtml(targetUrl)}', '_blank', 'noopener,noreferrer');" class="text-[11px] font-bold text-[#f7c8e6] hover:underline whitespace-nowrap cursor-pointer">歌枠リストへ ↗</button>`
+        : '';
+
+      return `
+        <div class="pt-2 mt-1.5 border-t border-white/10 space-y-1">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[11px] font-bold text-[#f7c8e6]">セトリ（全${titles.length}曲）</span>
+            ${linkHtml}
+          </div>
+          <div class="text-xs text-[#f3d7eb]/90 leading-relaxed break-words">
+            ${listHtml}
+          </div>
+        </div>
+      `;
+    }
+
+    async function fetchKaraokeList() {
+      if (!KARAOKE_GAS_URL || KARAOKE_GAS_URL.startsWith('ここに')) return;
+      try {
+        const res = await fetch(KARAOKE_GAS_URL, { cache: 'no-store' });
+        if (!res.ok) return;
+        const data = await res.json();
+
+        const byId = new Map();
+        const songsByDate = new Map();
+
+        if (data?.songsByYtId && typeof data.songsByYtId === 'object') {
+          Object.entries(data.songsByYtId).forEach(([k, arr]) => {
+            const id = String(k ?? '').trim();
+            const titles = Array.isArray(arr) ? arr.map(extractSongTitle).filter(Boolean) : [];
+            if (id && titles.length > 0) byId.set(id, titles);
+          });
+        }
+
+        if (data?.songsByDate && typeof data.songsByDate === 'object') {
+          Object.entries(data.songsByDate).forEach(([k, arr]) => {
+            const d = normalizeKaraokeDate(k);
+            const titles = Array.isArray(arr) ? arr.map(extractSongTitle).filter(Boolean) : [];
+            if (d && titles.length > 0) songsByDate.set(d, titles);
+          });
+        }
+
+        const streams = Array.isArray(data?.streams)
+          ? data.streams
+          : (Array.isArray(data) ? data : []);
+
+        streams.forEach((st) => {
+          const rawSongs = Array.isArray(st?.songs) ? st.songs : [];
+          const titles = rawSongs.map(extractSongTitle).filter(Boolean);
+          if (titles.length === 0) return;
+
+          const id = String(st?.ytId ?? '').trim() || extractYouTubeId(st?.url || st?.streamUrl);
+          if (id && !byId.has(id)) {
+            byId.set(id, titles);
+          }
+
+          const d = normalizeKaraokeDate(st?.date);
+          if (d && !songsByDate.has(d)) {
+            songsByDate.set(d, titles);
+          }
+        });
+
+        karaokeByYtId = byId;
+        karaokeSongsByDate = songsByDate;
+        applyFiltersAndRender();
+      } catch (_) {}
+    }
 
     let allItems = [];
     let kindOptions = ['すべて', '配信', '動画', 'ショート'];
@@ -640,7 +783,6 @@
       return list;
     }
 
-    // 「（○○分）」を削除して ○時間○分 / ○時間 / ○分 のみに統一
     function formatDurationLabel(mins) {
       if (!mins || mins <= 0) return '時間未計測';
       const h = Math.floor(mins / 60);
@@ -928,8 +1070,8 @@
       if (mode === 'compact') {
         const thumbCompact = s.thumbnail
           ? `<div class="aspect-video rounded-lg overflow-hidden bg-black/40 border border-white/10 mb-1.5">
-               <img src="${escapeHtml(s.thumbnail)}" alt="${escapeHtml(s.title || 'サムネイル')}" loading="lazy" onerror="this.closest('div').style.display='none'" class="w-full h-full object-cover" />
-             </div>`
+              <img src="${escapeHtml(s.thumbnail)}" alt="${escapeHtml(s.title || 'サムネイル')}" loading="lazy" onerror="this.closest('div').style.display='none'" class="w-full h-full object-cover" />
+            </div>`
           : '';
         return wrapCard(`
           <div class="p-2 sm:p-3 space-y-1">
@@ -949,8 +1091,8 @@
       if (mode === 'standard') {
         const thumbStd = s.thumbnail
           ? `<div class="aspect-video rounded-xl overflow-hidden bg-black/40 border border-white/10 mb-2">
-               <img src="${escapeHtml(s.thumbnail)}" alt="${escapeHtml(s.title || 'サムネイル')}" loading="lazy" onerror="this.closest('div').style.display='none'" class="w-full h-full object-cover" />
-             </div>`
+              <img src="${escapeHtml(s.thumbnail)}" alt="${escapeHtml(s.title || 'サムネイル')}" loading="lazy" onerror="this.closest('div').style.display='none'" class="w-full h-full object-cover" />
+            </div>`
           : '';
         return wrapCard(`
           <div class="p-3 sm:p-3.5 flex flex-col justify-between h-full space-y-2">
@@ -969,6 +1111,7 @@
         `);
       }
 
+      // リスト（横長1列・左サムネ＋右詳細）
       const thumbDetailed = s.thumbnail
         ? `
           <div data-thumb-wrap class="w-full sm:w-44 md:w-48 shrink-0">
@@ -1012,35 +1155,11 @@
                 ${s.tieupRaw ? `<div><span class="text-[#f3d7eb]/60">タイアップ：</span><span class="font-medium text-white">${escapeHtml(s.tieupRaw)}</span></div>` : ''}
               </div>
             ` : ''}
+
+            ${buildKaraokeSongsHtml(s)}
           </div>
         </div>
       `, 'p-4 sm:p-5');
-
-      return wrapCard(`
-        <div class="p-3 sm:p-4 flex flex-col h-full">
-          ${thumbDetailed}
-          <div class="flex-1 min-w-0 space-y-1.5 w-full">
-            <div class="flex flex-wrap items-center justify-between gap-1 text-[10px] sm:text-xs text-[#f3d7eb]/80 tabular-nums">
-              <span class="font-bold text-white">${escapeHtml(s.date)}${s.weekday ? `（${escapeHtml(s.weekday)}）` : ''}</span>
-              <span class="text-[#f3d7eb]/75">${escapeHtml(formatDurationLabel(s.mins))}</span>
-            </div>
-
-            <h3 class="font-maru text-xs sm:text-sm font-bold text-white leading-snug break-words">
-              ${escapeHtml(s.title || '（タイトルなし）')}
-            </h3>
-
-            ${metaBadges ? `<div class="flex flex-wrap gap-1 pt-0.5">${metaBadges}</div>` : ''}
-
-            ${(s.gameTitle || s.collabPartnersRaw || s.tieupRaw) ? `
-              <div class="space-y-0.5 pt-1 text-[10px] sm:text-xs text-[#f3d7eb]/85 leading-snug break-words">
-                ${s.gameTitle ? `<div><span class="text-[#f3d7eb]/60">ゲーム：</span><span class="font-medium text-white">${escapeHtml(s.gameTitle)}</span></div>` : ''}
-                ${s.collabPartnersRaw ? `<div><span class="text-[#f3d7eb]/60">コラボ：</span><span class="font-medium text-white">${escapeHtml(s.collabPartnersRaw)}</span></div>` : ''}
-                ${s.tieupRaw ? `<div><span class="text-[#f3d7eb]/60">タイアップ：</span><span class="font-medium text-white">${escapeHtml(s.tieupRaw)}</span></div>` : ''}
-              </div>
-            ` : ''}
-          </div>
-        </div>
-      `);
     }
 
     function applyFiltersAndRender() {
@@ -1127,13 +1246,10 @@
       }
 
       if (viewMode === 'standard') {
-        // グリッド：3列
         container.className = 'grid grid-cols-2 sm:grid-cols-3 gap-2.5 sm:gap-3.5';
       } else if (viewMode === 'compact') {
-        // コンパクト：5列
         container.className = 'grid grid-cols-3 sm:grid-cols-5 gap-2 sm:gap-2.5';
       } else {
-        // リスト：1列（横長）
         container.className = 'space-y-3';
       }
 
@@ -1227,6 +1343,7 @@
       syncViewModeButtons();
       renderFilterChips();
       bindEvents();
+      fetchKaraokeList();
 
       try {
         const cached = window.sessionStorage.getItem(CACHE_KEY);
