@@ -363,30 +363,33 @@
     <footer class="mt-12 pt-6 border-t border-white/10 text-center space-y-5">
       <div class="space-y-2">
         <p class="text-[11px] sm:text-xs text-[#f3d7eb]/70 font-medium">さくたん公式リンク</p>
-        <div class="flex flex-wrap items-center justify-center gap-2">
+        <div class="grid grid-cols-3 sm:flex sm:flex-wrap items-center justify-center gap-1.5 sm:gap-2">
           <a
             href="https://yuuki-sakuna.com/"
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex items-center gap-1 px-3 py-1 rounded-full text-[11px] sm:text-xs font-bold bg-[#cd87b9]/25 hover:bg-[#cd87b9]/40 text-white border border-[#cd87b9]/45 transition"
+            class="inline-flex items-center justify-center gap-0.5 px-1.5 sm:px-3 py-1 rounded-full text-[10px] sm:text-xs font-bold bg-[#cd87b9]/25 hover:bg-[#cd87b9]/40 text-white border border-[#cd87b9]/45 transition whitespace-nowrap"
           >
-            <span>オフィシャルサイト ↗</span>
+            <span class="sm:hidden">公式サイト ↗</span>
+            <span class="hidden sm:inline">オフィシャルサイト ↗</span>
           </a>
           <a
             href="https://www.youtube.com/@%E7%B5%90%E5%9F%8E%E3%81%95%E3%81%8F%E3%81%AA"
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex items-center gap-1 px-3 py-1 rounded-full text-[11px] sm:text-xs font-bold bg-white/10 hover:bg-white/20 text-[#f3d7eb] border border-white/15 transition"
+            class="inline-flex items-center justify-center gap-0.5 px-1.5 sm:px-3 py-1 rounded-full text-[10px] sm:text-xs font-bold bg-white/10 hover:bg-white/20 text-[#f3d7eb] border border-white/15 transition whitespace-nowrap"
           >
-            <span>YouTube (@結城さくな) ↗</span>
+            <span class="sm:hidden">YouTube ↗</span>
+            <span class="hidden sm:inline">YouTube (@結城さくな) ↗</span>
           </a>
           <a
             href="https://x.com/yuki_sakuna"
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex items-center gap-1 px-3 py-1 rounded-full text-[11px] sm:text-xs font-bold bg-white/10 hover:bg-white/20 text-[#f3d7eb] border border-white/15 transition"
+            class="inline-flex items-center justify-center gap-0.5 px-1.5 sm:px-3 py-1 rounded-full text-[10px] sm:text-xs font-bold bg-white/10 hover:bg-white/20 text-[#f3d7eb] border border-white/15 transition whitespace-nowrap"
           >
-            <span>X (@yuki_sakuna) ↗</span>
+            <span class="sm:hidden">X ↗</span>
+            <span class="hidden sm:inline">X (@yuki_sakuna) ↗</span>
           </a>
         </div>
       </div>
@@ -424,6 +427,7 @@
     const GAS_WEBAPP_URL = 'https://script.google.com/macros/s/AKfycbyRmuxmtDrpDjxI6kDIg_yvTI-OdtOema9J-6FujkbSCaslO500qBYz_ZbqqvE4xL72aA/exec';
     const CACHE_KEY = 'sakuna_ch_database_cache_v1';
     const VIEW_MODE_KEY = 'sakuna_ch_database_view_mode_v1';
+    const FILTER_CACHE_KEY = 'sakuna_ch_database_filters_v1';
     const TARGET_CHANNEL = 'Sakuna Ch. 結城さくな';
     const GENRE_OPTIONS = ['すべて', 'ゲーム', '雑談', '歌枠', '企画', 'その他'];
     const COLLAB_FILTER_OPTIONS = ['すべて', 'コラボあり', 'コラボなし'];
@@ -595,6 +599,58 @@
       duration: '',
       sort: 'date_desc',
     };
+
+    function saveFilterState() {
+      try {
+        window.sessionStorage.setItem(FILTER_CACHE_KEY, JSON.stringify({
+          keyword: filterState.keyword,
+          kind: filterState.kind,
+          collabFilter: filterState.collabFilter,
+          collabPartner: filterState.collabPartner,
+          genre: filterState.genre,
+          gameGenre: filterState.gameGenre,
+          gameTitle: filterState.gameTitle,
+          mediaCategory: filterState.mediaCategory,
+          weekday: filterState.weekday,
+          duration: filterState.duration,
+          sort: filterState.sort,
+          isAccordionOpen,
+        }));
+      } catch (_) {}
+    }
+
+    function clearSavedFilterState() {
+      try {
+        window.sessionStorage.removeItem(FILTER_CACHE_KEY);
+      } catch (_) {}
+    }
+
+    function restoreFilterState() {
+      try {
+        const raw = window.sessionStorage.getItem(FILTER_CACHE_KEY);
+        if (!raw) return;
+        const saved = JSON.parse(raw);
+        if (!saved || typeof saved !== 'object') return;
+
+        filterState.keyword = typeof saved.keyword === 'string' ? saved.keyword : '';
+        filterState.kind = typeof saved.kind === 'string' ? saved.kind : 'すべて';
+        filterState.collabFilter = typeof saved.collabFilter === 'string' ? saved.collabFilter : 'すべて';
+        filterState.collabPartner = typeof saved.collabPartner === 'string' ? saved.collabPartner : '';
+        filterState.genre = typeof saved.genre === 'string' ? saved.genre : 'すべて';
+        filterState.gameGenre = typeof saved.gameGenre === 'string' ? saved.gameGenre : '';
+        filterState.gameTitle = typeof saved.gameTitle === 'string' ? saved.gameTitle : '';
+        filterState.mediaCategory = typeof saved.mediaCategory === 'string' ? saved.mediaCategory : 'すべて';
+        filterState.weekday = typeof saved.weekday === 'string' ? saved.weekday : '';
+        filterState.duration = typeof saved.duration === 'string' ? saved.duration : '';
+        filterState.sort = typeof saved.sort === 'string' ? saved.sort : 'date_desc';
+        isAccordionOpen = Boolean(saved.isAccordionOpen);
+
+        document.getElementById('keywordInput').value = filterState.keyword;
+        document.getElementById('weekdaySelect').value = filterState.weekday;
+        document.getElementById('durationSelect').value = filterState.duration;
+        document.getElementById('sortSelect').value = filterState.sort;
+      } catch (_) {}
+    }
 
     function escapeHtml(str) {
       return String(str ?? '')
@@ -1174,6 +1230,8 @@
     }
 
     function applyFiltersAndRender() {
+      saveFilterState();
+
       const kw = filterState.keyword.trim().toLowerCase();
       const isStreamMode = filterState.kind === '配信';
       const isMediaMode = filterState.kind === '動画' || filterState.kind === 'ショート';
@@ -1250,12 +1308,21 @@
       const container = document.getElementById('streamListContainer');
       if (sorted.length === 0) {
         container.className = 'space-y-3';
-        container.innerHTML = `
-          <div class="glass-card rounded-2xl p-8 text-center space-y-2">
-            <p class="font-maru text-base font-bold text-white">条件に一致するデータが見つかりませんでした</p>
-            <p class="text-xs text-[#f3d7eb]/70">キーワードや絞り込み条件を変えて試してみてね。</p>
-          </div>
-        `;
+        if (!Array.isArray(allItems) || allItems.length === 0) {
+          container.innerHTML = `
+            <div class="glass-card rounded-2xl p-8 text-center space-y-1.5">
+              <p class="font-maru text-sm sm:text-base font-bold text-white">データを読み込み中...</p>
+              <p class="text-xs text-[#f3d7eb]/70">保存した条件を反映して一覧を準備しています。</p>
+            </div>
+          `;
+        } else {
+          container.innerHTML = `
+            <div class="glass-card rounded-2xl p-8 text-center space-y-2">
+              <p class="font-maru text-base font-bold text-white">条件に一致するデータが見つかりませんでした</p>
+              <p class="text-xs text-[#f3d7eb]/70">キーワードや絞り込み条件を変えて試してみてね。</p>
+            </div>
+          `;
+        }
         return;
       }
 
@@ -1274,6 +1341,7 @@
       document.getElementById('toggleAccordionBtn').addEventListener('click', () => {
         isAccordionOpen = !isAccordionOpen;
         syncAccordionUi();
+        saveFilterState();
       });
 
       document.querySelectorAll('.view-mode-btn').forEach((btn) => {
@@ -1336,6 +1404,7 @@
         populateGameTitleSelect(allItems);
         renderFilterChips();
         applyFiltersAndRender();
+        clearSavedFilterState();
       });
     }
 
@@ -1353,6 +1422,7 @@
         }
       } catch (_) {}
 
+      restoreFilterState();
       syncAccordionUi();
       syncViewModeButtons();
       renderFilterChips();
