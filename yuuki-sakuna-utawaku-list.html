@@ -67,6 +67,10 @@
       -webkit-backdrop-filter: blur(14px);
       border: 1px solid rgba(243, 215, 235, 0.16);
       box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.45);
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.22s ease,
+                  background-color 0.22s ease,
+                  box-shadow 0.22s ease;
     }
 
     .tab-btn.active,
@@ -90,11 +94,15 @@
       border: 1px solid rgba(205, 135, 185, 0.42);
       font-variant-numeric: tabular-nums;
     }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
   </style>
 </head>
 <body class="antialiased selection:bg-[#cd87b9] selection:text-white">
 
-  <div class="max-w-[760px] sm:max-w-[920px] mx-auto px-4 sm:px-8 py-7 sm:py-10">
+  <div class="max-w-[760px] sm:max-w-[960px] mx-auto px-4 sm:px-8 py-6 sm:py-9">
 
     <!-- 上部ナビゲーション -->
     <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
@@ -105,78 +113,57 @@
         <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#cd87b9]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
         </svg>
-        <span>さくたん 応援・制作物まとめ 🎀🐾 に戻る</span>
+        <span>トップに戻る</span>
       </a>
     </div>
 
     <!-- ヘッダー -->
-    <header class="relative rounded-3xl p-6 sm:p-8 mb-6 overflow-hidden border border-[#f3d7eb]/20 bg-gradient-to-br from-[#3d2335]/90 via-[#2a1824]/88 to-[#1f111b]/92 shadow-2xl">
-      <div class="pointer-events-none absolute -top-12 -right-12 w-44 h-44 rounded-full bg-[#cd87b9]/20 blur-2xl"></div>
+    <header class="relative rounded-2xl p-4 sm:p-6 mb-5 overflow-hidden border border-[#f3d7eb]/20 bg-gradient-to-br from-[#3d2335]/90 via-[#2a1824]/88 to-[#1f111b]/92 shadow-xl">
+      <div class="pointer-events-none absolute -top-12 -right-12 w-36 h-36 rounded-full bg-[#cd87b9]/20 blur-2xl"></div>
+      <div class="pointer-events-none absolute -bottom-14 -left-10 w-32 h-32 rounded-full bg-[#9e588a]/25 blur-2xl"></div>
 
       <div class="relative z-10">
-        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs sm:text-sm font-medium bg-[#cd87b9]/25 text-[#f3d7eb] border border-[#cd87b9]/40">
-            <span>🎤🎀🐾</span>
-            <span>さくたん 非公式アーカイブ</span>
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs sm:text-sm font-medium tracking-wider uppercase bg-[#cd87b9]/25 text-[#f3d7eb] border border-[#cd87b9]/40">
+            <span>🎀🐾</span>
+            <span>さくたん応援サイト</span>
           </span>
           <span id="lastUpdatedBadge" class="text-[11px] sm:text-xs text-[#f3d7eb]/65">
             読み込み中...
           </span>
         </div>
 
-        <h1 class="font-maru text-2xl sm:text-4xl font-bold text-white leading-snug mb-2">
+        <h1 class="font-maru text-2xl sm:text-4xl font-bold text-white leading-snug mb-2 drop-shadow">
           さくたん 歌枠リスト 🎀🐾
         </h1>
-        <p class="text-xs sm:text-base text-[#f3d7eb]/90 leading-relaxed mb-3">
+
+        <p class="text-xs sm:text-base text-[#f3d7eb]/90 leading-relaxed">
           さくたんが歌枠で歌った楽曲のセトリ・キー・歌唱回数や集計を振り返れるまとめページです。
         </p>
-
-        <!-- さくたん 公式リンク -->
-        <div class="flex flex-wrap items-center gap-2 mb-5">
-          <span class="text-[11px] sm:text-xs text-[#f3d7eb]/70 font-medium mr-1">さくたん公式リンク：</span>
-          <a
-            href="https://yuuki-sakuna.com/"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="inline-flex items-center gap-1 px-3 py-1 rounded-full text-[11px] sm:text-xs font-bold bg-[#cd87b9]/25 hover:bg-[#cd87b9]/40 text-white border border-[#cd87b9]/45 transition"
-          >
-            <span>オフィシャルサイト ↗</span>
-          </a>
-          <a
-            href="https://www.youtube.com/@%E7%B5%90%E5%9F%8E%E3%81%95%E3%81%8F%E3%81%AA"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="inline-flex items-center gap-1 px-3 py-1 rounded-full text-[11px] sm:text-xs font-bold bg-white/10 hover:bg-white/20 text-[#f3d7eb] border border-white/15 transition"
-          >
-            <span>YouTube (@結城さくな) ↗</span>
-          </a>
-          <a
-            href="https://x.com/yuki_sakuna"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="inline-flex items-center gap-1 px-3 py-1 rounded-full text-[11px] sm:text-xs font-bold bg-white/10 hover:bg-white/20 text-[#f3d7eb] border border-white/15 transition"
-          >
-            <span>X (@yuki_sakuna) ↗</span>
-          </a>
-        </div>
-
-        <!-- サマリー -->
-        <div class="grid grid-cols-3 gap-2.5 sm:gap-4">
-          <div class="rounded-2xl bg-black/25 border border-white/10 px-3 sm:px-4 py-2.5 sm:py-3.5 text-center">
-            <div class="text-[11px] sm:text-xs text-[#f3d7eb]/70">歌枠回数</div>
-            <div id="statStreams" class="font-maru text-lg sm:text-2xl font-bold text-white mt-0.5">-</div>
-          </div>
-          <div class="rounded-2xl bg-black/25 border border-white/10 px-3 sm:px-4 py-2.5 sm:py-3.5 text-center">
-            <div class="text-[11px] sm:text-xs text-[#f3d7eb]/70">延べ歌唱数</div>
-            <div id="statTotalSongs" class="font-maru text-lg sm:text-2xl font-bold text-white mt-0.5">-</div>
-          </div>
-          <div class="rounded-2xl bg-black/25 border border-white/10 px-3 sm:px-4 py-2.5 sm:py-3.5 text-center">
-            <div class="text-[11px] sm:text-xs text-[#f3d7eb]/70">レパートリー</div>
-            <div id="statUniqueSongs" class="font-maru text-lg sm:text-2xl font-bold text-[#f3d7eb] mt-0.5">-</div>
-          </div>
-        </div>
       </div>
     </header>
+
+    <!-- サマリー（独立ブロック） -->
+    <section aria-label="歌枠サマリー" class="mb-6">
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
+        <div class="glass-card rounded-2xl p-3.5 sm:p-4">
+          <p class="text-[11px] text-[#f3d7eb]/70 mb-1">歌枠回数</p>
+          <p id="statStreams" class="font-maru text-xl sm:text-2xl font-bold text-white tabular-nums text-right">-</p>
+        </div>
+        <div class="glass-card rounded-2xl p-3.5 sm:p-4">
+          <p class="text-[11px] text-[#f3d7eb]/70 mb-1">延べ歌唱数</p>
+          <p id="statTotalSongs" class="font-maru text-xl sm:text-2xl font-bold text-white tabular-nums text-right">-</p>
+        </div>
+        <div class="glass-card rounded-2xl p-3.5 sm:p-4">
+          <p class="text-[11px] text-[#f3d7eb]/70 mb-1">レパートリー</p>
+          <p id="statUniqueSongs" class="font-maru text-xl sm:text-2xl font-bold text-[#f3d7eb] tabular-nums text-right">-</p>
+        </div>
+        <div class="glass-card rounded-2xl p-3.5 sm:p-4">
+          <p class="text-[11px] text-[#f3d7eb]/70 mb-1">アーティスト数</p>
+          <p id="statUniqueArtists" class="font-maru text-xl sm:text-2xl font-bold text-white tabular-nums text-right">-</p>
+        </div>
+      </div>
+    </section>
 
     <!-- 年代別分布の上に配置した目立つジャンプボタン -->
     <div class="mb-4">
@@ -315,25 +302,84 @@
       </div>
     </main>
 
-    <!-- フッター（クレジット・注記） -->
-    <footer class="mt-12 pt-6 border-t border-white/10 text-center space-y-3">
-      <div class="glass-card rounded-2xl px-4 sm:px-6 py-4 inline-block text-left max-w-full">
-        <div class="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs sm:text-sm text-[#f3d7eb]">
-          <div>
-            <span class="text-[#f3d7eb]/65">制作・運営：</span>
-            <a href="https://x.com/harukuro_aqua" target="_blank" rel="noopener noreferrer" class="font-maru font-bold text-white hover:text-[#f3d7eb] underline decoration-[#cd87b9]/60">
-              はるくろ⚓️🎀🐾 ↗
-            </a>
-          </div>
-          <div>
-            <span class="text-[#f3d7eb]/65">キー情報提供：</span>
-            <a href="https://x.com/Manato_476797" target="_blank" rel="noopener noreferrer" class="font-maru font-bold text-white hover:text-[#f3d7eb] underline decoration-[#cd87b9]/60">
-              まなと⚓️🎀🐾 ↗
-            </a>
-          </div>
+    <!-- フッター -->
+    <footer class="mt-12 pt-6 border-t border-white/10 text-center space-y-5">
+      <div class="space-y-2">
+        <p class="text-[12px] sm:text-xs text-[#f3d7eb]/70 font-medium">🎀さくたん公式リンク🐾</p>
+        <div class="grid grid-cols-3 sm:flex sm:flex-wrap items-stretch sm:items-center justify-center gap-1.5 sm:gap-2">
+          <a
+            href="https://yuuki-sakuna.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="flex flex-col sm:flex-row items-center justify-center gap-0 sm:gap-1 px-2 sm:px-3 py-1.5 sm:py-1 rounded-2xl sm:rounded-full text-[12px] sm:text-xs font-bold bg-[#cd87b9]/25 hover:bg-[#cd87b9]/40 text-white border border-[#cd87b9]/45 transition leading-tight text-center whitespace-nowrap"
+          >
+            <span class="sm:hidden">オフィシャル</span>
+            <span class="sm:hidden">サイト</span>
+            <span class="hidden sm:inline">オフィシャルサイト</span>
+          </a>
+          <a
+            href="https://www.youtube.com/@%E7%B5%90%E5%9F%8E%E3%81%95%E3%81%8F%E3%81%AA"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="flex flex-col sm:flex-row items-center justify-center gap-0 sm:gap-1 px-2 sm:px-3 py-1.5 sm:py-1 rounded-2xl sm:rounded-full text-[12px] sm:text-xs font-bold bg-white/10 hover:bg-white/20 text-[#f3d7eb] border border-white/15 transition leading-tight text-center whitespace-nowrap"
+          >
+            <span>YouTube</span>
+            <span class="text-[11px] sm:text-xs font-normal sm:font-bold text-[#f3d7eb]/80 sm:text-[#f3d7eb]">@結城さくな</span>
+          </a>
+          <a
+            href="https://x.com/yuki_sakuna"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="flex flex-col sm:flex-row items-center justify-center gap-0 sm:gap-1 px-2 sm:px-3 py-1.5 sm:py-1 rounded-2xl sm:rounded-full text-[12px] sm:text-xs font-bold bg-white/10 hover:bg-white/20 text-[#f3d7eb] border border-white/15 transition leading-tight text-center whitespace-nowrap"
+          >
+            <span>X</span>
+            <span class="text-[11px] sm:text-xs font-normal sm:font-bold text-[#f3d7eb]/80 sm:text-[#f3d7eb]">@yuki_sakuna</span>
+          </a>
         </div>
-        <p class="text-[11px] sm:text-xs text-[#f3d7eb]/65 leading-relaxed mt-2.5">
-          ※本ページはファン個人による非公式アーカイブです。さくたんの活動を応援していく気持ちでまとめています。
+      </div>
+
+      <div class="space-y-3">
+        <div class="inline-flex items-center justify-center gap-3.5 px-5 py-2 rounded-full bg-white/[0.04] border border-white/10">
+          <span class="text-xs sm:text-sm text-[#f3d7eb]/90 font-medium">
+            Created by <span class="font-maru font-bold text-white">はるくろ⚓️🎀🐾</span>
+          </span>
+
+          <a
+            href="https://x.com/harukuro_aqua"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="X プロフィールへ"
+            title="X (@harukuro_aqua)"
+            class="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-[#cd87b9]/25 hover:bg-[#cd87b9]/45 text-white border border-[#cd87b9]/45 flex items-center justify-center transition active:scale-95"
+          >
+            <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+            </svg>
+          </a>
+        </div>
+
+        <div class="inline-flex items-center justify-center gap-3.5 px-5 py-2 rounded-full bg-white/[0.04] border border-white/10">
+          <span class="text-xs sm:text-sm text-[#f3d7eb]/90 font-medium">
+            Key Data by <span class="font-maru font-bold text-white">まなと⚓️🎀🐾</span>
+          </span>
+
+          <a
+            href="https://x.com/Manato_476797"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="X プロフィールへ"
+            title="X (@Manato_476797)"
+            class="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-[#cd87b9]/25 hover:bg-[#cd87b9]/45 text-white border border-[#cd87b9]/45 flex items-center justify-center transition active:scale-95"
+          >
+            <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+            </svg>
+          </a>
+        </div>
+
+        <p class="text-[11px] text-[#f3d7eb]/45 leading-relaxed">
+          ※本ページはファン個人による非公式サイトです。<br />
+          ※さくたんの活動を応援していく気持ちでまとめています。
         </p>
       </div>
     </footer>
@@ -368,7 +414,7 @@
       </div>
 
       <p class="text-[9px] text-[#f3d7eb]/65 leading-relaxed">
-        ※さくたんの配信での音源キーとカラオケ等で使用する場合の<br>　歌唱キーが異なる場合に表示しています。
+        ※さくたんの配信での音源キーとカラオケ等で使用する場合の<br> 歌唱キーが異なる場合に表示しています。
       </p>
     </div>
   </div>
@@ -441,7 +487,6 @@
       return kKey !== sKey;
     }
 
-    // 歌唱回数（1回目＝初、2回目以降＝2〜99）を全歌唱履歴から算出
     function computePlayCountMap(streams) {
       const counter = new Map();
       const map = new WeakMap();
@@ -598,7 +643,6 @@
       const rawKaraoke = song.karaokeKey || song.realKey || '';
       const hasNote = Boolean(String(rawKaraoke).trim());
 
-      // 補足情報がない曲はただのバッジ表示（押せない）
       if (!hasNote) {
         return `
           <span class="inline-block px-2.5 py-1 rounded-md text-xs sm:text-sm font-medium tracking-wide leading-none whitespace-nowrap border ${styleClass}" style="font-variant-numeric: tabular-nums; font-family: 'M PLUS Rounded 1c', 'Zen Maru Gothic', 'Hiragino Maru Gothic ProN', sans-serif;">
@@ -620,7 +664,6 @@
             ? 'hover:bg-sky-500/30'
             : 'hover:bg-white/15';
 
-      // 補足がある曲はキー枠ごとボタン化
       return `
         <button
           type="button"
@@ -1073,12 +1116,15 @@
 
       let totalSongs = 0;
       const uniqueSet = new Set();
+      const artistSet = new Set();
       const genreSet = new Set();
 
       ALL_STREAMS.forEach((st) => {
         (st.songs || []).forEach((s) => {
           totalSongs++;
           uniqueSet.add(normalizeSongIdentity(s));
+          const artistNorm = String(s.artist || '').replace(/[\s\u3000]+/g, '').toLowerCase();
+          if (artistNorm) artistSet.add(artistNorm);
           if (s.genre) genreSet.add(s.genre);
         });
       });
@@ -1086,6 +1132,7 @@
       document.getElementById('statStreams').textContent = `${ALL_STREAMS.length} 回`;
       document.getElementById('statTotalSongs').textContent = `${totalSongs} 曲`;
       document.getElementById('statUniqueSongs').textContent = `${uniqueSet.size} 曲`;
+      document.getElementById('statUniqueArtists').textContent = `${artistSet.size} 組`;
 
       genreFilter.innerHTML = '<option value="">ジャンル：すべて</option>';
       Array.from(genreSet).sort().forEach((g) => {
