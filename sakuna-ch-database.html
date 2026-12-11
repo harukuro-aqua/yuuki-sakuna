@@ -136,22 +136,22 @@
   <div class="max-w-[760px] sm:max-w-[960px] mx-auto px-4 sm:px-8 py-6 sm:py-9">
 
     <!-- 上部ナビゲーション -->
-    <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+    <div class="flex items-center justify-between gap-1.5 mb-4">
       <a
         href="https://harukuro-aqua.github.io/yuuki-sakuna/index.html"
-        class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium text-[#f3d7eb] bg-white/5 hover:bg-white/15 border border-white/15 transition"
+        class="inline-flex items-center gap-1 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-full text-[10px] sm:text-xs font-medium text-[#f3d7eb] bg-white/5 hover:bg-white/15 border border-white/15 transition whitespace-nowrap"
       >
-        <svg class="w-3.5 h-3.5 text-[#cd87b9]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <svg class="w-3 h-3 sm:w-3.5 sm:h-3.5 text-[#cd87b9] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
         </svg>
-        <span>さくたん 応援・制作物まとめ 🎀🐾 に戻る</span>
+        <span>応援・制作物まとめ 🎀🐾 に戻る</span>
       </a>
 
       <a
         href="https://harukuro-aqua.github.io/yuuki-sakuna/sakuna-ch-analytics.html"
-        class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium text-[#f3d7eb] bg-[#cd87b9]/20 hover:bg-[#cd87b9]/35 border border-[#cd87b9]/40 transition"
+        class="inline-flex items-center gap-1 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-full text-[10px] sm:text-xs font-medium text-[#f3d7eb] bg-[#cd87b9]/20 hover:bg-[#cd87b9]/35 border border-[#cd87b9]/40 transition whitespace-nowrap"
       >
-        <span>📊 配信まとめを見る ↗</span>
+        <span>📊 配信まとめ ↗</span>
       </a>
     </div>
 
@@ -336,16 +336,16 @@
             <span id="activeFilterSummary" class="text-[11px] text-[#f3d7eb]/70"></span>
           </div>
 
-          <div class="flex flex-wrap items-center gap-2">
+          <div class="flex items-center justify-between sm:justify-end gap-1.5 sm:gap-2 w-full sm:w-auto">
             <div id="viewModeGroup" class="inline-flex shrink-0 rounded-lg overflow-hidden border border-white/15 bg-[#190f16]/80">
-              <button type="button" data-mode="detailed" class="view-mode-btn px-2.5 h-8 text-xs font-medium whitespace-nowrap transition">リスト</button>
-              <button type="button" data-mode="standard" class="view-mode-btn px-2.5 h-8 text-xs font-medium whitespace-nowrap transition">グリッド</button>
-              <button type="button" data-mode="compact" class="view-mode-btn px-2.5 h-8 text-xs font-medium whitespace-nowrap transition">コンパクト</button>
+              <button type="button" data-mode="detailed" class="view-mode-btn px-2 sm:px-2.5 h-7 sm:h-8 text-[11px] sm:text-xs font-medium whitespace-nowrap transition">リスト</button>
+              <button type="button" data-mode="standard" class="view-mode-btn px-2 sm:px-2.5 h-7 sm:h-8 text-[11px] sm:text-xs font-medium whitespace-nowrap transition">グリッド</button>
+              <button type="button" data-mode="compact" class="view-mode-btn px-2 sm:px-2.5 h-7 sm:h-8 text-[11px] sm:text-xs font-medium whitespace-nowrap transition">コンパクト</button>
             </div>
 
-            <div class="flex items-center gap-1.5">
-              <label for="sortSelect" class="text-xs text-[#f3d7eb]/80 whitespace-nowrap">並び順</label>
-              <select id="sortSelect" class="form-control rounded-lg px-2.5 text-xs">
+            <div class="flex items-center gap-1.5 shrink-0">
+              <label for="sortSelect" class="hidden sm:inline text-xs text-[#f3d7eb]/80 whitespace-nowrap">並び順</label>
+              <select id="sortSelect" aria-label="並び順" class="form-control rounded-lg px-2 sm:px-2.5 text-[11px] sm:text-xs">
                 <option value="date_desc">新しい順</option>
                 <option value="date_asc">古い順</option>
                 <option value="dur_desc">時間が長い順</option>
@@ -514,12 +514,12 @@ function buildKaraokeSongsHtml(s) {
         : '';
 
       return `
-        <div class="pt-2 mt-1.5 border-t border-white/10 space-y-1">
+        <div class="pt-1.5 sm:pt-2 mt-1 sm:mt-1.5 border-t border-white/10 space-y-1">
           <div class="flex items-center justify-between gap-2">
-            <span class="text-[11px] font-bold text-[#f7c8e6]">セトリ（全${titles.length}曲）</span>
+            <span class="text-[10px] sm:text-[11px] font-bold text-[#f7c8e6]">セトリ（全${titles.length}曲）</span>
             ${linkHtml}
           </div>
-          <div class="text-xs text-[#f3d7eb]/90 leading-relaxed break-words">
+          <div class="text-[10px] sm:text-xs text-[#f3d7eb]/85 leading-snug sm:leading-relaxed break-words">
             ${listHtml}
           </div>
         </div>
@@ -845,8 +845,8 @@ function buildKaraokeSongsHtml(s) {
       document.querySelectorAll('.view-mode-btn').forEach((btn) => {
         const active = btn.getAttribute('data-mode') === viewMode;
         btn.className = active
-          ? 'view-mode-btn px-2.5 h-8 text-xs font-bold whitespace-nowrap bg-[#cd87b9] text-white transition'
-          : 'view-mode-btn px-2.5 h-8 text-xs font-medium whitespace-nowrap text-[#f3d7eb]/80 hover:bg-white/10 transition';
+          ? 'view-mode-btn px-2 sm:px-2.5 h-7 sm:h-8 text-[11px] sm:text-xs font-bold whitespace-nowrap bg-[#cd87b9] text-white transition'
+          : 'view-mode-btn px-2 sm:px-2.5 h-7 sm:h-8 text-[11px] sm:text-xs font-medium whitespace-nowrap text-[#f3d7eb]/80 hover:bg-white/10 transition';
       });
     }
 
