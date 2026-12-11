@@ -901,7 +901,7 @@
         }).join('');
 
         return `
-          <article id="${escapeHtml(streamDomId)}" class="glass-card rounded-2xl p-4 sm:p-6 space-y-4 transition-all duration-300">
+          <article id="${escapeHtml(streamDomId)}" class="glass-card rounded-2xl p-4 sm:p-6 space-y-4 transition-all duration-300 scroll-mt-6 sm:scroll-mt-8">
             <div class="flex flex-col sm:flex-row sm:items-center gap-3.5 sm:gap-5 pb-3.5 sm:pb-4 border-b border-white/10">
               ${thumbHtml}
               <div class="min-w-0 flex-1">
@@ -934,13 +934,13 @@
           const targetEl = document.getElementById(hash);
           if (targetEl) {
             hasScrolledToKaraokeHash = true;
-            requestAnimationFrame(() => {
-              targetEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            setTimeout(() => {
+              targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
               targetEl.classList.add('ring-2', 'ring-[#f7c8e6]');
               setTimeout(() => {
                 targetEl.classList.remove('ring-2', 'ring-[#f7c8e6]');
               }, 2200);
-            });
+            }, 180);
           }
         }
       }
