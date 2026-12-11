@@ -829,13 +829,24 @@
       });
     }
 
+    let hasScrolledToKaraokeHash = false;
+
     function renderStreamsView(playCountMap) {
       const orderedStreams = [...ALL_STREAMS].reverse();
       let matchedSongCount = 0;
       let matchedStreamCount = 0;
 
       const html = orderedStreams.map((stream) => {
-        const filteredSongs = (stream.songs || []).filter(matchesFilter);
+        const streamDomId = stream.ytId
+          ? `stream-yt-${stream.ytId}`
+          : `stream-date-${String(stream.date || '').replace(/\//g, '-')}`;
+
+        const hash = decodeURIComponent(window.location.hash || '').replace(/^#/, '');
+        const isHashTargetStream = Boolean(hash && hash === streamDomId && !hasScrolledToKaraokeHash);
+
+        const filteredSongs = isHashTargetStream
+          ? (stream.songs || [])
+          : (stream.songs || []).filter(matchesFilter);
         if (filteredSongs.length === 0) return '';
 
         matchedStreamCount++;
@@ -890,7 +901,7 @@
         }).join('');
 
         return `
-          <article class="glass-card rounded-2xl p-4 sm:p-6 space-y-4">
+          <article id="${escapeHtml(streamDomId)}" class="glass-card rounded-2xl p-4 sm:p-6 space-y-4 transition-all duration-300">
             <div class="flex flex-col sm:flex-row sm:items-center gap-3.5 sm:gap-5 pb-3.5 sm:pb-4 border-b border-white/10">
               ${thumbHtml}
               <div class="min-w-0 flex-1">
@@ -916,6 +927,23 @@
       resultCountLabel.textContent = `${matchedStreamCount} 回の配信・${matchedSongCount} 曲を表示中`;
       mainContent.innerHTML = html || `<div class="glass-card rounded-2xl p-8 text-center text-sm text-[#f3d7eb]/70">条件に一致する楽曲が見つかりませんでした</div>`;
       bindDynamicEvents();
+
+      if (!hasScrolledToKaraokeHash) {
+        const hash = decodeURIComponent(window.location.hash || '').replace(/^#/, '');
+        if (hash) {
+          const targetEl = document.getElementById(hash);
+          if (targetEl) {
+            hasScrolledToKaraokeHash = true;
+            requestAnimationFrame(() => {
+              targetEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+              targetEl.classList.add('ring-2', 'ring-[#f7c8e6]');
+              setTimeout(() => {
+                targetEl.classList.remove('ring-2', 'ring-[#f7c8e6]');
+              }, 2200);
+            });
+          }
+        }
+      }
     }
 
     function renderRankingView() {
@@ -1013,6 +1041,14 @@
     }
 
     function render() {
+      const hash = decodeURIComponent(window.location.hash || '').replace(/^#/, '');
+      if (hash && !hasScrolledToKaraokeHash && currentMode !== 'streams') {
+        currentMode = 'streams';
+        document.querySelectorAll('.tab-btn').forEach((b) => {
+          b.classList.toggle('active', b.getAttribute('data-mode') === 'streams');
+        });
+      }
+
       const playCountMap = computePlayCountMap(ALL_STREAMS);
       if (currentMode === 'streams') {
         renderStreamsView(playCountMap);
