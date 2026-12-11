@@ -126,65 +126,30 @@
 </head>
 <body class="antialiased selection:bg-[#cd87b9] selection:text-white">
 
-  <!-- メインコンテナ（スマホ約680px / PC約920px） -->
-  <div class="max-w-[680px] sm:max-w-[920px] mx-auto px-4 sm:px-8 py-8 sm:py-12">
+  <!-- メインコンテナ（スマホ約760px / PC約960px） -->
+  <div class="max-w-[760px] sm:max-w-[960px] mx-auto px-4 sm:px-8 py-6 sm:py-9">
 
     <!-- =========================================================
          ヘッダーセクション（推し・制作物まとめが主役）
          ========================================================= -->
-    <header class="relative rounded-3xl p-6 sm:p-8 mb-6 overflow-hidden border border-[#f3d7eb]/20 bg-gradient-to-br from-[#3d2335]/90 via-[#2a1824]/88 to-[#1f111b]/92 shadow-2xl">
+    <header class="relative rounded-2xl p-4 sm:p-6 mb-5 overflow-hidden border border-[#f3d7eb]/20 bg-gradient-to-br from-[#3d2335]/90 via-[#2a1824]/88 to-[#1f111b]/92 shadow-xl">
       <!-- 装飾オーブ -->
-      <div class="pointer-events-none absolute -top-12 -right-12 w-44 h-44 rounded-full bg-[#cd87b9]/20 blur-2xl"></div>
-      <div class="pointer-events-none absolute -bottom-14 -left-10 w-40 h-40 rounded-full bg-[#9e588a]/25 blur-2xl"></div>
+      <div class="pointer-events-none absolute -top-12 -right-12 w-36 h-36 rounded-full bg-[#cd87b9]/20 blur-2xl"></div>
+      <div class="pointer-events-none absolute -bottom-14 -left-10 w-32 h-32 rounded-full bg-[#9e588a]/25 blur-2xl"></div>
 
       <div class="relative z-10">
-        <!-- 上部バッジ & URLコピー -->
-        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-          <!-- ★編集箇所：ヘッダー上部バッジ -->
-          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium tracking-wider uppercase bg-[#cd87b9]/25 text-[#f3d7eb] border border-[#cd87b9]/40 backdrop-blur-sm">
-            <span>🎀🐾</span>
-            <span>Yuuki Sakuna Fan Portal</span>
-          </span>
-        </div>
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs sm:text-sm font-medium tracking-wider uppercase bg-[#cd87b9]/25 text-[#f3d7eb] border border-[#cd87b9]/40 mb-2.5">
+          <span>🎀🐾</span>
+          <span>さくたん応援サイト</span>
+        </span>
 
-        <!-- ★編集箇所：メインタイトル -->
-        <h1 class="font-maru text-2xl sm:text-4xl font-bold tracking-tight text-white leading-snug mb-2.5 drop-shadow">
+        <h1 class="font-maru text-2xl sm:text-4xl font-bold text-white leading-snug mb-2 drop-shadow">
           さくたん<br class="sm:hidden" /> 応援・制作物まとめ 🎀🐾
         </h1>
 
-        <!-- ★編集箇所：サブ説明文 -->
-        <p class="text-sm sm:text-base text-[#f3d7eb]/90 leading-relaxed mb-5 drop-shadow-sm">
+        <p class="text-xs sm:text-base text-[#f3d7eb]/90 leading-relaxed">
           さくたんへの応援の気持ちを込めて制作したものをまとめています。（個人勢VTuber・結城さくなさんの非公式アーカイブです）
         </p>
-
-        <!-- さくたん 公式リンク -->
-        <div class="flex flex-wrap items-center gap-2">
-          <span class="text-[11px] sm:text-xs text-[#f3d7eb]/70 font-medium mr-1">さくたん公式リンク：</span>
-          <a
-            href="https://yuuki-sakuna.com/"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="inline-flex items-center gap-1 px-3 py-1 rounded-full text-[11px] sm:text-xs font-bold bg-[#cd87b9]/25 hover:bg-[#cd87b9]/40 text-white border border-[#cd87b9]/45 transition"
-          >
-            <span>オフィシャルサイト ↗</span>
-          </a>
-          <a
-            href="https://www.youtube.com/@%E7%B5%90%E5%9F%8E%E3%81%95%E3%81%8F%E3%81%AA"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="inline-flex items-center gap-1 px-3 py-1 rounded-full text-[11px] sm:text-xs font-bold bg-white/10 hover:bg-white/20 text-[#f3d7eb] border border-white/15 transition"
-          >
-            <span>YouTube (@結城さくな) ↗</span>
-          </a>
-          <a
-            href="https://x.com/yuki_sakuna"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="inline-flex items-center gap-1 px-3 py-1 rounded-full text-[11px] sm:text-xs font-bold bg-white/10 hover:bg-white/20 text-[#f3d7eb] border border-white/15 transition"
-          >
-            <span>X (@yuki_sakuna) ↗</span>
-          </a>
-        </div>
       </div>
     </header>
 
@@ -706,41 +671,77 @@
     <!-- =========================================================
          フッターセクション（運営者表記＆Xロゴアイコン＋個人まとめ導線）
          ========================================================= -->
-    <footer class="mt-12 pt-6 border-t border-white/10 text-center">
-      <div class="inline-flex items-center justify-center gap-3.5 px-5 py-2.5 rounded-full bg-white/[0.04] border border-white/10">
-        <span class="text-xs sm:text-sm text-[#f3d7eb]/90 font-medium">
-          Created by <span class="font-maru font-bold text-white">はるくろ⚓️🎀🐾</span>
-        </span>
-
-        <a
-          href="https://x.com/harukuro_aqua"
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="X プロフィールへ"
-          title="X (@harukuro_aqua)"
-          class="w-8 h-8 rounded-full bg-[#cd87b9]/25 hover:bg-[#cd87b9]/45 text-white border border-[#cd87b9]/45 flex items-center justify-center transition active:scale-95"
-        >
-          <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
-          </svg>
-        </a>
+    <footer class="mt-12 pt-6 border-t border-white/10 text-center space-y-5">
+      <div class="space-y-2">
+        <p class="text-[12px] sm:text-xs text-[#f3d7eb]/70 font-medium">🎀さくたん公式リンク🐾</p>
+        <div class="grid grid-cols-3 sm:flex sm:flex-wrap items-stretch sm:items-center justify-center gap-1.5 sm:gap-2">
+          <a
+            href="https://yuuki-sakuna.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="flex flex-col sm:flex-row items-center justify-center gap-0 sm:gap-1 px-2 sm:px-3 py-1.5 sm:py-1 rounded-2xl sm:rounded-full text-[12px] sm:text-xs font-bold bg-[#cd87b9]/25 hover:bg-[#cd87b9]/40 text-white border border-[#cd87b9]/45 transition leading-tight text-center whitespace-nowrap"
+          >
+            <span class="sm:hidden">オフィシャル</span>
+            <span class="sm:hidden">サイト</span>
+            <span class="hidden sm:inline">オフィシャルサイト</span>
+          </a>
+          <a
+            href="https://www.youtube.com/@%E7%B5%90%E5%9F%8E%E3%81%95%E3%81%8F%E3%81%AA"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="flex flex-col sm:flex-row items-center justify-center gap-0 sm:gap-1 px-2 sm:px-3 py-1.5 sm:py-1 rounded-2xl sm:rounded-full text-[12px] sm:text-xs font-bold bg-white/10 hover:bg-white/20 text-[#f3d7eb] border border-white/15 transition leading-tight text-center whitespace-nowrap"
+          >
+            <span>YouTube</span>
+            <span class="text-[11px] sm:text-xs font-normal sm:font-bold text-[#f3d7eb]/80 sm:text-[#f3d7eb]">@結城さくな</span>
+          </a>
+          <a
+            href="https://x.com/yuki_sakuna"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="flex flex-col sm:flex-row items-center justify-center gap-0 sm:gap-1 px-2 sm:px-3 py-1.5 sm:py-1 rounded-2xl sm:rounded-full text-[12px] sm:text-xs font-bold bg-white/10 hover:bg-white/20 text-[#f3d7eb] border border-white/15 transition leading-tight text-center whitespace-nowrap"
+          >
+            <span>X</span>
+            <span class="text-[11px] sm:text-xs font-normal sm:font-bold text-[#f3d7eb]/80 sm:text-[#f3d7eb]">@yuki_sakuna</span>
+          </a>
+        </div>
       </div>
 
-      <!-- 自分のまとめページへの控えめなサブボタン -->
-      <div class="mt-3.5">
-        <a
-          href="special-posts.html"
-          class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs font-medium text-[#f3d7eb]/80 hover:text-white bg-[#2d1c28]/70 hover:bg-[#3e2536]/90 border border-dashed border-[#cd87b9]/35 hover:border-[#cd87b9]/65 transition active:scale-[0.99]"
-        >
-          <span>📌</span>
-          <span>節目ポストまとめ（個人アーカイブ）</span>
-          <span class="text-[11px] text-[#f3d7eb]/50">→</span>
-        </a>
-      </div>
+      <div class="space-y-3">
+        <div class="inline-flex items-center justify-center gap-3.5 px-5 py-2 rounded-full bg-white/[0.04] border border-white/10">
+          <span class="text-xs sm:text-sm text-[#f3d7eb]/90 font-medium">
+            Created by <span class="font-maru font-bold text-white">はるくろ⚓️🎀🐾</span>
+          </span>
 
-      <p class="mt-4 text-[11px] text-[#f3d7eb]/45 leading-relaxed">
-        ※本ページはファン個人による非公式の制作物まとめです。各リンクは新しいタブで開きます。
-      </p>
+          <a
+            href="https://x.com/harukuro_aqua"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="X プロフィールへ"
+            title="X (@harukuro_aqua)"
+            class="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-[#cd87b9]/25 hover:bg-[#cd87b9]/45 text-white border border-[#cd87b9]/45 flex items-center justify-center transition active:scale-95"
+          >
+            <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+            </svg>
+          </a>
+        </div>
+
+        <!-- 自分のまとめページへの控えめなサブボタン -->
+        <div>
+          <a
+            href="special-posts.html"
+            class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs font-medium text-[#f3d7eb]/80 hover:text-white bg-[#2d1c28]/70 hover:bg-[#3e2536]/90 border border-dashed border-[#cd87b9]/35 hover:border-[#cd87b9]/65 transition active:scale-[0.99]"
+          >
+            <span>📌</span>
+            <span>節目ポストまとめ（個人アーカイブ）</span>
+            <span class="text-[11px] text-[#f3d7eb]/50">→</span>
+          </a>
+        </div>
+
+        <p class="text-[11px] text-[#f3d7eb]/45 leading-relaxed">
+          ※本ページはファン個人による非公式の制作物まとめです。各リンクは新しいタブで開きます。
+        </p>
+      </div>
     </footer>
 
   </div>
