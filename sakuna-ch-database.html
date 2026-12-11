@@ -141,10 +141,7 @@
         href="https://harukuro-aqua.github.io/yuuki-sakuna/index.html"
         class="inline-flex items-center gap-1 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-full text-[10px] sm:text-xs font-medium text-[#f3d7eb] bg-white/5 hover:bg-white/15 border border-white/15 transition whitespace-nowrap"
       >
-        <svg class="w-3 h-3 sm:w-3.5 sm:h-3.5 text-[#cd87b9] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
-        </svg>
-        <span>応援・制作物まとめ 🎀🐾 に戻る</span>
+        <span>← まとめ</span>
       </a>
 
       <a
@@ -292,7 +289,7 @@
 
             <div>
               <span class="block text-xs text-[#f3d7eb]/85 mb-1">配信ジャンル</span>
-              <div id="genreChipGroup" class="flex flex-wrap gap-1.5"></div>
+              <div id="genreChipGroup" class="flex flex-nowrap sm:flex-wrap gap-1 sm:gap-1.5 overflow-x-auto sm:overflow-visible pb-1 sm:pb-0"></div>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
@@ -470,6 +467,8 @@
     }
 
     function getMatchedSongTitles(s) {
+      if (s.kind && s.kind !== '配信') return [];
+
       const ytId = extractYouTubeId(s.url);
       if (ytId && karaokeByYtId.has(ytId)) {
         const list = karaokeByYtId.get(ytId) || [];
@@ -493,7 +492,7 @@
       window.open(KARAOKE_LIST_PAGE_URL, '_blank', 'noopener,noreferrer');
     }
 
-function buildKaraokeSongsHtml(s) {
+    function buildKaraokeSongsHtml(s) {
       const titles = getMatchedSongTitles(s);
       if (titles.length === 0) return '';
 
@@ -510,16 +509,16 @@ function buildKaraokeSongsHtml(s) {
       const targetUrl = KARAOKE_LIST_PAGE_URL ? `${KARAOKE_LIST_PAGE_URL}${hashTarget}` : '';
 
       const linkHtml = targetUrl
-        ? `<button type="button" onclick="event.preventDefault(); event.stopPropagation(); window.open('${escapeHtml(targetUrl)}', '_blank', 'noopener,noreferrer');" class="text-[11px] font-bold text-[#f7c8e6] hover:underline whitespace-nowrap cursor-pointer">歌枠リストで見る ↗</button>`
+        ? `<button type="button" onclick="event.preventDefault(); event.stopPropagation(); window.open('${escapeHtml(targetUrl)}', '_blank', 'noopener,noreferrer');" class="text-[11px] font-bold text-[#f7c8e6] hover:underline whitespace-nowrap cursor-pointer">歌枠リストで詳しく見る ↗</button>`
         : '';
 
       return `
         <div class="pt-1.5 sm:pt-2 mt-1 sm:mt-1.5 border-t border-white/10 space-y-1">
           <div class="flex items-center justify-between gap-2">
-            <span class="text-[10px] sm:text-[11px] font-bold text-[#f7c8e6]">セトリ（全${titles.length}曲）</span>
+            <span class="text-[9px] font-bold text-[#f7c8e6]">セトリ（全${titles.length}曲）</span>
             ${linkHtml}
           </div>
-          <div class="text-[10px] sm:text-xs text-[#f3d7eb]/85 leading-snug sm:leading-relaxed break-words">
+          <div class="text-[9px] text-[#f3d7eb]/85 leading-[1.35] break-words">
             ${listHtml}
           </div>
         </div>
@@ -903,8 +902,16 @@ function buildKaraokeSongsHtml(s) {
 
     function renderChipGroup(containerId, options, activeVal, onSelect) {
       const container = document.getElementById(containerId);
+      const isGenreRow = containerId === 'genreChipGroup';
+      container.className = isGenreRow
+        ? 'flex flex-nowrap sm:flex-wrap gap-1 sm:gap-1.5 overflow-x-auto sm:overflow-visible pb-1 sm:pb-0'
+        : 'flex flex-wrap gap-1.5';
+
       container.innerHTML = options.map((opt) => {
         const active = activeVal === opt;
+        const sizeCls = isGenreRow
+          ? 'px-2 sm:px-3 h-7 sm:h-8 text-[10px] sm:text-xs shrink-0'
+          : 'px-3 h-8 text-xs';
         const cls = active
           ? 'bg-[#cd87b9] text-white border-[#f7c8e6] font-bold shadow'
           : 'bg-white/5 hover:bg-white/15 text-[#f3d7eb]/85 border-white/15';
@@ -912,7 +919,7 @@ function buildKaraokeSongsHtml(s) {
           <button
             type="button"
             data-val="${escapeHtml(opt)}"
-            class="chip-btn px-3 rounded-full text-xs border transition ${cls}"
+            class="chip-btn rounded-full border transition ${sizeCls} ${cls}"
           >
             ${escapeHtml(opt)}
           </button>
@@ -1175,7 +1182,10 @@ function buildKaraokeSongsHtml(s) {
       const applyMediaCategory = isMediaMode && filterState.mediaCategory !== 'すべて';
 
       const filtered = allItems.filter((s) => {
-        if (kw && !s.searchBlob.includes(kw)) return false;
+        if (kw) {
+          const songTitles = getMatchedSongTitles(s).join(' ').toLowerCase();
+          if (!s.searchBlob.includes(kw) && !songTitles.includes(kw)) return false;
+        }
         if (filterState.kind !== 'すべて' && s.kind !== filterState.kind) return false;
         if (applyStreamGenre && (s.kind !== '配信' || s.genre !== filterState.genre)) return false;
         if (applyMediaCategory && (s.kind === '配信' || s.mediaCategory !== filterState.mediaCategory)) return false;
