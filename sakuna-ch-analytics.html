@@ -30,6 +30,22 @@
   <link rel="icon" type="image/png" href="favicon.png" />
   <link rel="apple-touch-icon" href="favicon.png" />
 
+  <!-- テーマ初期反映（デフォルト：ダーク、data-theme="light" でライト表示） -->
+  <script>
+    (function () {
+      try {
+        const saved =
+          window.localStorage.getItem('sakuna_portal_theme_v1') ||
+          window.localStorage.getItem('sakuna_ch_database_theme_v1');
+        if (saved === 'light') {
+          document.documentElement.setAttribute('data-theme', 'light');
+        } else {
+          document.documentElement.removeAttribute('data-theme');
+        }
+      } catch (_) {}
+    })();
+  </script>
+
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
 
@@ -55,6 +71,14 @@
   </script>
 
   <style>
+    :root {
+      --paw-opacity: 0.035;
+    }
+
+    html[data-theme="light"] {
+      --paw-opacity: 0.075;
+    }
+
     body {
       background-color: #190f16;
       background-image:
@@ -64,6 +88,18 @@
         linear-gradient(180deg, #21141e 0%, #170e15 100%);
       color: #fff9fc;
       min-height: 100vh;
+    }
+
+    .paw-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      opacity: var(--paw-opacity);
+      transition: opacity 0.25s ease;
+      background-repeat: repeat;
+      background-size: 360px 360px;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='360' viewBox='0 0 360 360'%3E%3Cg fill='%23cd87b9'%3E%3Cg transform='translate(74 82) rotate(-22) scale(0.86)'%3E%3Cpath d='M0 -14 C16 -14, 29 -3, 27 10 C25 20, 13 22, 4 19 C1.5 18, -1.5 18, -4 19 C-13 22, -25 20, -27 10 C-29 -3, -16 -14, 0 -14 Z'/%3E%3Cellipse cx='-31' cy='-17' rx='8.5' ry='12' transform='rotate(-36 -31 -17)'/%3E%3Cellipse cx='-12' cy='-32' rx='9' ry='13' transform='rotate(-12 -12 -32)'/%3E%3Cellipse cx='12' cy='-32' rx='9' ry='13' transform='rotate(12 12 -32)'/%3E%3Cellipse cx='31' cy='-17' rx='8.5' ry='12' transform='rotate(36 31 -17)'/%3E%3C/g%3E%3Cg transform='translate(268 64) rotate(24) scale(0.58)'%3E%3Cpath d='M-6 -6 L-28 -22 C-38 -25, -45 -15, -44 0 C-43 15, -36 23, -25 19 L-6 6 Z'/%3E%3Cpath d='M6 -6 L28 -22 C38 -25, 45 -15, 44 0 C43 15, 36 23, 25 19 L6 6 Z'/%3E%3Cpath d='M-7 6 L-30 33 L-16 32 L-11 40 L0 9 Z'/%3E%3Cpath d='M7 6 L30 33 L16 32 L11 40 L0 9 Z'/%3E%3Crect x='-7' y='-10' width='14' height='20' rx='5'/%3E%3C/g%3E%3Cg transform='translate(142 216) rotate(-14) scale(0.76)'%3E%3Cpath d='M-6 -6 L-28 -22 C-38 -25, -45 -15, -44 0 C-43 15, -36 23, -25 19 L-6 6 Z'/%3E%3Cpath d='M6 -6 L28 -22 C38 -25, 45 -15, 44 0 C43 15, 36 23, 25 19 L6 6 Z'/%3E%3Cpath d='M-7 6 L-30 33 L-16 32 L-11 40 L0 9 Z'/%3E%3Cpath d='M7 6 L30 33 L16 32 L11 40 L0 9 Z'/%3E%3Crect x='-7' y='-10' width='14' height='20' rx='5'/%3E%3C/g%3E%3Cg transform='translate(302 286) rotate(16) scale(0.56)'%3E%3Cpath d='M0 -14 C16 -14, 29 -3, 27 10 C25 20, 13 22, 4 19 C1.5 18, -1.5 18, -4 19 C-13 22, -25 20, -27 10 C-29 -3, -16 -14, 0 -14 Z'/%3E%3Cellipse cx='-31' cy='-17' rx='8.5' ry='12' transform='rotate(-36 -31 -17)'/%3E%3Cellipse cx='-12' cy='-32' rx='9' ry='13' transform='rotate(-12 -12 -32)'/%3E%3Cellipse cx='12' cy='-32' rx='9' ry='13' transform='rotate(12 12 -32)'/%3E%3Cellipse cx='31' cy='-17' rx='8.5' ry='12' transform='rotate(36 31 -17)'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
     }
 
     .glass-card {
@@ -112,23 +148,199 @@
       color: #f7c8e6;
       border: 1px solid rgba(205, 135, 185, 0.42);
     }
+
+    /* =========================================================
+       ライトテーマ（[data-theme="light"]）
+       ========================================================= */
+    html[data-theme="light"] body {
+      background-color: #fff6fa;
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(244, 165, 208, 0.36) 0%, transparent 45%),
+        radial-gradient(circle at 88% 22%, rgba(205, 135, 185, 0.28) 0%, transparent 48%),
+        radial-gradient(circle at 50% 90%, rgba(252, 206, 229, 0.45) 0%, transparent 55%),
+        linear-gradient(180deg, #fff8fb 0%, #fdebf4 100%);
+      color: #3d2033;
+    }
+
+    html[data-theme="light"] .glass-card {
+      background: rgba(255, 255, 255, 0.92);
+      border-color: rgba(205, 135, 185, 0.42);
+      box-shadow: 0 10px 26px -12px rgba(178, 92, 148, 0.2);
+      color: #3d2033;
+    }
+
+    html[data-theme="light"] .glass-card:hover {
+      background: #ffffff;
+      border-color: rgba(205, 135, 185, 0.65);
+      box-shadow: 0 14px 30px -10px rgba(205, 135, 185, 0.28);
+    }
+
+    html[data-theme="light"] .text-white {
+      color: #3d1c32 !important;
+    }
+
+    /* サブテキスト・単位表示 */
+    html[data-theme="light"] .text-\[\#f3d7eb\],
+    html[data-theme="light"] .text-\[\#f3d7eb\]\/90,
+    html[data-theme="light"] .text-\[\#f3d7eb\]\/85,
+    html[data-theme="light"] .text-\[\#f3d7eb\]\/80,
+    html[data-theme="light"] .text-\[\#f3d7eb\]\/75,
+    html[data-theme="light"] .text-\[\#f3d7eb\]\/70,
+    html[data-theme="light"] .text-\[\#f3d7eb\]\/65,
+    html[data-theme="light"] .text-\[\#f3d7eb\]\/60,
+    html[data-theme="light"] .text-\[\#f3d7eb\]\/45 {
+      color: #612e4f !important;
+    }
+
+    html[data-theme="light"] .text-\[\#f7c8e6\] {
+      color: #8a3266 !important;
+    }
+
+    /* バッジ・チップ・コラボリスト */
+    html[data-theme="light"] .bg-white\/5,
+    html[data-theme="light"] .bg-white\/10,
+    html[data-theme="light"] .bg-white\/\[0\.04\] {
+      background-color: #fff1f7 !important;
+      border-color: #e3a2c7 !important;
+    }
+
+    html[data-theme="light"] .hover\:bg-white\/15:hover,
+    html[data-theme="light"] .hover\:bg-white\/20:hover {
+      background-color: #fce7f2 !important;
+    }
+
+    html[data-theme="light"] .border-white\/10,
+    html[data-theme="light"] .border-white\/15 {
+      border-color: rgba(205, 135, 185, 0.34) !important;
+    }
+
+    /* コラボリストの日付チップ・ランキング回数 */
+    html[data-theme="light"] .bg-\[\#cd87b9\]\/25 {
+      background-color: #f7dbe9 !important;
+      color: #8c2562 !important;
+      border-color: #d689b5 !important;
+    }
+
+    /* 4位以下の順位サークル */
+    html[data-theme="light"] .rank-circle-pink {
+      background-color: #fce4f1 !important;
+      color: #9c286b !important;
+      border-color: #df97c1 !important;
+    }
+
+    html[data-theme="light"] header {
+      background-image: linear-gradient(135deg, #ffffff 0%, #fff0f7 55%, #fce1ee 100%) !important;
+      border-color: rgba(205, 135, 185, 0.38) !important;
+    }
+
+    html[data-theme="light"] #sitemapFloatMenu {
+      background-color: rgba(255, 250, 252, 0.96);
+      border-color: rgba(205, 135, 185, 0.42);
+    }
+
+    html[data-theme="light"] #sitemapFloatMenu a:not([aria-current="page"]) {
+      color: #4a263e;
+    }
+
+    html[data-theme="light"] #sitemapFloatMenu a:not([aria-current="page"]):hover {
+      background-color: #fdeaf3;
+    }
+
+    html[data-theme="light"] footer a.bg-\[\#cd87b9\]\/25 {
+      color: #ffffff !important;
+    }
+    
+    /* フッタークレジットのXアイコン：ライト表示でピンク系ボタンに揃える */
+    html[data-theme="light"] footer a[aria-label="X プロフィールへ"] {
+      background-color: #c772ae !important;
+      color: #ffffff !important;
+      border-color: #b45b9a !important;
+    }
+
+    html[data-theme="light"] footer a[aria-label="X プロフィールへ"]:hover {
+      background-color: #b55e9c !important;
+    }
   </style>
 </head>
 <body class="antialiased selection:bg-[#cd87b9] selection:text-white">
+  <div class="paw-bg" aria-hidden="true"></div>
 
-  <div class="max-w-[760px] sm:max-w-[960px] mx-auto px-4 sm:px-8 py-6 sm:py-9">
+  <div class="relative z-10 max-w-[760px] sm:max-w-[960px] mx-auto px-4 sm:px-8 py-6 sm:py-9">
 
-    <!-- 上部ナビゲーション -->
-    <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
-      <a
-        href="https://harukuro-aqua.github.io/yuuki-sakuna/index.html"
-        class="inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-1.5 sm:py-2 rounded-full text-xs sm:text-sm font-medium text-[#f3d7eb] bg-white/5 hover:bg-white/15 border border-white/15 transition"
+    <!-- 上部ナビゲーション（表示切り替え＋フロートメニュー） -->
+    <div class="flex items-center justify-end gap-2 mb-5">
+      <button
+        type="button"
+        id="themeToggleBtn"
+        class="inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-1.5 sm:py-2 rounded-full text-xs sm:text-sm font-medium text-[#f3d7eb] bg-white/5 hover:bg-white/15 border border-white/15 transition cursor-pointer"
       >
-        <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#cd87b9]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
-        </svg>
-        <span>トップに戻る</span>
-      </a>
+        <span id="themeToggleIcon">☀️</span>
+        <span id="themeToggleLabel">ライト表示</span>
+      </button>
+
+      <div class="relative">
+        <button
+          type="button"
+          id="sitemapMenuBtn"
+          aria-expanded="false"
+          aria-controls="sitemapFloatMenu"
+          aria-label="メニューを開く"
+          class="inline-flex items-center gap-1.5 px-3.5 py-1.5 sm:py-2 rounded-full text-xs sm:text-sm font-bold text-[#f3d7eb] bg-white/10 hover:bg-white/20 border border-white/15 transition cursor-pointer"
+        >
+          <span aria-hidden="true">☰</span>
+          <span>メニュー</span>
+        </button>
+
+        <div
+          id="sitemapFloatMenu"
+          class="hidden absolute right-0 mt-2 w-fit min-w-[240px] rounded-2xl p-2 bg-[#261621]/95 backdrop-blur-md border border-[#cd87b9]/35 shadow-xl z-30 space-y-1 text-xs sm:text-sm"
+        >
+          <a
+            href="index.html"
+            class="flex items-center justify-between gap-3 px-3 py-2 rounded-xl font-medium text-[#f3d7eb] hover:bg-white/10 transition whitespace-nowrap"
+          >
+            <span>さくたん 応援・制作物まとめ🎀🐾</span>
+          </a>
+          <a
+            href="sakuna-profile.html"
+            class="flex items-center justify-between gap-3 px-3 py-2 rounded-xl font-medium text-[#f3d7eb] hover:bg-white/10 transition whitespace-nowrap"
+          >
+            <span>さくたん 紹介🎀🐾</span>
+          </a>
+          <a
+            href="sakuna-ch-database.html"
+            class="flex items-center justify-between gap-3 px-3 py-2 rounded-xl font-medium text-[#f3d7eb] hover:bg-white/10 transition whitespace-nowrap"
+          >
+            <span>さくたん チャンネルデータベース🎀🐾</span>
+          </a>
+          <a
+            href="yuuki-sakuna-utawaku-list.html"
+            class="flex items-center justify-between gap-3 px-3 py-2 rounded-xl font-medium text-[#f3d7eb] hover:bg-white/10 transition whitespace-nowrap"
+          >
+            <span>さくたん 歌枠リスト🎀🐾</span>
+          </a>
+          <a
+            href="sakuna-ch-analytics.html"
+            aria-current="page"
+            class="flex items-center justify-between gap-3 px-3 py-2 rounded-xl font-bold text-white bg-[#cd87b9] whitespace-nowrap"
+          >
+            <span>さくたん 配信まとめ🎀🐾</span>
+            <span class="text-[10px] shrink-0">表示中</span>
+          </a>
+          <a
+            href="sakuna-gourmet.html"
+            class="flex items-center justify-between gap-3 px-3 py-2 rounded-xl font-medium text-[#f3d7eb] hover:bg-white/10 transition whitespace-nowrap"
+          >
+            <span>さくたん 推し飯・グルメメモ🎀🐾</span>
+          </a>
+          <a
+            href="special-posts.html"
+            class="flex items-center justify-between gap-3 px-3 py-2 rounded-xl font-medium text-[#f3d7eb] hover:bg-white/10 transition whitespace-nowrap"
+          >
+            <span>さくたん 特別な節目の投稿まとめ 🎀🐾</span>
+          </a>
+        </div>
+      </div>
     </div>
 
     <!-- ヘッダー -->
@@ -168,14 +380,14 @@
               配信時間
             </h2>
           </div>
-          <span class="text-xs text-[#f3d7eb]/60">Streams</span>
+          <span class="text-xs text-[#f3d7eb]/60 font-medium">Streams</span>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div class="glass-card rounded-2xl p-4 sm:p-5 flex flex-col">
             <div class="flex items-center justify-between mb-3">
               <h3 class="font-maru text-base font-bold text-white">配信曜日</h3>
-              <span class="text-[11px] text-[#f3d7eb]/60">開始日起点（回）</span>
+              <span class="text-[11px] text-[#f3d7eb]/60 font-medium">開始日起点（回）</span>
             </div>
             <div class="relative h-64 w-full">
               <canvas id="weekdayChart"></canvas>
@@ -185,7 +397,7 @@
           <div class="glass-card rounded-2xl p-4 sm:p-5 flex flex-col">
             <div class="flex items-center justify-between mb-3">
               <h3 class="font-maru text-base font-bold text-white">配信開始時間</h3>
-              <span class="text-[11px] text-[#f3d7eb]/60">（回）</span>
+              <span class="text-[11px] text-[#f3d7eb]/60 font-medium">（回）</span>
             </div>
             <div class="relative h-64 w-full">
               <canvas id="startHourChart"></canvas>
@@ -195,7 +407,7 @@
           <div class="glass-card rounded-2xl p-4 sm:p-5 flex flex-col">
             <div class="flex items-center justify-between mb-3">
               <h3 class="font-maru text-base font-bold text-white">配信時間</h3>
-              <span class="text-[11px] text-[#f3d7eb]/60">（回）</span>
+              <span class="text-[11px] text-[#f3d7eb]/60 font-medium">（回）</span>
             </div>
             <div class="relative h-72 w-full">
               <canvas id="durationChart"></canvas>
@@ -223,14 +435,14 @@
               配信内容
             </h2>
           </div>
-          <span class="text-xs text-[#f3d7eb]/60">Genres</span>
+          <span class="text-xs text-[#f3d7eb]/60 font-medium">Genres</span>
         </div>
 
         <div class="grid grid-cols-1 gap-4">
           <div class="glass-card rounded-2xl p-4 sm:p-5">
             <div class="flex items-center justify-between mb-3">
               <h3 class="font-maru text-base font-bold text-white">配信ジャンル</h3>
-              <span class="text-[11px] text-[#f3d7eb]/60">雑談 / 歌枠 / ゲーム / 企画 / その他（回・%）</span>
+              <span class="text-[11px] text-[#f3d7eb]/60 font-medium">雑談 / 歌枠 / ゲーム / 企画 / その他（回・%）</span>
             </div>
             <div class="flex flex-col sm:flex-row sm:items-center gap-2.5 sm:gap-3">
               <div class="relative h-56 w-full sm:flex-1">
@@ -243,7 +455,7 @@
           <div class="glass-card rounded-2xl p-4 sm:p-5 space-y-3">
             <div class="flex items-center justify-between">
               <h3 class="font-maru text-base font-bold text-white">ゲームジャンル</h3>
-              <span class="text-[11px] text-[#f3d7eb]/60">独自分類（合計時間・回）</span>
+              <span class="text-[11px] text-[#f3d7eb]/60 font-medium">独自分類（合計時間・回）</span>
             </div>
             <div id="gameGenreList" class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs"></div>
           </div>
@@ -259,14 +471,14 @@
               ランキング
             </h2>
           </div>
-          <span class="text-xs text-[#f3d7eb]/60">Rankings</span>
+          <span class="text-xs text-[#f3d7eb]/60 font-medium">Rankings</span>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div class="glass-card rounded-2xl p-4 sm:p-5 space-y-2.5 sm:col-span-2">
             <div class="flex items-center justify-between">
               <h3 class="font-maru text-base font-bold text-white">コラボ相手一覧（ランキング）</h3>
-              <span class="text-[11px] text-[#f3d7eb]/60">VTuber・共演者（回）</span>
+              <span class="text-[11px] text-[#f3d7eb]/60 font-medium">VTuber・共演者（回）</span>
             </div>
             <div id="collabRankingList" class="grid grid-cols-1 gap-2 text-xs"></div>
           </div>
@@ -274,7 +486,7 @@
           <div class="glass-card rounded-2xl p-4 sm:p-5 space-y-2.5">
             <div class="flex items-center justify-between">
               <h3 class="font-maru text-base font-bold text-white">ゲーム別 配信時間 TOP10</h3>
-              <span class="text-[11px] text-[#f3d7eb]/60">合計時間（時間）</span>
+              <span class="text-[11px] text-[#f3d7eb]/60 font-medium">合計時間（時間）</span>
             </div>
             <div id="gameHoursRankingList" class="space-y-2.5 text-xs"></div>
           </div>
@@ -282,7 +494,7 @@
           <div class="glass-card rounded-2xl p-4 sm:p-5 space-y-2.5">
             <div class="flex items-center justify-between">
               <h3 class="font-maru text-base font-bold text-white">ゲーム別 枠数 TOP10</h3>
-              <span class="text-[11px] text-[#f3d7eb]/60">配信回数（回）</span>
+              <span class="text-[11px] text-[#f3d7eb]/60 font-medium">配信回数（回）</span>
             </div>
             <div id="gameCountRankingList" class="space-y-2.5 text-xs"></div>
           </div>
@@ -290,7 +502,7 @@
           <div class="glass-card rounded-2xl p-4 sm:p-5 space-y-2.5">
             <div class="flex items-center justify-between">
               <h3 class="font-maru text-base font-bold text-white">最長配信 TOP10</h3>
-              <span class="text-[11px] text-[#f3d7eb]/60">長時間枠（5分単位）</span>
+              <span class="text-[11px] text-[#f3d7eb]/60 font-medium">長時間枠（5分単位）</span>
             </div>
             <div id="longestList" class="space-y-2 text-xs"></div>
           </div>
@@ -298,7 +510,7 @@
           <div class="glass-card rounded-2xl p-4 sm:p-5 space-y-2.5">
             <div class="flex items-center justify-between">
               <h3 class="font-maru text-base font-bold text-white">最短配信 TOP10</h3>
-              <span class="text-[11px] text-[#f3d7eb]/60">短時間枠（5分単位）</span>
+              <span class="text-[11px] text-[#f3d7eb]/60 font-medium">短時間枠（5分単位）</span>
             </div>
             <div id="shortestList" class="space-y-2 text-xs"></div>
           </div>
@@ -316,7 +528,7 @@
             href="https://yuuki-sakuna.com/"
             target="_blank"
             rel="noopener noreferrer"
-            class="flex flex-col sm:flex-row items-center justify-center gap-0 sm:gap-1 px-2 sm:px-3 py-1.5 sm:py-1 rounded-2xl sm:rounded-full text-[12px] sm:text-xs font-bold bg-[#cd87b9]/25 hover:bg-[#cd87b9]/40 text-white border border-[#cd87b9]/45 transition leading-tight text-center whitespace-nowrap"
+            class="flex flex-col sm:flex-row items-center justify-center gap-0 sm:gap-1 px-2 sm:px-3 py-1.5 sm:py-1 rounded-2xl sm:rounded-full text-[12px] sm:text-xs font-bold bg-white/10 hover:bg-white/20 text-[#f3d7eb] border border-white/15 transition leading-tight text-center whitespace-nowrap"
           >
             <span class="sm:hidden">オフィシャル</span>
             <span class="sm:hidden">サイト</span>
@@ -375,10 +587,99 @@
   <script>
     const GAS_WEBAPP_URL = 'https://script.google.com/macros/s/AKfycbyRmuxmtDrpDjxI6kDIg_yvTI-OdtOema9J-6FujkbSCaslO500qBYz_ZbqqvE4xL72aA/exec';
     const CACHE_KEY = 'sakuna_stats_cache_v17';
+    const THEME_STORAGE_KEY = 'sakuna_portal_theme_v1';
+    const LEGACY_THEME_STORAGE_KEY = 'sakuna_ch_database_theme_v1';
     const TARGET_CHANNEL = 'Sakuna Ch. 結城さくな';
 
     const WEEKDAY_ORDER = ['月', '火', '水', '木', '金', '土', '日'];
     const chartInstances = {};
+    let latestAggregatedData = null;
+
+    function getSavedTheme() {
+      try {
+        return (
+          window.localStorage.getItem(THEME_STORAGE_KEY) ||
+          window.localStorage.getItem(LEGACY_THEME_STORAGE_KEY) ||
+          ''
+        );
+      } catch (_) {
+        return '';
+      }
+    }
+
+    function applyTheme(theme) {
+      if (theme === 'light') {
+        document.documentElement.setAttribute('data-theme', 'light');
+      } else {
+        document.documentElement.removeAttribute('data-theme');
+      }
+    }
+
+    function syncThemeToggleUi() {
+      const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+      const iconEl = document.getElementById('themeToggleIcon');
+      const labelEl = document.getElementById('themeToggleLabel');
+      if (iconEl) iconEl.textContent = isLight ? '🌙' : '☀️';
+      if (labelEl) labelEl.textContent = isLight ? 'ダーク表示' : 'ライト表示';
+    }
+
+    function initThemeAndMenu() {
+      const saved = getSavedTheme();
+      if (saved === 'light' || saved === 'dark') {
+        applyTheme(saved);
+      }
+      syncThemeToggleUi();
+
+      const themeBtn = document.getElementById('themeToggleBtn');
+      if (themeBtn) {
+        themeBtn.addEventListener('click', () => {
+          const nextIsLight = document.documentElement.getAttribute('data-theme') !== 'light';
+          const nextTheme = nextIsLight ? 'light' : 'dark';
+          applyTheme(nextTheme);
+          try {
+            window.localStorage.setItem(THEME_STORAGE_KEY, nextTheme);
+            window.localStorage.setItem(LEGACY_THEME_STORAGE_KEY, nextTheme);
+          } catch (_) {}
+          syncThemeToggleUi();
+          if (latestAggregatedData) {
+            renderCharts(latestAggregatedData);
+          }
+        });
+      }
+
+      const btn = document.getElementById('sitemapMenuBtn');
+      const menu = document.getElementById('sitemapFloatMenu');
+      if (!btn || !menu) return;
+
+      function closeMenu() {
+        menu.classList.add('hidden');
+        btn.setAttribute('aria-expanded', 'false');
+      }
+
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        const isOpen = !menu.classList.contains('hidden');
+        if (isOpen) {
+          closeMenu();
+        } else {
+          menu.classList.remove('hidden');
+          btn.setAttribute('aria-expanded', 'true');
+        }
+      });
+
+      document.addEventListener('click', (e) => {
+        if (!menu.contains(e.target) && !btn.contains(e.target)) {
+          closeMenu();
+        }
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeMenu();
+      });
+    }
+
+    initThemeAndMenu();
 
     function escapeHtml(str) {
       return String(str ?? '')
@@ -811,14 +1112,14 @@
                   target="_blank"
                   rel="noopener noreferrer"
                   title="${escapeHtml(h.title || label)}"
-                  class="px-2 py-0.5 rounded bg-white/5 hover:bg-[#cd87b9]/25 text-[10px] sm:text-xs text-[#f3d7eb]/85 border border-white/10 transition"
+                  class="px-2 py-0.5 rounded bg-[#cd87b9]/25 hover:bg-[#cd87b9]/40 text-[10px] sm:text-xs text-white border border-[#cd87b9]/45 transition"
                 >
                   ${label} ↗
                 </a>
               `;
             }
             return `
-              <span class="px-2 py-0.5 rounded bg-white/5 text-[10px] sm:text-xs text-[#f3d7eb]/70 border border-white/10">
+              <span class="px-2 py-0.5 rounded bg-white/10 text-[10px] sm:text-xs text-[#f3d7eb]/70 border border-white/10">
                 ${label}
               </span>
             `;
@@ -848,7 +1149,7 @@
     function renderSummary(data) {
       document.getElementById('summaryCardsGrid').innerHTML = data.summary.map((item) => `
         <div class="glass-card rounded-2xl p-3.5 sm:p-4">
-          <p class="text-[11px] text-[#f3d7eb]/70 mb-1">${escapeHtml(item.label)}</p>
+          <p class="text-[11px] text-[#f3d7eb]/70 mb-1 font-medium">${escapeHtml(item.label)}</p>
           <p class="font-maru text-xl sm:text-2xl font-bold text-white tabular-nums text-right">
             ${escapeHtml(item.value)}<span class="text-xs sm:text-sm font-normal text-[#f3d7eb]/80 ml-1">${escapeHtml(item.unit)}</span>
           </p>
@@ -881,7 +1182,7 @@
     function renderGenreShareList(data) {
       const shares = data.genres?.shares || [];
       document.getElementById('genreShareList').innerHTML = shares.map((s) => `
-        <div class="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-xl bg-white/[0.04] border border-white/10">
+        <div class="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-xl bg-[#cd87b9]/25 border border-[#cd87b9]/40">
           <span class="text-xs text-[#f3d7eb]/90 font-medium">${escapeHtml(s.label)}</span>
           <span class="text-sm sm:text-base font-bold text-white text-right">${escapeHtml(s.pct)}%</span>
         </div>
@@ -898,9 +1199,14 @@
     function renderCharts(data) {
       if (typeof Chart === 'undefined') return;
 
+      const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+      const tickColor = isLight ? '#5c314c' : 'rgba(255, 249, 252, 0.78)';
+      const primaryTickColor = isLight ? '#35192b' : '#fff9fc';
+      const gridColor = isLight ? 'rgba(205, 135, 185, 0.22)' : 'rgba(243, 215, 235, 0.10)';
+
       const commonScaleStyle = {
-        ticks: { color: 'rgba(255, 249, 252, 0.78)', font: { size: 11 } },
-        grid: { color: 'rgba(243, 215, 235, 0.10)' },
+        ticks: { color: tickColor, font: { size: 11 } },
+        grid: { color: gridColor },
       };
 
       destroyChartIfExists('weekday');
@@ -943,7 +1249,7 @@
             },
           },
           scales: {
-            x: { ...commonScaleStyle, ticks: { color: '#fff9fc', font: { size: 11 } } },
+            x: { ...commonScaleStyle, ticks: { color: primaryTickColor, font: { size: 11 } } },
             y: { ...commonScaleStyle, beginAtZero: true },
           },
         },
@@ -984,7 +1290,7 @@
           scales: {
             x: {
               ...commonScaleStyle,
-              ticks: { color: 'rgba(255, 249, 252, 0.75)', font: { size: 9.5 }, maxRotation: 0 },
+              ticks: { color: tickColor, font: { size: 9.5 }, maxRotation: 0 },
             },
             y: { ...commonScaleStyle, beginAtZero: true },
           },
@@ -1026,7 +1332,7 @@
           scales: {
             x: {
               ...commonScaleStyle,
-              ticks: { color: 'rgba(255, 249, 252, 0.78)', font: { size: 10 } },
+              ticks: { color: tickColor, font: { size: 10 } },
             },
             y: { ...commonScaleStyle, beginAtZero: true },
           },
@@ -1076,7 +1382,7 @@
           scales: {
             x: { ...commonScaleStyle, beginAtZero: true },
             y: {
-              ticks: { color: '#fff9fc', font: { size: 11 } },
+              ticks: { color: primaryTickColor, font: { size: 11 } },
               grid: { display: false },
             },
           },
@@ -1152,6 +1458,7 @@
     }
 
     function applyAggregatedData(data) {
+      latestAggregatedData = data;
       renderSummary(data);
       renderHourlyHeatmap(data);
       renderGenreShareList(data);

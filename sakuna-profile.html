@@ -30,6 +30,22 @@
   <link rel="icon" type="image/png" href="favicon.png" />
   <link rel="apple-touch-icon" href="favicon.png" />
 
+  <!-- テーマ初期反映（共通キー対応・ちらつき防止） -->
+  <script>
+    (function () {
+      try {
+        const saved =
+          window.localStorage.getItem('sakuna_portal_theme_v1') ||
+          window.localStorage.getItem('sakuna_ch_database_theme_v1');
+        if (saved === 'light') {
+          document.documentElement.setAttribute('data-theme', 'light');
+        } else {
+          document.documentElement.removeAttribute('data-theme');
+        }
+      } catch (_) {}
+    })();
+  </script>
+
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
 
@@ -52,23 +68,43 @@
   </script>
 
   <style>
+    :root {
+      --paw-opacity: 0.035;
+    }
+
+    html[data-theme="light"] {
+      --paw-opacity: 0.075;
+    }
+
     body {
-      background-color: #fff6fa;
+      background-color: #190f16;
       background-image:
-        radial-gradient(circle at 12% 10%, rgba(244, 165, 208, 0.35) 0%, transparent 45%),
-        radial-gradient(circle at 88% 24%, rgba(205, 135, 185, 0.28) 0%, transparent 48%),
-        radial-gradient(circle at 50% 88%, rgba(251, 207, 232, 0.35) 0%, transparent 55%),
-        linear-gradient(180deg, #fff8fb 0%, #fdebf4 100%);
-      color: #3d2033;
+        radial-gradient(circle at 15% 12%, rgba(205, 135, 185, 0.28) 0%, transparent 45%),
+        radial-gradient(circle at 85% 28%, rgba(158, 88, 138, 0.24) 0%, transparent 50%),
+        radial-gradient(circle at 50% 88%, rgba(205, 135, 185, 0.16) 0%, transparent 55%),
+        linear-gradient(180deg, #21141e 0%, #170e15 100%);
+      color: #fff9fc;
       min-height: 100vh;
     }
 
+    .paw-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      opacity: var(--paw-opacity);
+      transition: opacity 0.25s ease;
+      background-repeat: repeat;
+      background-size: 360px 360px;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='360' viewBox='0 0 360 360'%3E%3Cg fill='%23cd87b9'%3E%3Cg transform='translate(74 82) rotate(-22) scale(0.86)'%3E%3Cpath d='M0 -14 C16 -14, 29 -3, 27 10 C25 20, 13 22, 4 19 C1.5 18, -1.5 18, -4 19 C-13 22, -25 20, -27 10 C-29 -3, -16 -14, 0 -14 Z'/%3E%3Cellipse cx='-31' cy='-17' rx='8.5' ry='12' transform='rotate(-36 -31 -17)'/%3E%3Cellipse cx='-12' cy='-32' rx='9' ry='13' transform='rotate(-12 -12 -32)'/%3E%3Cellipse cx='12' cy='-32' rx='9' ry='13' transform='rotate(12 12 -32)'/%3E%3Cellipse cx='31' cy='-17' rx='8.5' ry='12' transform='rotate(36 31 -17)'/%3E%3C/g%3E%3Cg transform='translate(268 64) rotate(24) scale(0.58)'%3E%3Cpath d='M-6 -6 L-28 -22 C-38 -25, -45 -15, -44 0 C-43 15, -36 23, -25 19 L-6 6 Z'/%3E%3Cpath d='M6 -6 L28 -22 C38 -25, 45 -15, 44 0 C43 15, 36 23, 25 19 L6 6 Z'/%3E%3Cpath d='M-7 6 L-30 33 L-16 32 L-11 40 L0 9 Z'/%3E%3Cpath d='M7 6 L30 33 L16 32 L11 40 L0 9 Z'/%3E%3Crect x='-7' y='-10' width='14' height='20' rx='5'/%3E%3C/g%3E%3Cg transform='translate(142 216) rotate(-14) scale(0.76)'%3E%3Cpath d='M-6 -6 L-28 -22 C-38 -25, -45 -15, -44 0 C-43 15, -36 23, -25 19 L-6 6 Z'/%3E%3Cpath d='M6 -6 L28 -22 C38 -25, 45 -15, 44 0 C43 15, 36 23, 25 19 L6 6 Z'/%3E%3Cpath d='M-7 6 L-30 33 L-16 32 L-11 40 L0 9 Z'/%3E%3Cpath d='M7 6 L30 33 L16 32 L11 40 L0 9 Z'/%3E%3Crect x='-7' y='-10' width='14' height='20' rx='5'/%3E%3C/g%3E%3Cg transform='translate(302 286) rotate(16) scale(0.56)'%3E%3Cpath d='M0 -14 C16 -14, 29 -3, 27 10 C25 20, 13 22, 4 19 C1.5 18, -1.5 18, -4 19 C-13 22, -25 20, -27 10 C-29 -3, -16 -14, 0 -14 Z'/%3E%3Cellipse cx='-31' cy='-17' rx='8.5' ry='12' transform='rotate(-36 -31 -17)'/%3E%3Cellipse cx='-12' cy='-32' rx='9' ry='13' transform='rotate(-12 -12 -32)'/%3E%3Cellipse cx='12' cy='-32' rx='9' ry='13' transform='rotate(12 12 -32)'/%3E%3Cellipse cx='31' cy='-17' rx='8.5' ry='12' transform='rotate(36 31 -17)'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+
     .glass-card {
-      background: rgba(255, 255, 255, 0.84);
+      background: rgba(45, 28, 40, 0.66);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
-      border: 1px solid rgba(205, 135, 185, 0.28);
-      box-shadow: 0 10px 28px -10px rgba(158, 88, 138, 0.16);
+      border: 1px solid rgba(243, 215, 235, 0.16);
+      box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.45);
       transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
                   border-color 0.22s ease,
                   background-color 0.22s ease,
@@ -77,35 +113,153 @@
 
     .glass-card:hover {
       transform: translateY(-2px);
-      background: rgba(255, 255, 255, 0.96);
+      background: rgba(62, 37, 54, 0.78);
+      border-color: rgba(205, 135, 185, 0.48);
+      box-shadow: 0 14px 34px -8px rgba(205, 135, 185, 0.2);
+    }
+
+    .profile-subcard {
+      background: rgba(25, 15, 22, 0.62);
+      border: 1px solid rgba(243, 215, 235, 0.14);
+    }
+
+    .cta-panel {
+      background: linear-gradient(135deg, rgba(61, 35, 53, 0.85) 0%, rgba(42, 24, 36, 0.9) 100%);
+      border: 1px solid rgba(205, 135, 185, 0.35);
+    }
+
+    /* さくたん応援サイト バッジ（歌枠リストと同一トーン） */
+    .support-badge {
+      background-color: rgba(205, 135, 185, 0.25);
+      color: #f3d7eb;
+      border-color: rgba(205, 135, 185, 0.4);
+    }
+
+    html[data-theme="light"] .support-badge {
+      background-color: rgba(205, 135, 185, 0.22);
+      color: #612e4f;
+      border-color: rgba(205, 135, 185, 0.45);
+    }
+
+    /* =========================================================
+       ライトテーマ（[data-theme="light"]）
+       ========================================================= */
+    html[data-theme="light"] body {
+      background-color: #fff6fa;
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(244, 165, 208, 0.36) 0%, transparent 45%),
+        radial-gradient(circle at 88% 22%, rgba(205, 135, 185, 0.28) 0%, transparent 48%),
+        radial-gradient(circle at 50% 90%, rgba(252, 206, 229, 0.45) 0%, transparent 55%),
+        linear-gradient(180deg, #fff8fb 0%, #fdebf4 100%);
+      color: #3d2033;
+    }
+
+    html[data-theme="light"] .glass-card {
+      background: rgba(255, 255, 255, 0.88);
+      border-color: rgba(205, 135, 185, 0.32);
+      box-shadow: 0 10px 26px -12px rgba(178, 92, 148, 0.2);
+      color: #3d2033;
+    }
+
+    html[data-theme="light"] .glass-card:hover {
+      background: #ffffff;
       border-color: rgba(205, 135, 185, 0.65);
-      box-shadow: 0 14px 32px -8px rgba(205, 135, 185, 0.28);
+      box-shadow: 0 14px 30px -10px rgba(205, 135, 185, 0.28);
     }
 
-    .wipe-box {
-      box-shadow: 0 8px 20px rgba(92, 45, 76, 0.25), 0 0 0 3px #ffffff, 0 0 0 5px rgba(205, 135, 185, 0.75);
+    html[data-theme="light"] .profile-subcard {
+      background: rgba(255, 255, 255, 0.85);
+      border-color: rgba(205, 135, 185, 0.25);
     }
 
-    .paw-bg {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 0;
-      opacity: 0.075;
-      background-repeat: repeat;
-      background-size: 360px 360px;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='360' viewBox='0 0 360 360'%3E%3Cg fill='%23cd87b9'%3E%3C!-- 大きめ肉球（左上寄り・斜め） --%3E%3Cg transform='translate(74 82) rotate(-22) scale(0.86)'%3E%3Cpath d='M0 -14 C16 -14, 29 -3, 27 10 C25 20, 13 22, 4 19 C1.5 18, -1.5 18, -4 19 C-13 22, -25 20, -27 10 C-29 -3, -16 -14, 0 -14 Z'/%3E%3Cellipse cx='-31' cy='-17' rx='8.5' ry='12' transform='rotate(-36 -31 -17)'/%3E%3Cellipse cx='-12' cy='-32' rx='9' ry='13' transform='rotate(-12 -12 -32)'/%3E%3Cellipse cx='12' cy='-32' rx='9' ry='13' transform='rotate(12 12 -32)'/%3E%3Cellipse cx='31' cy='-17' rx='8.5' ry='12' transform='rotate(36 31 -17)'/%3E%3C/g%3E%3C!-- 小さめリボン（右上少し下・傾き強め） --%3E%3Cg transform='translate(268 64) rotate(24) scale(0.58)'%3E%3Cpath d='M-6 -6 L-28 -22 C-38 -25, -45 -15, -44 0 C-43 15, -36 23, -25 19 L-6 6 Z'/%3E%3Cpath d='M6 -6 L28 -22 C38 -25, 45 -15, 44 0 C43 15, 36 23, 25 19 L6 6 Z'/%3E%3Cpath d='M-7 6 L-30 33 L-16 32 L-11 40 L0 9 Z'/%3E%3Cpath d='M7 6 L30 33 L16 32 L11 40 L0 9 Z'/%3E%3Crect x='-7' y='-10' width='14' height='20' rx='5'/%3E%3C/g%3E%3C!-- 中くらいリボン（中央やや左下） --%3E%3Cg transform='translate(142 216) rotate(-14) scale(0.76)'%3E%3Cpath d='M-6 -6 L-28 -22 C-38 -25, -45 -15, -44 0 C-43 15, -36 23, -25 19 L-6 6 Z'/%3E%3Cpath d='M6 -6 L28 -22 C38 -25, 45 -15, 44 0 C43 15, 36 23, 25 19 L6 6 Z'/%3E%3Cpath d='M-7 6 L-30 33 L-16 32 L-11 40 L0 9 Z'/%3E%3Cpath d='M7 6 L30 33 L16 32 L11 40 L0 9 Z'/%3E%3Crect x='-7' y='-10' width='14' height='20' rx='5'/%3E%3C/g%3E%3C!-- 小さめ肉球（右下寄り） --%3E%3Cg transform='translate(302 286) rotate(16) scale(0.56)'%3E%3Cpath d='M0 -14 C16 -14, 29 -3, 27 10 C25 20, 13 22, 4 19 C1.5 18, -1.5 18, -4 19 C-13 22, -25 20, -27 10 C-29 -3, -16 -14, 0 -14 Z'/%3E%3Cellipse cx='-31' cy='-17' rx='8.5' ry='12' transform='rotate(-36 -31 -17)'/%3E%3Cellipse cx='-12' cy='-32' rx='9' ry='13' transform='rotate(-12 -12 -32)'/%3E%3Cellipse cx='12' cy='-32' rx='9' ry='13' transform='rotate(12 12 -32)'/%3E%3Cellipse cx='31' cy='-17' rx='8.5' ry='12' transform='rotate(36 31 -17)'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    html[data-theme="light"] .cta-panel {
+      background: linear-gradient(135deg, #fff0f7 0%, #ffffff 55%, #fce4f0 100%);
+      border-color: rgba(205, 135, 185, 0.45);
+    }
+
+    html[data-theme="light"] .text-white {
+      color: #35192b;
+    }
+
+    html[data-theme="light"] .text-\[\#f3d7eb\],
+    html[data-theme="light"] .text-\[\#f3d7eb\]\/90,
+    html[data-theme="light"] .text-\[\#f3d7eb\]\/85,
+    html[data-theme="light"] .text-\[\#f3d7eb\]\/80,
+    html[data-theme="light"] .text-\[\#f3d7eb\]\/75,
+    html[data-theme="light"] .text-\[\#f3d7eb\]\/70,
+    html[data-theme="light"] .text-\[\#f3d7eb\]\/65,
+    html[data-theme="light"] .text-\[\#f3d7eb\]\/60,
+    html[data-theme="light"] .text-\[\#f3d7eb\]\/45 {
+      color: #663855;
+    }
+
+    html[data-theme="light"] .text-\[\#f7c8e6\] {
+      color: #953c72;
+    }
+
+    html[data-theme="light"] .bg-white\/5,
+    html[data-theme="light"] .bg-white\/10,
+    html[data-theme="light"] .bg-white\/\[0\.04\] {
+      background-color: rgba(255, 255, 255, 0.85);
+    }
+
+    html[data-theme="light"] .hover\:bg-white\/15:hover,
+    html[data-theme="light"] .hover\:bg-white\/20:hover {
+      background-color: #fce7f2;
+    }
+
+    html[data-theme="light"] .border-white\/10,
+    html[data-theme="light"] .border-white\/15,
+    html[data-theme="light"] .border-\[\#f3d7eb\]\/20 {
+      border-color: rgba(205, 135, 185, 0.34);
+    }
+
+    html[data-theme="light"] header {
+      background-image: linear-gradient(135deg, #ffffff 0%, #fff0f7 55%, #fce1ee 100%) !important;
+      border-color: rgba(205, 135, 185, 0.38) !important;
+    }
+
+    html[data-theme="light"] #sitemapFloatMenu {
+      background-color: rgba(255, 250, 252, 0.96);
+      border-color: rgba(205, 135, 185, 0.42);
+    }
+
+    html[data-theme="light"] #sitemapFloatMenu a:not([aria-current="page"]) {
+      color: #4a263e;
+    }
+
+    html[data-theme="light"] #sitemapFloatMenu a:not([aria-current="page"]):hover {
+      background-color: #fdeaf3;
+    }
+    
+    /* フッタークレジットのXアイコン：ライト表示でピンク系ボタンに揃える */
+    html[data-theme="light"] footer a[aria-label="X プロフィールへ"] {
+      background-color: #c772ae !important;
+      color: #ffffff !important;
+      border-color: #b45b9a !important;
+    }
+
+    html[data-theme="light"] footer a[aria-label="X プロフィールへ"]:hover {
+      background-color: #b55e9c !important;
     }
   </style>
 </head>
 <body class="antialiased selection:bg-[#cd87b9] selection:text-white">
-  <!-- 背景の猫の足跡レイヤー -->
   <div class="paw-bg" aria-hidden="true"></div>
 
   <div class="relative z-10 max-w-[760px] sm:max-w-[960px] mx-auto px-4 sm:px-8 py-6 sm:py-9">
 
-    <!-- 上部ナビゲーション（右上フロートメニュー） -->
-    <nav aria-label="サイト内メニュー" class="relative flex justify-end mb-5">
+    <!-- 上部ナビゲーション（表示切り替え＋フロートメニュー） -->
+    <div class="flex items-center justify-end gap-2 mb-5">
+      <button
+        type="button"
+        id="themeToggleBtn"
+        class="inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-1.5 sm:py-2 rounded-full text-xs sm:text-sm font-medium text-[#f3d7eb] bg-white/5 hover:bg-white/15 border border-white/15 transition cursor-pointer"
+      >
+        <span id="themeToggleIcon">☀️</span>
+        <span id="themeToggleLabel">ライト表示</span>
+      </button>
+
       <div class="relative">
         <button
           type="button"
@@ -113,7 +267,7 @@
           aria-expanded="false"
           aria-controls="sitemapFloatMenu"
           aria-label="メニューを開く"
-          class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs sm:text-sm font-bold text-[#4a263e] bg-white/85 hover:bg-white border border-[#cd87b9]/35 shadow-sm transition cursor-pointer"
+          class="inline-flex items-center gap-1.5 px-3.5 py-1.5 sm:py-2 rounded-full text-xs sm:text-sm font-bold text-[#f3d7eb] bg-white/10 hover:bg-white/20 border border-white/15 transition cursor-pointer"
         >
           <span aria-hidden="true">☰</span>
           <span>メニュー</span>
@@ -121,11 +275,11 @@
 
         <div
           id="sitemapFloatMenu"
-          class="hidden absolute right-0 mt-2 w-fit min-w-[240px] rounded-2xl p-2 bg-white/95 backdrop-blur-md border border-[#cd87b9]/35 shadow-xl z-30 space-y-1 text-xs sm:text-sm"
+          class="hidden absolute right-0 mt-2 w-fit min-w-[240px] rounded-2xl p-2 bg-[#261621]/95 backdrop-blur-md border border-[#cd87b9]/35 shadow-xl z-30 space-y-1 text-xs sm:text-sm"
         >
           <a
             href="index.html"
-            class="flex items-center justify-between gap-3 px-3 py-2 rounded-xl font-medium text-[#4a263e] hover:bg-[#fdebf4] transition whitespace-nowrap"
+            class="flex items-center justify-between gap-3 px-3 py-2 rounded-xl font-medium text-[#f3d7eb] hover:bg-white/10 transition whitespace-nowrap"
           >
             <span>さくたん 応援・制作物まとめ🎀🐾</span>
           </a>
@@ -139,90 +293,54 @@
           </a>
           <a
             href="sakuna-ch-database.html"
-            class="flex items-center justify-between gap-3 px-3 py-2 rounded-xl font-medium text-[#4a263e] hover:bg-[#fdebf4] transition whitespace-nowrap"
+            class="flex items-center justify-between gap-3 px-3 py-2 rounded-xl font-medium text-[#f3d7eb] hover:bg-white/10 transition whitespace-nowrap"
           >
             <span>さくたん チャンネルデータベース🎀🐾</span>
           </a>
           <a
             href="yuuki-sakuna-utawaku-list.html"
-            class="flex items-center justify-between gap-3 px-3 py-2 rounded-xl font-medium text-[#4a263e] hover:bg-[#fdebf4] transition whitespace-nowrap"
+            class="flex items-center justify-between gap-3 px-3 py-2 rounded-xl font-medium text-[#f3d7eb] hover:bg-white/10 transition whitespace-nowrap"
           >
             <span>さくたん 歌枠リスト🎀🐾</span>
           </a>
           <a
             href="sakuna-ch-analytics.html"
-            class="flex items-center justify-between gap-3 px-3 py-2 rounded-xl font-medium text-[#4a263e] hover:bg-[#fdebf4] transition whitespace-nowrap"
+            class="flex items-center justify-between gap-3 px-3 py-2 rounded-xl font-medium text-[#f3d7eb] hover:bg-white/10 transition whitespace-nowrap"
           >
             <span>さくたん 配信まとめ🎀🐾</span>
           </a>
           <a
             href="sakuna-gourmet.html"
-            class="flex items-center justify-between gap-3 px-3 py-2 rounded-xl font-medium text-[#4a263e] hover:bg-[#fdebf4] transition whitespace-nowrap"
+            class="flex items-center justify-between gap-3 px-3 py-2 rounded-xl font-medium text-[#f3d7eb] hover:bg-white/10 transition whitespace-nowrap"
           >
             <span>さくたん 推し飯・グルメメモ🎀🐾</span>
           </a>
           <a
-            href="sakuna-special-posts.html"
-            class="flex items-center justify-between gap-3 px-3 py-2 rounded-xl font-medium text-[#4a263e] hover:bg-[#fdebf4] transition whitespace-nowrap"
+            href="special-posts.html"
+            class="flex items-center justify-between gap-3 px-3 py-2 rounded-xl font-medium text-[#f3d7eb] hover:bg-white/10 transition whitespace-nowrap"
           >
             <span>さくたん 特別な節目の投稿まとめ 🎀🐾</span>
           </a>
         </div>
       </div>
-    </nav>
+    </div>
 
-    <script>
-      (function () {
-        const btn = document.getElementById('sitemapMenuBtn');
-        const menu = document.getElementById('sitemapFloatMenu');
-        if (!btn || !menu) return;
-
-        function closeMenu() {
-          menu.classList.add('hidden');
-          btn.setAttribute('aria-expanded', 'false');
-        }
-
-        btn.addEventListener('click', (e) => {
-          e.stopPropagation();
-          const isOpen = !menu.classList.contains('hidden');
-          if (isOpen) {
-            closeMenu();
-          } else {
-            menu.classList.remove('hidden');
-            btn.setAttribute('aria-expanded', 'true');
-          }
-        });
-
-        document.addEventListener('click', (e) => {
-          if (!menu.contains(e.target) && !btn.contains(e.target)) {
-            closeMenu();
-          }
-        });
-
-        document.addEventListener('keydown', (e) => {
-          if (e.key === 'Escape') closeMenu();
-        });
-      })();
-    </script>
-
-    <!-- =========================================================
-         1. ヘッダーセクション
-         ========================================================= -->
-    <header class="relative rounded-2xl p-4 sm:p-6 mb-6 overflow-hidden border border-[#cd87b9]/35 bg-gradient-to-br from-[#ffffff] via-[#fff0f7] to-[#fce1ee] shadow-lg">
-      <div class="pointer-events-none absolute -top-12 -right-12 w-36 h-36 rounded-full bg-[#f4a5d0]/35 blur-2xl"></div>
-      <div class="pointer-events-none absolute -bottom-14 -left-10 w-32 h-32 rounded-full bg-[#cd87b9]/25 blur-2xl"></div>
+    <!-- ヘッダー -->
+    <header class="relative rounded-2xl p-4 sm:p-6 mb-6 overflow-hidden border border-[#f3d7eb]/20 bg-gradient-to-br from-[#3d2335]/90 via-[#2a1824]/88 to-[#1f111b]/92 shadow-xl">
+      <div class="pointer-events-none absolute -top-12 -right-12 w-36 h-36 rounded-full bg-[#cd87b9]/20 blur-2xl"></div>
+      <div class="pointer-events-none absolute -bottom-14 -left-10 w-32 h-32 rounded-full bg-[#9e588a]/25 blur-2xl"></div>
 
       <div class="relative z-10">
-        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs sm:text-sm font-bold tracking-wider uppercase bg-[#cd87b9]/20 text-[#9e4783] border border-[#cd87b9]/40 mb-2.5">
+        <span class="support-badge inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs sm:text-sm font-medium tracking-wider uppercase border mb-2.5">
           <span>🎀🐾</span>
           <span>さくたん応援サイト</span>
         </span>
 
-        <h1 class="font-maru text-2xl sm:text-4xl font-bold text-[#3d2033] leading-snug mb-2">
+        <h1 class="font-maru text-2xl sm:text-4xl font-bold text-white leading-snug mb-2 drop-shadow">
           さくたん（結城さくな）って<br class="sm:hidden" />どんな子？🎀🐾
         </h1>
 
-        <p class="text-xs sm:text-base text-[#5c324d] leading-relaxed">
+        <p class="text-xs sm:text-base text-[#f3d7eb]/90 leading-relaxed">
           歌もゲームも雑談も全力で楽しませてくれるさくたんの魅力をぎゅっとまとめてみました。初めて知る人も、いつも応援してる人も気軽にのぞいてみてね。
         </p>
       </div>
@@ -230,24 +348,21 @@
 
     <main class="space-y-8">
 
-      <!-- =========================================================
-           2. 基本プロフィール（配信スクショ＋アップ切り抜きワイプ）
-           ========================================================= -->
+      <!-- 基本プロフィール -->
       <section aria-labelledby="profile-heading" class="space-y-3">
         <div class="flex items-center justify-between px-1">
           <div class="flex items-center gap-2">
-            <span class="w-1.5 h-5 rounded-full bg-gradient-to-b from-[#e89ac9] to-[#b55d99]"></span>
-            <h2 id="profile-heading" class="font-maru text-lg sm:text-xl font-bold text-[#3d2033]">
+            <span class="w-1.5 h-5 rounded-full bg-gradient-to-b from-[#f3d7eb] to-[#cd87b9]"></span>
+            <h2 id="profile-heading" class="font-maru text-lg sm:text-xl font-bold text-white">
               基本プロフィール
             </h2>
           </div>
-          <span class="text-xs text-[#8f5b7d] font-medium">Profile</span>
+          <span class="text-xs text-[#f3d7eb]/75 font-medium">Profile</span>
         </div>
 
         <div class="glass-card rounded-2xl p-4 sm:p-6 grid grid-cols-1 md:grid-cols-12 gap-5 items-start">
-          <!-- 画像エリア：正方形〜やや縦長（aspect-square または aspect-[4/5]） -->
           <div class="md:col-span-5">
-            <div class="aspect-square w-full rounded-xl overflow-hidden bg-[#f8e4ef] border border-[#cd87b9]/30">
+            <div class="aspect-square w-full rounded-xl overflow-hidden bg-black/30 border border-white/15">
               <img
                 src="images/profile-stream-wide.jpg"
                 alt="さくたんのプロフィール画像"
@@ -257,68 +372,67 @@
             </div>
           </div>
 
-          <!-- プロフィール項目（2列カード並び・タイトルと内容を整列） -->
           <div class="md:col-span-7 grid grid-cols-2 gap-2.5 text-xs sm:text-sm content-start">
-            <div class="rounded-xl p-3 bg-white/85 border border-[#cd87b9]/25">
-              <div class="text-[11px] text-[#7a4b69] leading-tight">名前</div>
-              <div class="font-medium text-[#3d2033] leading-snug mt-1">結城さくな</div>
+            <div class="profile-subcard rounded-xl p-3">
+              <div class="text-[11px] text-[#f3d7eb]/70 leading-tight">名前</div>
+              <div class="font-medium text-white leading-snug mt-1">結城さくな</div>
             </div>
 
-            <div class="rounded-xl p-3 bg-white/85 border border-[#cd87b9]/25">
-              <div class="text-[11px] text-[#7a4b69] leading-tight">愛称</div>
-              <div class="font-medium text-[#3d2033] leading-snug mt-1">さくたん / さくにゃん / ゆうさく</div>
+            <div class="profile-subcard rounded-xl p-3">
+              <div class="text-[11px] text-[#f3d7eb]/70 leading-tight">愛称</div>
+              <div class="font-medium text-white leading-snug mt-1">さくたん / さくにゃん / ゆうさく</div>
             </div>
 
-            <div class="rounded-xl p-3 bg-white/85 border border-[#cd87b9]/25">
-              <div class="text-[11px] text-[#7a4b69] leading-tight">誕生日</div>
-              <div class="font-medium text-[#3d2033] leading-snug mt-1">12月2日</div>
+            <div class="profile-subcard rounded-xl p-3">
+              <div class="text-[11px] text-[#f3d7eb]/70 leading-tight">誕生日</div>
+              <div class="font-medium text-white leading-snug mt-1">12月2日</div>
             </div>
 
-            <div class="rounded-xl p-3 bg-white/85 border border-[#cd87b9]/25">
-              <div class="text-[11px] text-[#7a4b69] leading-tight">デビュー日</div>
-              <div class="font-medium text-[#3d2033] leading-snug mt-1">2024年10月27日</div>
+            <div class="profile-subcard rounded-xl p-3">
+              <div class="text-[11px] text-[#f3d7eb]/70 leading-tight">デビュー日</div>
+              <div class="font-medium text-white leading-snug mt-1">2024年10月27日</div>
             </div>
 
-            <div class="rounded-xl p-3 bg-white/85 border border-[#cd87b9]/25">
-              <div class="text-[11px] text-[#7a4b69] leading-tight">身長 / 体重</div>
-              <div class="font-medium text-[#3d2033] leading-snug mt-1">148cm / ひみつ（クリオネ3つ分）</div>
+            <div class="profile-subcard rounded-xl p-3">
+              <div class="text-[11px] text-[#f3d7eb]/70 leading-tight">身長 / 体重</div>
+              <div class="font-medium text-white leading-snug mt-1">148cm / ひみつ（クリオネ3つ分）</div>
             </div>
 
-            <div class="rounded-xl p-3 bg-white/85 border border-[#cd87b9]/25">
-              <div class="text-[11px] text-[#7a4b69] leading-tight">血液型 / 性格</div>
-              <div class="font-medium text-[#3d2033] leading-snug mt-1">B型 / マイペース 負けず嫌い まったり 逆張り</div>
+            <div class="profile-subcard rounded-xl p-3">
+              <div class="text-[11px] text-[#f3d7eb]/70 leading-tight">血液型 / 性格</div>
+              <div class="font-medium text-white leading-snug mt-1">B型 / マイペース 負けず嫌い まったり 逆張り</div>
             </div>
 
-            <div class="rounded-xl p-3 bg-white/85 border border-[#cd87b9]/25">
-              <div class="text-[11px] text-[#7a4b69] leading-tight">ファンネーム</div>
-              <div class="font-medium text-[#3d2033] leading-snug mt-1">さくなだふぁみりあ（略称：さくふぁみ）</div>
+            <div class="profile-subcard rounded-xl p-3">
+              <div class="text-[11px] text-[#f3d7eb]/70 leading-tight">ファンネーム</div>
+              <div class="font-medium text-white leading-snug mt-1">さくなだふぁみりあ（略称：さくふぁみ）</div>
             </div>
 
-            <div class="rounded-xl p-3 bg-white/85 border border-[#cd87b9]/25">
-              <div class="text-[11px] text-[#7a4b69] leading-tight">ファンマーク</div>
-              <div class="font-medium text-[#3d2033] leading-snug mt-1">🎀🐾</div>
+            <div class="profile-subcard rounded-xl p-3">
+              <div class="text-[11px] text-[#f3d7eb]/70 leading-tight">ファンマーク</div>
+              <div class="font-medium text-white leading-snug mt-1">🎀🐾</div>
             </div>
 
-            <div class="rounded-xl p-3 bg-white/85 border border-[#cd87b9]/25">
-              <div class="text-[11px] text-[#7a4b69] leading-tight">職業</div>
-              <div class="font-medium text-[#3d2033] leading-snug mt-1">猫メイド / VTuber / さくなだ王国 こくおー&プリンセス</div>
+            <div class="profile-subcard rounded-xl p-3">
+              <div class="text-[11px] text-[#f3d7eb]/70 leading-tight">職業</div>
+              <div class="font-medium text-white leading-snug mt-1">猫メイド / VTuber / さくなだ王国 こくおー&プリンセス</div>
             </div>
 
-            <div class="rounded-xl p-3 bg-white/85 border border-[#cd87b9]/25">
-              <div class="text-[11px] text-[#7a4b69] leading-tight">主な活動</div>
-              <div class="font-medium text-[#3d2033] leading-snug mt-1">YouTube配信（雑談・ゲーム配信・歌・企画） / ラジオ / グッズ / イベント / タイアップ</div>
+            <div class="profile-subcard rounded-xl p-3">
+              <div class="text-[11px] text-[#f3d7eb]/70 leading-tight">主な活動</div>
+              <div class="font-medium text-white leading-snug mt-1">YouTube配信（雑談・ゲーム配信・歌・企画） / ラジオ / グッズ / イベント / タイアップ</div>
             </div>
 
-            <div class="rounded-xl p-3 bg-white/85 border border-[#cd87b9]/25">
-              <div class="text-[11px] text-[#7a4b69] leading-tight">挨拶</div>
-              <div class="font-medium text-[#3d2033] leading-snug mt-1">
+            <div class="profile-subcard rounded-xl p-3">
+              <div class="text-[11px] text-[#f3d7eb]/70 leading-tight">挨拶</div>
+              <div class="font-medium text-white leading-snug mt-1">
                 こんさくな～🎀🐾 / おつさくな～🎀🐾
               </div>
             </div>
 
-            <div class="rounded-xl p-3 bg-white/85 border border-[#cd87b9]/25">
-              <div class="text-[11px] text-[#7a4b69] leading-tight">タグ</div>
-              <div class="font-medium text-[#3d2033] leading-snug mt-1">
+            <div class="profile-subcard rounded-xl p-3">
+              <div class="text-[11px] text-[#f3d7eb]/70 leading-tight">タグ</div>
+              <div class="font-medium text-white leading-snug mt-1">
                 #結城さくな #結城さくな生放送 #さくなあーと
               </div>
             </div>
@@ -326,31 +440,27 @@
         </div>
       </section>
 
-      <!-- =========================================================
-           3. さくたんの魅力・特徴（JS配列 CHARM_POINTS から自動描画）
-           ========================================================= -->
+      <!-- さくたんの魅力・特徴 -->
       <section aria-labelledby="charm-heading" class="space-y-3">
         <div class="flex items-center justify-between px-1">
           <div class="flex items-center gap-2">
-            <span class="w-1.5 h-5 rounded-full bg-gradient-to-b from-[#e89ac9] to-[#b55d99]"></span>
-            <h2 id="charm-heading" class="font-maru text-lg sm:text-xl font-bold text-[#3d2033]">
+            <span class="w-1.5 h-5 rounded-full bg-gradient-to-b from-[#f3d7eb] to-[#cd87b9]"></span>
+            <h2 id="charm-heading" class="font-maru text-lg sm:text-xl font-bold text-white">
               さくたんのここが魅力！
             </h2>
           </div>
-          <span class="text-xs text-[#8f5b7d] font-medium">Highlights</span>
+          <span class="text-xs text-[#f3d7eb]/75 font-medium">Highlights</span>
         </div>
 
         <div id="charmGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-5"></div>
       </section>
 
-      <!-- =========================================================
-           4. まず見てほしいおすすめ入門（JS配列 PICKUP_ITEMS から自動描画）
-           ========================================================= -->
+      <!-- まず見てほしいおすすめ入門 -->
       <section aria-labelledby="pickup-heading" class="space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2 px-1">
           <div class="flex items-center gap-2">
-            <span class="w-1.5 h-5 rounded-full bg-gradient-to-b from-[#e89ac9] to-[#b55d99]"></span>
-            <h2 id="pickup-heading" class="font-maru text-lg sm:text-xl font-bold text-[#3d2033]">
+            <span class="w-1.5 h-5 rounded-full bg-gradient-to-b from-[#f3d7eb] to-[#cd87b9]"></span>
+            <h2 id="pickup-heading" class="font-maru text-lg sm:text-xl font-bold text-white">
               まずはこれから！おすすめ入門
             </h2>
           </div>
@@ -358,38 +468,36 @@
 
         <div id="pickupGrid" class="grid grid-cols-1 sm:grid-cols-3 gap-4"></div>
 
-        <!-- チャンネルデータベースへの誘導カード（おすすめ9本の直後に配置） -->
-        <div class="mt-6 rounded-2xl p-4 sm:p-5 bg-gradient-to-r from-[#fff0f7] via-white to-[#fce4f0] border border-[#cd87b9]/45 shadow-sm text-center space-y-2.5">
-          <p class="text-xs sm:text-sm font-medium text-[#5c324d]">
+        <!-- チャンネルデータベースへの誘導カード -->
+        <div class="cta-panel mt-6 rounded-2xl p-4 sm:p-5 shadow-sm text-center space-y-2.5">
+          <p class="text-xs sm:text-sm font-medium text-[#f3d7eb]/90">
             気になるジャンルやコラボなど、<br class="sm:hidden" />過去の配信や動画をもっと探したい人はこちら！
           </p>
           <div>
             <a
-            href="sakuna-ch-database.html"
-            class="inline-flex items-center justify-center px-5 sm:px-6 py-2.5 sm:py-3 rounded-full text-xs sm:text-sm font-bold text-white bg-gradient-to-r from-[#cd87b9] to-[#b55d99] hover:opacity-95 shadow-md transition text-center leading-snug active:scale-[0.99]"
+              href="sakuna-ch-database.html"
+              class="inline-flex items-center justify-center px-5 sm:px-6 py-2.5 sm:py-3 rounded-full text-xs sm:text-sm font-bold text-white bg-gradient-to-r from-[#cd87b9] to-[#b55d99] hover:opacity-95 shadow-md transition text-center leading-snug active:scale-[0.99]"
             >
-            <span>
-              さくたん チャンネルデータベース🎀🐾<br class="sm:hidden" />で他の配信を探す →
-            </span>
-          </a>
+              <span>
+                さくたん チャンネルデータベース🎀🐾<br class="sm:hidden" />で他の配信を探す →
+              </span>
+            </a>
           </div>
         </div>
       </section>
 
     </main>
 
-    <!-- =========================================================
-         フッターセクション（全ページ共通の公式リンク＋クレジット）
-         ========================================================= -->
-    <footer class="mt-12 pt-6 border-t border-[#cd87b9]/25 text-center space-y-5">
+    <!-- フッター -->
+    <footer class="mt-12 pt-6 border-t border-white/10 text-center space-y-5">
       <div class="space-y-2">
-        <p class="text-[12px] sm:text-xs text-[#5c324d]/80 font-medium">🎀さくたん公式リンク🐾</p>
+        <p class="text-[12px] sm:text-xs text-[#f3d7eb]/70 font-medium">🎀さくたん公式リンク🐾</p>
         <div class="grid grid-cols-3 sm:flex sm:flex-wrap items-stretch sm:items-center justify-center gap-1.5 sm:gap-2">
           <a
             href="https://yuuki-sakuna.com/"
             target="_blank"
             rel="noopener noreferrer"
-            class="flex flex-col sm:flex-row items-center justify-center gap-0 sm:gap-1 px-2.5 sm:px-3.5 py-1.5 sm:py-1.5 rounded-2xl sm:rounded-full text-[12px] sm:text-xs font-bold bg-white/90 hover:bg-[#fdeaf3] text-[#4a263e] border border-[#cd87b9]/40 shadow-xs transition leading-tight text-center whitespace-nowrap"
+            class="flex flex-col sm:flex-row items-center justify-center gap-0 sm:gap-1 px-2 sm:px-3 py-1.5 sm:py-1 rounded-2xl sm:rounded-full text-[12px] sm:text-xs font-bold bg-white/10 hover:bg-white/20 text-[#f3d7eb] border border-white/15 transition leading-tight text-center whitespace-nowrap"
           >
             <span class="sm:hidden">オフィシャル</span>
             <span class="sm:hidden">サイト</span>
@@ -399,27 +507,27 @@
             href="https://www.youtube.com/@%E7%B5%90%E5%9F%8E%E3%81%95%E3%81%8F%E3%81%AA"
             target="_blank"
             rel="noopener noreferrer"
-            class="flex flex-col sm:flex-row items-center justify-center gap-0 sm:gap-1 px-2.5 sm:px-3.5 py-1.5 sm:py-1.5 rounded-2xl sm:rounded-full text-[12px] sm:text-xs font-bold bg-white/90 hover:bg-[#fdeaf3] text-[#4a263e] border border-[#cd87b9]/40 shadow-xs transition leading-tight text-center whitespace-nowrap"
+            class="flex flex-col sm:flex-row items-center justify-center gap-0 sm:gap-1 px-2 sm:px-3 py-1.5 sm:py-1 rounded-2xl sm:rounded-full text-[12px] sm:text-xs font-bold bg-white/10 hover:bg-white/20 text-[#f3d7eb] border border-white/15 transition leading-tight text-center whitespace-nowrap"
           >
             <span>YouTube</span>
-            <span class="text-[11px] sm:text-xs font-normal sm:font-bold text-[#663855]">@結城さくな</span>
+            <span class="text-[11px] sm:text-xs font-normal sm:font-bold text-[#f3d7eb]/80 sm:text-[#f3d7eb]">@結城さくな</span>
           </a>
           <a
             href="https://x.com/yuki_sakuna"
             target="_blank"
             rel="noopener noreferrer"
-            class="flex flex-col sm:flex-row items-center justify-center gap-0 sm:gap-1 px-2.5 sm:px-3.5 py-1.5 sm:py-1.5 rounded-2xl sm:rounded-full text-[12px] sm:text-xs font-bold bg-white/90 hover:bg-[#fdeaf3] text-[#4a263e] border border-[#cd87b9]/40 shadow-xs transition leading-tight text-center whitespace-nowrap"
+            class="flex flex-col sm:flex-row items-center justify-center gap-0 sm:gap-1 px-2 sm:px-3 py-1.5 sm:py-1 rounded-2xl sm:rounded-full text-[12px] sm:text-xs font-bold bg-white/10 hover:bg-white/20 text-[#f3d7eb] border border-white/15 transition leading-tight text-center whitespace-nowrap"
           >
             <span>X</span>
-            <span class="text-[11px] sm:text-xs font-normal sm:font-bold text-[#663855]">@yuki_sakuna</span>
+            <span class="text-[11px] sm:text-xs font-normal sm:font-bold text-[#f3d7eb]/80 sm:text-[#f3d7eb]">@yuki_sakuna</span>
           </a>
         </div>
       </div>
 
       <div class="space-y-3">
-        <div class="inline-flex items-center justify-center gap-3.5 px-5 py-2 rounded-full bg-white/75 border border-[#cd87b9]/30 shadow-sm">
-          <span class="text-xs sm:text-sm text-[#5c324d] font-medium">
-            Created by <span class="font-maru font-bold text-[#3d2033]">はるくろ⚓️🎀🐾</span>
+        <div class="inline-flex items-center justify-center gap-3.5 px-5 py-2 rounded-full bg-white/[0.04] border border-white/10">
+          <span class="text-xs sm:text-sm text-[#f3d7eb]/90 font-medium">
+            Created by <span class="font-maru font-bold text-white">はるくろ⚓️🎀🐾</span>
           </span>
 
           <a
@@ -428,7 +536,7 @@
             rel="noopener noreferrer"
             aria-label="X プロフィールへ"
             title="X (@harukuro_aqua)"
-            class="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-[#cd87b9] hover:bg-[#be73a9] text-white border border-[#b55d99]/40 flex items-center justify-center transition active:scale-95"
+            class="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-[#cd87b9]/25 hover:bg-[#cd87b9]/45 text-white border border-[#cd87b9]/45 flex items-center justify-center transition active:scale-95"
           >
             <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
               <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
@@ -436,7 +544,7 @@
           </a>
         </div>
 
-        <p class="text-[11px] text-[#7a4b69]/75 leading-relaxed">
+        <p class="text-[11px] text-[#f3d7eb]/45 leading-relaxed">
           ※本ページはファン個人による非公式の紹介ページです。<br />
           ※公開配信のスクリーンショット・情報を元に作成しています。
         </p>
@@ -446,9 +554,72 @@
   </div>
 
   <script>
-    // =========================================================
-    // ★編集箇所：魅力ポイント（引きの配信画面＋アップ切り抜き）
-    // =========================================================
+    const THEME_KEY = 'sakuna_portal_theme_v1';
+    const LEGACY_THEME_KEY = 'sakuna_ch_database_theme_v1';
+
+    function syncThemeUi() {
+      const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+      const iconEl = document.getElementById('themeToggleIcon');
+      const labelEl = document.getElementById('themeToggleLabel');
+      if (iconEl) iconEl.textContent = isLight ? '🌙' : '☀️';
+      if (labelEl) labelEl.textContent = isLight ? 'ダーク表示' : 'ライト表示';
+    }
+
+    (function () {
+      syncThemeUi();
+
+      const themeBtn = document.getElementById('themeToggleBtn');
+      if (themeBtn) {
+        themeBtn.addEventListener('click', () => {
+          const nextIsLight = document.documentElement.getAttribute('data-theme') !== 'light';
+          if (nextIsLight) {
+            document.documentElement.setAttribute('data-theme', 'light');
+            try {
+              window.localStorage.setItem(THEME_KEY, 'light');
+              window.localStorage.setItem(LEGACY_THEME_KEY, 'light');
+            } catch (_) {}
+          } else {
+            document.documentElement.removeAttribute('data-theme');
+            try {
+              window.localStorage.setItem(THEME_KEY, 'dark');
+              window.localStorage.setItem(LEGACY_THEME_KEY, 'dark');
+            } catch (_) {}
+          }
+          syncThemeUi();
+        });
+      }
+
+      const btn = document.getElementById('sitemapMenuBtn');
+      const menu = document.getElementById('sitemapFloatMenu');
+      if (!btn || !menu) return;
+
+      function closeMenu() {
+        menu.classList.add('hidden');
+        btn.setAttribute('aria-expanded', 'false');
+      }
+
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const isOpen = !menu.classList.contains('hidden');
+        if (isOpen) {
+          closeMenu();
+        } else {
+          menu.classList.remove('hidden');
+          btn.setAttribute('aria-expanded', 'true');
+        }
+      });
+
+      document.addEventListener('click', (e) => {
+        if (!menu.contains(e.target) && !btn.contains(e.target)) {
+          closeMenu();
+        }
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeMenu();
+      });
+    })();
+
     const CHARM_POINTS = [
       {
         title: '① 透明感と表現力のある歌',
@@ -472,9 +643,6 @@
       },
     ];
 
-    // =========================================================
-    // ★編集箇所：おすすめ入門コンテンツ（3本目安）
-    // =========================================================
     function getYouTubeThumb(videoId) {
       return `https://i.ytimg.com/vi/${encodeURIComponent(videoId)}/hqdefault.jpg`;
     }
@@ -542,7 +710,7 @@
         <article class="glass-card rounded-2xl p-4 sm:p-5 flex flex-col justify-between space-y-4">
           <div class="space-y-3">
             <div class="relative pb-2 pr-2">
-              <div class="aspect-video w-full rounded-xl overflow-hidden bg-[#f8e4ef] border border-[#cd87b9]/30">
+              <div class="aspect-video w-full rounded-xl overflow-hidden bg-black/30 border border-white/15">
                 <img
                   src="${item.wideImg}"
                   alt="${item.title}（配信画面全体）"
@@ -552,11 +720,11 @@
               </div>
             </div>
 
-            <h3 class="font-maru text-base sm:text-lg font-bold text-[#3d2033] leading-snug">
+            <h3 class="font-maru text-base sm:text-lg font-bold text-white leading-snug">
               ${item.title}
             </h3>
 
-            <p class="text-xs sm:text-sm text-[#5c324d] leading-relaxed">
+            <p class="text-xs sm:text-sm text-[#f3d7eb]/85 leading-relaxed">
               ${item.description}
             </p>
           </div>
@@ -573,7 +741,7 @@
           rel="noopener noreferrer"
           class="glass-card group rounded-2xl overflow-hidden flex flex-col"
         >
-          <div class="aspect-video w-full overflow-hidden bg-[#f8e4ef] border-b border-[#cd87b9]/25">
+          <div class="aspect-video w-full overflow-hidden bg-black/30 border-b border-white/10">
             <img
               src="${getYouTubeThumb(item.videoId)}"
               alt="${item.title}"
@@ -582,10 +750,10 @@
             />
           </div>
           <div class="p-3.5 sm:p-4 space-y-1.5">
-            <h3 class="font-maru text-sm sm:text-base font-bold text-[#3d2033] group-hover:text-[#9e4783] transition-colors">
+            <h3 class="font-maru text-sm sm:text-base font-bold text-white group-hover:text-[#f7c8e6] transition-colors">
               ${item.title}
             </h3>
-            <p class="text-xs text-[#5c324d] leading-relaxed">
+            <p class="text-xs text-[#f3d7eb]/85 leading-relaxed">
               ${item.comment}
             </p>
           </div>

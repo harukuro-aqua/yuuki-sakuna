@@ -1,7 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-  <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-6HCDZB19E9"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -13,11 +12,10 @@
   
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <!-- ★編集箇所：ブラウザタブに表示されるページタイトル -->
+
   <title>さくたん 応援・制作物まとめ 🎀🐾</title>
   <meta name="description" content="さくたんへの応援の気持ちを込めて制作したものをまとめています（個人勢VTuber・結城さくなさんの非公式アーカイブです）" />
 
-  <!-- ★編集箇所：OGP設定（公開後に og:url と og:image をフルURLに書き換えるとSNSで画像が表示されます） -->
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://harukuro-aqua.github.io/yuuki-sakuna/" />
   <meta property="og:title" content="さくたん 応援・制作物まとめ 🎀🐾" />
@@ -31,10 +29,24 @@
   <link rel="icon" type="image/png" href="favicon.png" />
   <link rel="apple-touch-icon" href="favicon.png" />
 
-  <!-- Tailwind CSS -->
+  <!-- テーマ初期反映（共通キー対応・ちらつき防止） -->
+  <script>
+    (function () {
+      try {
+        const saved =
+          window.localStorage.getItem('sakuna_portal_theme_v1') ||
+          window.localStorage.getItem('sakuna_ch_database_theme_v1');
+        if (saved === 'light') {
+          document.documentElement.setAttribute('data-theme', 'light');
+        } else {
+          document.documentElement.removeAttribute('data-theme');
+        }
+      } catch (_) {}
+    })();
+  </script>
+
   <script src="https://cdn.tailwindcss.com"></script>
 
-  <!-- Google Fonts: 柔らかく読みやすい丸ゴシック＆サンセリフ -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet" />
@@ -62,6 +74,14 @@
   </script>
 
   <style>
+    :root {
+      --paw-opacity: 0.035;
+    }
+
+    html[data-theme="light"] {
+      --paw-opacity: 0.075;
+    }
+
     /* ベース背景とガラスモーフィズム質感 */
     body {
       background-color: #190f16;
@@ -72,6 +92,18 @@
         linear-gradient(180deg, #21141e 0%, #170e15 100%);
       color: #fff9fc;
       min-height: 100vh;
+    }
+
+    .paw-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      opacity: var(--paw-opacity);
+      transition: opacity 0.25s ease;
+      background-repeat: repeat;
+      background-size: 360px 360px;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='360' viewBox='0 0 360 360'%3E%3Cg fill='%23cd87b9'%3E%3Cg transform='translate(74 82) rotate(-22) scale(0.86)'%3E%3Cpath d='M0 -14 C16 -14, 29 -3, 27 10 C25 20, 13 22, 4 19 C1.5 18, -1.5 18, -4 19 C-13 22, -25 20, -27 10 C-29 -3, -16 -14, 0 -14 Z'/%3E%3Cellipse cx='-31' cy='-17' rx='8.5' ry='12' transform='rotate(-36 -31 -17)'/%3E%3Cellipse cx='-12' cy='-32' rx='9' ry='13' transform='rotate(-12 -12 -32)'/%3E%3Cellipse cx='12' cy='-32' rx='9' ry='13' transform='rotate(12 12 -32)'/%3E%3Cellipse cx='31' cy='-17' rx='8.5' ry='12' transform='rotate(36 31 -17)'/%3E%3C/g%3E%3Cg transform='translate(268 64) rotate(24) scale(0.58)'%3E%3Cpath d='M-6 -6 L-28 -22 C-38 -25, -45 -15, -44 0 C-43 15, -36 23, -25 19 L-6 6 Z'/%3E%3Cpath d='M6 -6 L28 -22 C38 -25, 45 -15, 44 0 C43 15, 36 23, 25 19 L6 6 Z'/%3E%3Cpath d='M-7 6 L-30 33 L-16 32 L-11 40 L0 9 Z'/%3E%3Cpath d='M7 6 L30 33 L16 32 L11 40 L0 9 Z'/%3E%3Crect x='-7' y='-10' width='14' height='20' rx='5'/%3E%3C/g%3E%3Cg transform='translate(142 216) rotate(-14) scale(0.76)'%3E%3Cpath d='M-6 -6 L-28 -22 C-38 -25, -45 -15, -44 0 C-43 15, -36 23, -25 19 L-6 6 Z'/%3E%3Cpath d='M6 -6 L28 -22 C38 -25, 45 -15, 44 0 C43 15, 36 23, 25 19 L6 6 Z'/%3E%3Cpath d='M-7 6 L-30 33 L-16 32 L-11 40 L0 9 Z'/%3E%3Cpath d='M7 6 L30 33 L16 32 L11 40 L0 9 Z'/%3E%3Crect x='-7' y='-10' width='14' height='20' rx='5'/%3E%3C/g%3E%3Cg transform='translate(302 286) rotate(16) scale(0.56)'%3E%3Cpath d='M0 -14 C16 -14, 29 -3, 27 10 C25 20, 13 22, 4 19 C1.5 18, -1.5 18, -4 19 C-13 22, -25 20, -27 10 C-29 -3, -16 -14, 0 -14 Z'/%3E%3Cellipse cx='-31' cy='-17' rx='8.5' ry='12' transform='rotate(-36 -31 -17)'/%3E%3Cellipse cx='-12' cy='-32' rx='9' ry='13' transform='rotate(-12 -12 -32)'/%3E%3Cellipse cx='12' cy='-32' rx='9' ry='13' transform='rotate(12 12 -32)'/%3E%3Cellipse cx='31' cy='-17' rx='8.5' ry='12' transform='rotate(36 31 -17)'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
     }
 
     .glass-card {
@@ -122,12 +154,260 @@
     .birthday-glow {
       animation: softPulse 2.6s ease-in-out infinite;
     }
+
+    /* =========================================================
+       ライトテーマ（[data-theme="light"]）
+       ========================================================= */
+    html[data-theme="light"] body {
+      background-color: #fff6fa;
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(244, 165, 208, 0.36) 0%, transparent 45%),
+        radial-gradient(circle at 88% 22%, rgba(205, 135, 185, 0.28) 0%, transparent 48%),
+        radial-gradient(circle at 50% 90%, rgba(252, 206, 229, 0.45) 0%, transparent 55%),
+        linear-gradient(180deg, #fff8fb 0%, #fdebf4 100%);
+      color: #3d2033;
+    }
+
+    html[data-theme="light"] .glass-card {
+      background: rgba(255, 255, 255, 0.88);
+      border-color: rgba(205, 135, 185, 0.32);
+      box-shadow: 0 10px 26px -12px rgba(178, 92, 148, 0.2);
+      color: #3d2033;
+    }
+
+    html[data-theme="light"] .glass-card:hover {
+      background: #ffffff;
+      border-color: rgba(205, 135, 185, 0.65);
+      box-shadow: 0 14px 30px -10px rgba(205, 135, 185, 0.28);
+    }
+
+    html[data-theme="light"] #ageHeroBox {
+      background-image: linear-gradient(90deg, rgba(255, 238, 247, 0.96) 0%, rgba(255, 247, 251, 0.95) 55%, rgba(253, 226, 240, 0.96) 100%) !important;
+      border-color: rgba(205, 135, 185, 0.4) !important;
+    }
+
+    html[data-theme="light"] #shortCountdownText {
+      color: #9b2c6d;
+    }
+
+    html[data-theme="light"] .filter-btn:not(.active) {
+      background-color: rgba(255, 255, 255, 0.85);
+      color: #562c48;
+      border-color: rgba(205, 135, 185, 0.32);
+    }
+
+    html[data-theme="light"] .filter-btn:not(.active):hover {
+      background-color: #fde7f2;
+    }
+
+    html[data-theme="light"] .text-white {
+      color: #35192b;
+    }
+
+    html[data-theme="light"] .text-\[\#f3d7eb\],
+    html[data-theme="light"] .text-\[\#f3d7eb\]\/90,
+    html[data-theme="light"] .text-\[\#f3d7eb\]\/85,
+    html[data-theme="light"] .text-\[\#f3d7eb\]\/80,
+    html[data-theme="light"] .text-\[\#f3d7eb\]\/75,
+    html[data-theme="light"] .text-\[\#f3d7eb\]\/70,
+    html[data-theme="light"] .text-\[\#f3d7eb\]\/65,
+    html[data-theme="light"] .text-\[\#f3d7eb\]\/60,
+    html[data-theme="light"] .text-\[\#f3d7eb\]\/50,
+    html[data-theme="light"] .text-\[\#f3d7eb\]\/45 {
+      color: #663855;
+    }
+
+    html[data-theme="light"] .bg-white\/5,
+    html[data-theme="light"] .bg-white\/10,
+    html[data-theme="light"] .bg-white\/\[0\.04\],
+    html[data-theme="light"] .bg-white\/\[0\.03\] {
+      background-color: rgba(255, 255, 255, 0.85);
+    }
+
+    html[data-theme="light"] .hover\:bg-white\/15:hover,
+    html[data-theme="light"] .hover\:bg-white\/20:hover {
+      background-color: #fce7f2;
+    }
+
+    html[data-theme="light"] .border-white\/10,
+    html[data-theme="light"] .border-white\/15,
+    html[data-theme="light"] .border-\[\#f3d7eb\]\/20,
+    html[data-theme="light"] .border-\[\#f3d7eb\]\/25 {
+      border-color: rgba(205, 135, 185, 0.34);
+    }
+
+    html[data-theme="light"] header {
+      background-image: linear-gradient(135deg, #ffffff 0%, #fff0f7 55%, #fce1ee 100%) !important;
+      border-color: rgba(205, 135, 185, 0.38) !important;
+    }
+
+    html[data-theme="light"] #sitemapFloatMenu {
+      background-color: rgba(255, 250, 252, 0.96);
+      border-color: rgba(205, 135, 185, 0.42);
+    }
+
+    html[data-theme="light"] #sitemapFloatMenu a:not([aria-current="page"]) {
+      color: #4a263e;
+    }
+
+    html[data-theme="light"] #sitemapFloatMenu a:not([aria-current="page"]):hover {
+      background-color: #fdeaf3;
+    }
+
+    html[data-theme="light"] footer a[aria-label="X プロフィールへ"] {
+      background-color: #c772ae !important;
+      color: #ffffff !important;
+      border-color: #b45b9a !important;
+    }
+
+    html[data-theme="light"] footer a[aria-label="X プロフィールへ"]:hover {
+      background-color: #b55e9c !important;
+    }
+
+    /* YouTube再生リストのテキスト色補正 */
+    html[data-theme="light"] .bg-rose-500\/20 {
+      background-color: #ffe4e6 !important;
+      color: #be123c !important;
+      border-color: rgba(225, 29, 72, 0.32) !important;
+    }
+
+    /* 節目ポストまとめボタンの背景色・文字色補正 */
+    html[data-theme="light"] .special-archive-btn {
+      background-color: #fcebf4 !important;
+      color: #612e4f !important;
+      border-color: rgba(205, 135, 185, 0.5) !important;
+    }
+    html[data-theme="light"] .special-archive-btn:hover {
+      background-color: #fbcfe8 !important;
+      color: #4c1d3c !important;
+      border-color: rgba(205, 135, 185, 0.8) !important;
+    }
+    html[data-theme="light"] .special-archive-btn span:last-child {
+      color: #9d5282 !important;
+    }
+
+    html[data-theme="light"] .lyrics-read-badge {
+      background-color: rgba(255, 255, 255, 0.9) !important;
+      color: #4a1e3b !important;
+      border-color: rgba(205, 135, 185, 0.6) !important;
+    }
+
+    /* ライトテーマ：歌詞カード拡大モーダル（#lyricsLightbox）のヘッダー・テキスト・ボタン補正 */
+    html[data-theme="light"] #lyricsLightbox > div:first-child {
+      background-color: rgba(255, 248, 251, 0.96) !important;
+      border-bottom-color: rgba(205, 135, 185, 0.35) !important;
+    }
+
+    html[data-theme="light"] #lightboxTitle {
+      color: #35192b !important;
+    }
+
+    html[data-theme="light"] #lightboxMeta {
+      color: #663855 !important;
+    }
+
+    html[data-theme="light"] #lightboxZoomBtn {
+      background-color: #fce7f2 !important;
+      color: #6b1d4f !important;
+      border-color: rgba(205, 135, 185, 0.5) !important;
+    }
+
+    html[data-theme="light"] #lightboxZoomBtn:hover {
+      background-color: #fbcfe8 !important;
+    }
+
+    html[data-theme="light"] #lightboxCloseBtn {
+      background-color: rgba(255, 255, 255, 0.9) !important;
+      color: #4a263e !important;
+      border: 1px solid rgba(205, 135, 185, 0.35) !important;
+    }
+
+    html[data-theme="light"] #lightboxCloseBtn:hover {
+      background-color: #fde7f2 !important;
+    }
   </style>
 </head>
 <body class="antialiased selection:bg-[#cd87b9] selection:text-white">
+  <div class="paw-bg" aria-hidden="true"></div>
 
   <!-- メインコンテナ（スマホ約760px / PC約960px） -->
-  <div class="max-w-[760px] sm:max-w-[960px] mx-auto px-4 sm:px-8 py-6 sm:py-9">
+  <div class="relative z-10 max-w-[760px] sm:max-w-[960px] mx-auto px-4 sm:px-8 py-6 sm:py-9">
+
+    <!-- 上部ナビゲーション（表示切り替え＋フロートメニュー） -->
+    <div class="flex items-center justify-end gap-2 mb-5">
+      <button
+        type="button"
+        id="themeToggleBtn"
+        class="inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-1.5 sm:py-2 rounded-full text-xs sm:text-sm font-medium text-[#f3d7eb] bg-white/5 hover:bg-white/15 border border-white/15 transition cursor-pointer"
+      >
+        <span id="themeToggleIcon">☀️</span>
+        <span id="themeToggleLabel">ライト表示</span>
+      </button>
+
+      <div class="relative">
+        <button
+          type="button"
+          id="sitemapMenuBtn"
+          aria-expanded="false"
+          aria-controls="sitemapFloatMenu"
+          aria-label="メニューを開く"
+          class="inline-flex items-center gap-1.5 px-3.5 py-1.5 sm:py-2 rounded-full text-xs sm:text-sm font-bold text-[#f3d7eb] bg-white/10 hover:bg-white/20 border border-white/15 transition cursor-pointer"
+        >
+          <span aria-hidden="true">☰</span>
+          <span>メニュー</span>
+        </button>
+
+        <div
+          id="sitemapFloatMenu"
+          class="hidden absolute right-0 mt-2 w-fit min-w-[240px] rounded-2xl p-2 bg-[#261621]/95 backdrop-blur-md border border-[#cd87b9]/35 shadow-xl z-30 space-y-1 text-xs sm:text-sm"
+        >
+          <a
+            href="index.html"
+            aria-current="page"
+            class="flex items-center justify-between gap-3 px-3 py-2 rounded-xl font-bold text-white bg-[#cd87b9] whitespace-nowrap"
+          >
+            <span>さくたん 応援・制作物まとめ🎀🐾</span>
+            <span class="text-[10px] shrink-0">表示中</span>
+          </a>
+          <a
+            href="sakuna-profile.html"
+            class="flex items-center justify-between gap-3 px-3 py-2 rounded-xl font-medium text-[#f3d7eb] hover:bg-white/10 transition whitespace-nowrap"
+          >
+            <span>さくたん 紹介🎀🐾</span>
+          </a>
+          <a
+            href="sakuna-ch-database.html"
+            class="flex items-center justify-between gap-3 px-3 py-2 rounded-xl font-medium text-[#f3d7eb] hover:bg-white/10 transition whitespace-nowrap"
+          >
+            <span>さくたん チャンネルデータベース🎀🐾</span>
+          </a>
+          <a
+            href="yuuki-sakuna-utawaku-list.html"
+            class="flex items-center justify-between gap-3 px-3 py-2 rounded-xl font-medium text-[#f3d7eb] hover:bg-white/10 transition whitespace-nowrap"
+          >
+            <span>さくたん 歌枠リスト🎀🐾</span>
+          </a>
+          <a
+            href="sakuna-ch-analytics.html"
+            class="flex items-center justify-between gap-3 px-3 py-2 rounded-xl font-medium text-[#f3d7eb] hover:bg-white/10 transition whitespace-nowrap"
+          >
+            <span>さくたん 配信まとめ🎀🐾</span>
+          </a>
+          <a
+            href="sakuna-gourmet.html"
+            class="flex items-center justify-between gap-3 px-3 py-2 rounded-xl font-medium text-[#f3d7eb] hover:bg-white/10 transition whitespace-nowrap"
+          >
+            <span>さくたん 推し飯・グルメメモ🎀🐾</span>
+          </a>
+          <a
+            href="special-posts.html"
+            class="flex items-center justify-between gap-3 px-3 py-2 rounded-xl font-medium text-[#f3d7eb] hover:bg-white/10 transition whitespace-nowrap"
+          >
+            <span>さくたん 特別な節目の投稿まとめ 🎀🐾</span>
+          </a>
+        </div>
+      </div>
+    </div>
 
     <!-- =========================================================
          ヘッダーセクション（推し・制作物まとめが主役）
@@ -137,19 +417,31 @@
       <div class="pointer-events-none absolute -top-12 -right-12 w-36 h-36 rounded-full bg-[#cd87b9]/20 blur-2xl"></div>
       <div class="pointer-events-none absolute -bottom-14 -left-10 w-32 h-32 rounded-full bg-[#9e588a]/25 blur-2xl"></div>
 
-      <div class="relative z-10">
-        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs sm:text-sm font-medium tracking-wider uppercase bg-[#cd87b9]/25 text-[#f3d7eb] border border-[#cd87b9]/40 mb-2.5">
-          <span>🎀🐾</span>
-          <span>さくたん応援サイト</span>
-        </span>
+      <div class="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="min-w-0">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs sm:text-sm font-medium tracking-wider uppercase bg-[#cd87b9]/25 text-[#f3d7eb] border border-[#cd87b9]/40 mb-2.5">
+            <span>🎀🐾</span>
+            <span>さくたん応援サイト</span>
+          </span>
 
-        <h1 class="font-maru text-2xl sm:text-4xl font-bold text-white leading-snug mb-2 drop-shadow">
-          さくたん<br class="sm:hidden" /> 応援・制作物まとめ 🎀🐾
-        </h1>
+          <h1 class="font-maru text-2xl sm:text-4xl font-bold text-white leading-snug mb-2 drop-shadow">
+            さくたん<br class="sm:hidden" /> 応援・制作物まとめ 🎀🐾
+          </h1>
 
-        <p class="text-xs sm:text-base text-[#f3d7eb]/90 leading-relaxed">
-          さくたんへの応援の気持ちを込めて制作したものをまとめています。（個人勢VTuber・結城さくなさんの非公式アーカイブです）
-        </p>
+          <p class="text-xs sm:text-base text-[#f3d7eb]/90 leading-relaxed">
+            さくたんへの応援の気持ちを込めて制作したものをまとめています。（個人勢VTuber・結城さくなさんの非公式アーカイブです）
+          </p>
+        </div>
+
+        <div class="shrink-0 sm:self-center">
+          <a
+            href="sakuna-profile.html"
+            class="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-full text-xs sm:text-sm font-bold text-white bg-gradient-to-r from-[#cd87b9] to-[#b1699d] hover:opacity-95 border border-white/25 shadow-md transition whitespace-nowrap"
+          >
+            <span>さくたん 紹介🎀🐾</span>
+            <span aria-hidden="true">→</span>
+          </a>
+        </div>
       </div>
     </header>
 
@@ -286,14 +578,14 @@
         data-filter="all"
         class="filter-btn active shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-medium border border-white/15 bg-white/5 text-[#f3d7eb] hover:bg-white/10 transition cursor-pointer"
       >
-        すべて表示 (10)
+        すべて表示 (11)
       </button>
       <button
         type="button"
         data-filter="archive"
         class="filter-btn shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-medium border border-white/15 bg-white/5 text-[#f3d7eb] hover:bg-white/10 transition cursor-pointer"
       >
-        リスト・再生リスト (4)
+        制作リスト (5)
       </button>
       <button
         type="button"
@@ -333,7 +625,78 @@
 
         <div class="grid grid-cols-1 gap-4">
 
-          <!-- 【カード1】配信まとめ（sakuna-ch-analytics.html） -->
+          <!-- 【カード】チャンネルデータベース -->
+          <a
+            href="sakuna-ch-database.html"
+            class="glass-card group overflow-hidden rounded-2xl flex flex-col sm:flex-row"
+          >
+            <div class="relative w-full sm:w-56 shrink-0 overflow-hidden bg-[#261722] border-b sm:border-b-0 sm:border-r border-white/10 flex items-center justify-center py-2 sm:py-0">
+              <img
+                src="list-ch-database.jpg"
+                alt="さくたん チャンネルデータベース プレビュー"
+                loading="lazy"
+                class="max-h-28 sm:max-h-none w-auto sm:w-full h-auto object-contain group-hover:scale-105 transition-transform duration-300"
+              />
+            </div>
+
+            <div class="flex-1 min-w-0 p-4 sm:p-6 flex flex-col justify-center">
+              <div class="flex items-center justify-between gap-2 mb-1.5">
+                <span class="inline-block px-2.5 py-0.5 rounded-md text-[11px] font-semibold bg-[#cd87b9]/25 text-[#f3d7eb] border border-[#cd87b9]/40">
+                  データベース・まとめ
+                </span>
+                <span class="text-[#f3d7eb]/50 group-hover:text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                  </svg>
+                </span>
+              </div>
+
+              <h3 class="font-maru text-base sm:text-xl font-bold text-white group-hover:text-[#f3d7eb] transition-colors">
+                さくたん チャンネルデータベース 🎀🐾
+              </h3>
+              <p class="text-xs sm:text-sm text-[#f3d7eb]/80 mt-1 leading-relaxed">
+                さくたんのYouTubeチャンネル「Sakuna Ch. 結城さくな」（※メン限除く）を独自に分類したデータベース
+              </p>
+            </div>
+          </a>
+
+          <!-- 【カード】歌枠リスト -->
+          <a
+            href="yuuki-sakuna-utawaku-list.html"
+            rel="noopener noreferrer"
+            class="glass-card group overflow-hidden rounded-2xl flex flex-col sm:flex-row"
+          >
+            <div class="relative w-full sm:w-56 shrink-0 overflow-hidden bg-[#261722] border-b sm:border-b-0 sm:border-r border-white/10 flex items-center justify-center py-2 sm:py-0">
+              <img
+                src="list-utawaku.jpg"
+                alt="さくたん 歌枠リスト プレビュー"
+                loading="lazy"
+                class="max-h-28 sm:max-h-none w-auto sm:w-full h-auto object-contain group-hover:scale-105 transition-transform duration-300"
+              />
+            </div>
+
+            <div class="flex-1 min-w-0 p-4 sm:p-6 flex flex-col justify-center">
+              <div class="flex items-center justify-between gap-2 mb-1.5">
+                <span class="inline-block px-2.5 py-0.5 rounded-md text-[11px] font-semibold bg-[#cd87b9]/25 text-[#f3d7eb] border border-[#cd87b9]/40">
+                  データベース・まとめ
+                </span>
+                <span class="text-[#f3d7eb]/50 group-hover:text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                  </svg>
+                </span>
+              </div>
+
+              <h3 class="font-maru text-base sm:text-xl font-bold text-white group-hover:text-[#f3d7eb] transition-colors">
+                さくたん 歌枠リスト 🎀🐾
+              </h3>
+              <p class="text-xs sm:text-sm text-[#f3d7eb]/80 mt-1 leading-relaxed">
+                さくたんが歌枠で歌った楽曲のセトリ・キー・歌唱回数や集計を振り返れるまとめページ
+              </p>
+            </div>
+          </a>
+
+          <!-- 【カード】配信まとめ -->
           <a
             href="sakuna-ch-analytics.html"
             class="glass-card group overflow-hidden rounded-2xl flex flex-col sm:flex-row"
@@ -350,7 +713,7 @@
             <div class="flex-1 min-w-0 p-4 sm:p-6 flex flex-col justify-center">
               <div class="flex items-center justify-between gap-2 mb-1.5">
                 <span class="inline-block px-2.5 py-0.5 rounded-md text-[11px] font-semibold bg-[#cd87b9]/25 text-[#f3d7eb] border border-[#cd87b9]/40">
-                  配信まとめ
+                  データベース・まとめ
                 </span>
                 <span class="text-[#f3d7eb]/50 group-hover:text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all">
                   <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -363,49 +726,12 @@
                 さくたん 配信まとめ 🎀🐾
               </h3>
               <p class="text-xs sm:text-sm text-[#f3d7eb]/80 mt-1 leading-relaxed">
-                Sakuna Ch. 結城さくな（※メン限除く）の配信内容を元に集計・分析したデータまとめ
+                さくたんのYouTubeチャンネル「Sakuna Ch. 結城さくな」（※メン限除く）の配信内容を元に集計・分析したデータまとめ
               </p>
             </div>
           </a>
 
-          <!-- 【カード2】歌枠リスト -->
-          <a
-            href="yuuki-sakuna-utawaku-list.html"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="glass-card group overflow-hidden rounded-2xl flex flex-col sm:flex-row"
-          >
-            <div class="relative w-full sm:w-56 shrink-0 overflow-hidden bg-[#261722] border-b sm:border-b-0 sm:border-r border-white/10 flex items-center justify-center py-2 sm:py-0">
-              <img
-                src="list-utawaku.jpg"
-                alt="さくたん 歌枠リスト プレビュー"
-                loading="lazy"
-                class="max-h-28 sm:max-h-none w-auto sm:w-full h-auto object-contain group-hover:scale-105 transition-transform duration-300"
-              />
-            </div>
-
-            <div class="flex-1 min-w-0 p-4 sm:p-6 flex flex-col justify-center">
-              <div class="flex items-center justify-between gap-2 mb-1.5">
-                <span class="inline-block px-2.5 py-0.5 rounded-md text-[11px] font-semibold bg-[#cd87b9]/25 text-[#f3d7eb] border border-[#cd87b9]/40">
-                  歌枠リスト
-                </span>
-                <span class="text-[#f3d7eb]/50 group-hover:text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all">
-                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-                  </svg>
-                </span>
-              </div>
-
-              <h3 class="font-maru text-base sm:text-xl font-bold text-white group-hover:text-[#f3d7eb] transition-colors">
-                さくたん 歌枠リスト 🎀🐾
-              </h3>
-              <p class="text-xs sm:text-sm text-[#f3d7eb]/80 mt-1 leading-relaxed">
-                さくたんの歌枠セトリ・キー・歌唱回数や、年代・アーティスト・シリーズ別の集計を見れる非公式ファンアーカイブ
-              </p>
-            </div>
-          </a>
-
-          <!-- 【カード3】推し飯・グルメメモ -->
+          <!-- 【カード】推し飯・グルメメモ -->
           <a
             href="sakuna-gourmet.html"
             class="glass-card group overflow-hidden rounded-2xl flex flex-col sm:flex-row"
@@ -422,7 +748,7 @@
             <div class="flex-1 min-w-0 p-4 sm:p-6 flex flex-col justify-center">
               <div class="flex items-center justify-between gap-2 mb-1.5">
                 <span class="inline-block px-2.5 py-0.5 rounded-md text-[11px] font-semibold bg-[#cd87b9]/25 text-[#f3d7eb] border border-[#cd87b9]/40">
-                  グルメメモ
+                  データベース・まとめ
                 </span>
                 <span class="text-[#f3d7eb]/50 group-hover:text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all">
                   <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -435,12 +761,12 @@
                 さくたん 推し飯・グルメメモ 🎀🐾
               </h3>
               <p class="text-xs sm:text-sm text-[#f3d7eb]/80 mt-1 leading-relaxed">
-                配信や雑談で話題に出た好きな食材・料理・店舗メニュー・市販品の個人メモ一覧
+                さくたんが配信や雑談で話題にした好きな食材・料理・店舗メニュー・市販品の個人メモ一覧
               </p>
             </div>
           </a>
 
-          <!-- 【カード4】コラボ関連 再生リスト -->
+          <!-- 【カード】コラボ関連 再生リスト -->
           <a
             href="https://youtube.com/playlist?list=PLQZGFns86KzU&si=H2MnaeCDS503-Nox"
             target="_blank"
@@ -668,9 +994,7 @@
 
     </main>
 
-    <!-- =========================================================
-         フッターセクション（運営者表記＆Xロゴアイコン＋個人まとめ導線）
-         ========================================================= -->
+    <!-- フッター -->
     <footer class="mt-12 pt-6 border-t border-white/10 text-center space-y-5">
       <div class="space-y-2">
         <p class="text-[12px] sm:text-xs text-[#f3d7eb]/70 font-medium">🎀さくたん公式リンク🐾</p>
@@ -679,7 +1003,7 @@
             href="https://yuuki-sakuna.com/"
             target="_blank"
             rel="noopener noreferrer"
-            class="flex flex-col sm:flex-row items-center justify-center gap-0 sm:gap-1 px-2 sm:px-3 py-1.5 sm:py-1 rounded-2xl sm:rounded-full text-[12px] sm:text-xs font-bold bg-[#cd87b9]/25 hover:bg-[#cd87b9]/40 text-white border border-[#cd87b9]/45 transition leading-tight text-center whitespace-nowrap"
+            class="flex flex-col sm:flex-row items-center justify-center gap-0 sm:gap-1 px-2 sm:px-3 py-1.5 sm:py-1 rounded-2xl sm:rounded-full text-[12px] sm:text-xs font-bold bg-white/10 hover:bg-white/20 text-[#f3d7eb] border border-white/15 transition leading-tight text-center whitespace-nowrap"
           >
             <span class="sm:hidden">オフィシャル</span>
             <span class="sm:hidden">サイト</span>
@@ -726,11 +1050,10 @@
           </a>
         </div>
 
-        <!-- 自分のまとめページへの控えめなサブボタン -->
         <div>
           <a
             href="special-posts.html"
-            class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs font-medium text-[#f3d7eb]/80 hover:text-white bg-[#2d1c28]/70 hover:bg-[#3e2536]/90 border border-dashed border-[#cd87b9]/35 hover:border-[#cd87b9]/65 transition active:scale-[0.99]"
+            class="special-archive-btn inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs font-medium text-[#f3d7eb]/80 hover:text-white bg-[#2d1c28]/70 hover:bg-[#3e2536]/90 border border-dashed border-[#cd87b9]/35 hover:border-[#cd87b9]/65 transition active:scale-[0.99]"
           >
             <span>📌</span>
             <span>節目ポストまとめ（個人アーカイブ）</span>
@@ -805,9 +1128,72 @@
   </div>
 
   <script>
-    // =========================================================
-    // ★編集箇所：日付＆年齢設定（JST基準）
-    // =========================================================
+    const THEME_KEY = 'sakuna_portal_theme_v1';
+    const LEGACY_THEME_KEY = 'sakuna_ch_database_theme_v1';
+
+    function syncThemeUi() {
+      const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+      const iconEl = document.getElementById('themeToggleIcon');
+      const labelEl = document.getElementById('themeToggleLabel');
+      if (iconEl) iconEl.textContent = isLight ? '🌙' : '☀️';
+      if (labelEl) labelEl.textContent = isLight ? 'ダーク表示' : 'ライト表示';
+    }
+
+    (function () {
+      syncThemeUi();
+
+      const themeBtn = document.getElementById('themeToggleBtn');
+      if (themeBtn) {
+        themeBtn.addEventListener('click', () => {
+          const nextIsLight = document.documentElement.getAttribute('data-theme') !== 'light';
+          if (nextIsLight) {
+            document.documentElement.setAttribute('data-theme', 'light');
+            try {
+              window.localStorage.setItem(THEME_KEY, 'light');
+              window.localStorage.setItem(LEGACY_THEME_KEY, 'light');
+            } catch (_) {}
+          } else {
+            document.documentElement.removeAttribute('data-theme');
+            try {
+              window.localStorage.setItem(THEME_KEY, 'dark');
+              window.localStorage.setItem(LEGACY_THEME_KEY, 'dark');
+            } catch (_) {}
+          }
+          syncThemeUi();
+        });
+      }
+
+      const btn = document.getElementById('sitemapMenuBtn');
+      const menu = document.getElementById('sitemapFloatMenu');
+      if (!btn || !menu) return;
+
+      function closeMenu() {
+        menu.classList.add('hidden');
+        btn.setAttribute('aria-expanded', 'false');
+      }
+
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const isOpen = !menu.classList.contains('hidden');
+        if (isOpen) {
+          closeMenu();
+        } else {
+          menu.classList.remove('hidden');
+          btn.setAttribute('aria-expanded', 'true');
+        }
+      });
+
+      document.addEventListener('click', (e) => {
+        if (!menu.contains(e.target) && !btn.contains(e.target)) {
+          closeMenu();
+        }
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeMenu();
+      });
+    })();
+
     const BIRTHDAY_MONTH = 12;
     const BIRTHDAY_DAY = 2;
     const BASE_AGE_ON_2026_BDAY = 10003;
@@ -820,7 +1206,6 @@
     let midnightTimerId = null;
     let shortCountdownTimerId = null;
 
-    // URLに ?testDate=YYYY-MM-DD があればその日付（JST）でプレビュー、なければ本日のJST
     function getTodayJST() {
       const params = new URLSearchParams(window.location.search);
       const testDateStr = params.get('testDate');
@@ -837,7 +1222,6 @@
       ));
     }
 
-    // 'YYYY-MM-DD' を UTC 00:00:00 基準の Date としてパースする（JST暦日同士の差分計算用）
     function parseJSTDate(ymdStr) {
       const [y, m, d] = ymdStr.split('-').map(Number);
       return new Date(Date.UTC(y, m - 1, d));
@@ -931,7 +1315,6 @@
       return `あと ${mins}分 ${secs}秒`;
     }
 
-    // 誕生日（12/2 JST 0:00）と周年（10/27 JST 0:00）の次の目標 JST 0:00 エポックミリ秒を返す
     function getNextBirthdayAndAnnivTargetsJstMs() {
       const now = new Date();
       const jstNow = new Date(now.getTime() + JST_OFFSET_MS);
@@ -957,7 +1340,6 @@
       ];
     }
 
-    // 誕生日・周年の残り10分以内だけゼロ埋め「あと 00分 00秒」を1秒更新で表示
     function updateShortCountdown() {
       const countdownEl = document.getElementById('shortCountdownText');
       if (!countdownEl) return;
@@ -1006,7 +1388,6 @@
       }
     }
 
-    // 次の JST 00:00:00 までの残りミリ秒を計算
     function getMsUntilNextJSTMidnight() {
       const now = new Date();
       const jstNow = new Date(now.getTime() + JST_OFFSET_MS);
@@ -1019,7 +1400,6 @@
       return Math.max(250, (nextMidnightJstMs - jstNow.getTime()) + 50);
     }
 
-    // 0:00:00 に更新したら、また次の 0:00:00 を自動で予約し直す
     function scheduleNextMidnightRefresh() {
       if (midnightTimerId !== null) {
         clearTimeout(midnightTimerId);
@@ -1105,14 +1485,12 @@
       function getNextMilestone(elapsedDays, firstTarget, stepAfter) {
         const candidates = [];
 
-        // 100日刻みの次の節目
         if (elapsedDays < firstTarget) {
           candidates.push(firstTarget);
         } else {
           candidates.push((Math.floor(elapsedDays / stepAfter) + 1) * stepAfter);
         }
 
-        // まだ到達していない特別キリ番（222, 777など）
         for (const m of SPECIAL_MILESTONES) {
           if (elapsedDays < m) {
             candidates.push(m);
@@ -1144,11 +1522,6 @@
 
     renderStatusBoard();
 
-    // =========================================================
-    // ★編集箇所：歌詞カード＆YouTubeリンクデータ
-    // ytId にYouTube動画ID（watch?v=〇〇 の11文字）を入れると、
-    // 小さいMVサムネとYouTubeリンクが自動で反映されます。
-    // =========================================================
     const LYRICS_SONGS = [
       {
         label: '3rd Original Song',
@@ -1238,7 +1611,7 @@
                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
               />
               <div class="absolute inset-0 bg-gradient-to-t from-[#190f16]/75 via-transparent to-transparent opacity-80 group-hover:opacity-60 transition-opacity"></div>
-              <span class="absolute bottom-2.5 right-2.5 inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-medium bg-black/60 text-white border border-white/20 backdrop-blur-sm">
+              <span class="lyrics-read-badge absolute bottom-2.5 right-2.5 inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-medium bg-black/60 text-white border border-white/20 backdrop-blur-sm">
                 <svg class="w-3.5 h-3.5 text-[#f3d7eb]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M11 18a7 7 0 100-14 7 7 0 000 14zm0-10v6m-3-3h6" />
                 </svg>
