@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-6HCDZB19E9"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-6HCDZB19E9');
+  </script>
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>さくたん 紹介🎀🐾</title>
+  <meta name="description" content="さくたんの基本プロフィールや魅力、おすすめコンテンツをまとめたファン制作の紹介ページです。" />
+
+  <!-- OGP設定 -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://harukuro-aqua.github.io/yuuki-sakuna/sakuna-profile.html" />
+  <meta property="og:title" content="さくたん 紹介🎀🐾" />
+  <meta property="og:description" content="さくたんの基本プロフィールや魅力、おすすめコンテンツをまとめたファン制作の紹介ページです。" />
+  <meta property="og:image" content="https://harukuro-aqua.github.io/yuuki-sakuna/ogp-sakuna-profile.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="さくたん 紹介🎀🐾" />
+  <meta name="twitter:description" content="さくたんの基本プロフィールや魅力、おすすめコンテンツをまとめたファン制作の紹介ページです。" />
+  <meta name="twitter:image" content="https://harukuro-aqua.github.io/yuuki-sakuna/ogp-sakuna-profile.jpg" />
+
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <link rel="apple-touch-icon" href="favicon.png" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans JP"', 'sans-serif'],
+            maru: ['"Zen Maru Gothic"', '"Noto Sans JP"', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #fff6fa;
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(244, 165, 208, 0.35) 0%, transparent 45%),
+        radial-gradient(circle at 88% 24%, rgba(205, 135, 185, 0.28) 0%, transparent 48%),
+        radial-gradient(circle at 50% 88%, rgba(251, 207, 232, 0.35) 0%, transparent 55%),
+        linear-gradient(180deg, #fff8fb 0%, #fdebf4 100%);
+      color: #3d2033;
+      min-height: 100vh;
+    }
+
+    .glass-card {
+      background: rgba(255, 255, 255, 0.84);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(205, 135, 185, 0.28);
+      box-shadow: 0 10px 28px -10px rgba(158, 88, 138, 0.16);
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.22s ease,
+                  background-color 0.22s ease,
+                  box-shadow 0.22s ease;
+    }
+
+    .glass-card:hover {
+      transform: translateY(-2px);
+      background: rgba(255, 255, 255, 0.96);
+      border-color: rgba(205, 135, 185, 0.65);
+      box-shadow: 0 14px 32px -8px rgba(205, 135, 185, 0.28);
+    }
+
+    .wipe-box {
+      box-shadow: 0 8px 20px rgba(92, 45, 76, 0.25), 0 0 0 3px #ffffff, 0 0 0 5px rgba(205, 135, 185, 0.75);
+    }
+
+    .paw-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.075;
+      background-repeat: repeat;
+      background-size: 360px 360px;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='360' viewBox='0 0 360 360'%3E%3Cg fill='%23cd87b9'%3E%3C!-- 大きめ肉球（左上寄り・斜め） --%3E%3Cg transform='translate(74 82) rotate(-22) scale(0.86)'%3E%3Cpath d='M0 -14 C16 -14, 29 -3, 27 10 C25 20, 13 22, 4 19 C1.5 18, -1.5 18, -4 19 C-13 22, -25 20, -27 10 C-29 -3, -16 -14, 0 -14 Z'/%3E%3Cellipse cx='-31' cy='-17' rx='8.5' ry='12' transform='rotate(-36 -31 -17)'/%3E%3Cellipse cx='-12' cy='-32' rx='9' ry='13' transform='rotate(-12 -12 -32)'/%3E%3Cellipse cx='12' cy='-32' rx='9' ry='13' transform='rotate(12 12 -32)'/%3E%3Cellipse cx='31' cy='-17' rx='8.5' ry='12' transform='rotate(36 31 -17)'/%3E%3C/g%3E%3C!-- 小さめリボン（右上少し下・傾き強め） --%3E%3Cg transform='translate(268 64) rotate(24) scale(0.58)'%3E%3Cpath d='M-6 -6 L-28 -22 C-38 -25, -45 -15, -44 0 C-43 15, -36 23, -25 19 L-6 6 Z'/%3E%3Cpath d='M6 -6 L28 -22 C38 -25, 45 -15, 44 0 C43 15, 36 23, 25 19 L6 6 Z'/%3E%3Cpath d='M-7 6 L-30 33 L-16 32 L-11 40 L0 9 Z'/%3E%3Cpath d='M7 6 L30 33 L16 32 L11 40 L0 9 Z'/%3E%3Crect x='-7' y='-10' width='14' height='20' rx='5'/%3E%3C/g%3E%3C!-- 中くらいリボン（中央やや左下） --%3E%3Cg transform='translate(142 216) rotate(-14) scale(0.76)'%3E%3Cpath d='M-6 -6 L-28 -22 C-38 -25, -45 -15, -44 0 C-43 15, -36 23, -25 19 L-6 6 Z'/%3E%3Cpath d='M6 -6 L28 -22 C38 -25, 45 -15, 44 0 C43 15, 36 23, 25 19 L6 6 Z'/%3E%3Cpath d='M-7 6 L-30 33 L-16 32 L-11 40 L0 9 Z'/%3E%3Cpath d='M7 6 L30 33 L16 32 L11 40 L0 9 Z'/%3E%3Crect x='-7' y='-10' width='14' height='20' rx='5'/%3E%3C/g%3E%3C!-- 小さめ肉球（右下寄り） --%3E%3Cg transform='translate(302 286) rotate(16) scale(0.56)'%3E%3Cpath d='M0 -14 C16 -14, 29 -3, 27 10 C25 20, 13 22, 4 19 C1.5 18, -1.5 18, -4 19 C-13 22, -25 20, -27 10 C-29 -3, -16 -14, 0 -14 Z'/%3E%3Cellipse cx='-31' cy='-17' rx='8.5' ry='12' transform='rotate(-36 -31 -17)'/%3E%3Cellipse cx='-12' cy='-32' rx='9' ry='13' transform='rotate(-12 -12 -32)'/%3E%3Cellipse cx='12' cy='-32' rx='9' ry='13' transform='rotate(12 12 -32)'/%3E%3Cellipse cx='31' cy='-17' rx='8.5' ry='12' transform='rotate(36 31 -17)'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-[#cd87b9] selection:text-white">
+  <!-- 背景の猫の足跡レイヤー -->
+  <div class="paw-bg" aria-hidden="true"></div>
+
+  <div class="relative z-10 max-w-[760px] sm:max-w-[960px] mx-auto px-4 sm:px-8 py-6 sm:py-9">
+
+    <!-- 上部ナビゲーション（右上フロートメニュー） -->
+    <nav aria-label="サイト内メニュー" class="relative flex justify-end mb-5">
+      <div class="relative">
+        <button
+          type="button"
+          id="sitemapMenuBtn"
+          aria-expanded="false"
+          aria-controls="sitemapFloatMenu"
+          aria-label="メニューを開く"
+          class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs sm:text-sm font-bold text-[#4a263e] bg-white/85 hover:bg-white border border-[#cd87b9]/35 shadow-sm transition cursor-pointer"
+        >
+          <span aria-hidden="true">☰</span>
+          <span>メニュー</span>
+        </button>
+
+        <div
+          id="sitemapFloatMenu"
+          class="hidden absolute right-0 mt-2 w-fit min-w-[240px] rounded-2xl p-2 bg-white/95 backdrop-blur-md border border-[#cd87b9]/35 shadow-xl z-30 space-y-1 text-xs sm:text-sm"
+        >
+          <a
+            href="index.html"
+            class="flex items-center justify-between gap-3 px-3 py-2 rounded-xl font-medium text-[#4a263e] hover:bg-[#fdebf4] transition whitespace-nowrap"
+          >
+            <span>さくたん 応援・制作物まとめ🎀🐾</span>
+          </a>
+          <a
+            href="sakuna-profile.html"
+            aria-current="page"
+            class="flex items-center justify-between gap-3 px-3 py-2 rounded-xl font-bold text-white bg-[#cd87b9] whitespace-nowrap"
+          >
+            <span>さくたん 紹介🎀🐾</span>
+            <span class="text-[10px] shrink-0">表示中</span>
+          </a>
+          <a
+            href="sakuna-ch-database.html"
+            class="flex items-center justify-between gap-3 px-3 py-2 rounded-xl font-medium text-[#4a263e] hover:bg-[#fdebf4] transition whitespace-nowrap"
+          >
+            <span>さくたん チャンネルデータベース🎀🐾</span>
+          </a>
+          <a
+            href="yuuki-sakuna-utawaku-list.html"
+            class="flex items-center justify-between gap-3 px-3 py-2 rounded-xl font-medium text-[#4a263e] hover:bg-[#fdebf4] transition whitespace-nowrap"
+          >
+            <span>さくたん 歌枠リスト🎀🐾</span>
+          </a>
+          <a
+            href="sakuna-ch-analytics.html"
+            class="flex items-center justify-between gap-3 px-3 py-2 rounded-xl font-medium text-[#4a263e] hover:bg-[#fdebf4] transition whitespace-nowrap"
+          >
+            <span>さくたん 配信まとめ🎀🐾</span>
+          </a>
+          <a
+            href="sakuna-gourmet.html"
+            class="flex items-center justify-between gap-3 px-3 py-2 rounded-xl font-medium text-[#4a263e] hover:bg-[#fdebf4] transition whitespace-nowrap"
+          >
+            <span>さくたん 推し飯・グルメメモ🎀🐾</span>
+          </a>
+          <a
+            href="sakuna-special-posts.html"
+            class="flex items-center justify-between gap-3 px-3 py-2 rounded-xl font-medium text-[#4a263e] hover:bg-[#fdebf4] transition whitespace-nowrap"
+          >
+            <span>さくたん 特別な節目の投稿まとめ 🎀🐾</span>
+          </a>
+        </div>
+      </div>
+    </nav>
+
+    <script>
+      (function () {
+        const btn = document.getElementById('sitemapMenuBtn');
+        const menu = document.getElementById('sitemapFloatMenu');
+        if (!btn || !menu) return;
+
+        function closeMenu() {
+          menu.classList.add('hidden');
+          btn.setAttribute('aria-expanded', 'false');
+        }
+
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const isOpen = !menu.classList.contains('hidden');
+          if (isOpen) {
+            closeMenu();
+          } else {
+            menu.classList.remove('hidden');
+            btn.setAttribute('aria-expanded', 'true');
+          }
+        });
+
+        document.addEventListener('click', (e) => {
+          if (!menu.contains(e.target) && !btn.contains(e.target)) {
+            closeMenu();
+          }
+        });
+
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') closeMenu();
+        });
+      })();
+    </script>
+
+    <!-- =========================================================
+         1. ヘッダーセクション
+         ========================================================= -->
+    <header class="relative rounded-2xl p-4 sm:p-6 mb-6 overflow-hidden border border-[#cd87b9]/35 bg-gradient-to-br from-[#ffffff] via-[#fff0f7] to-[#fce1ee] shadow-lg">
+      <div class="pointer-events-none absolute -top-12 -right-12 w-36 h-36 rounded-full bg-[#f4a5d0]/35 blur-2xl"></div>
+      <div class="pointer-events-none absolute -bottom-14 -left-10 w-32 h-32 rounded-full bg-[#cd87b9]/25 blur-2xl"></div>
+
+      <div class="relative z-10">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs sm:text-sm font-bold tracking-wider uppercase bg-[#cd87b9]/20 text-[#9e4783] border border-[#cd87b9]/40 mb-2.5">
+          <span>🎀🐾</span>
+          <span>さくたん応援サイト</span>
+        </span>
+
+        <h1 class="font-maru text-2xl sm:text-4xl font-bold text-[#3d2033] leading-snug mb-2">
+          さくたん（結城さくな）ってどんな子？🎀🐾
+        </h1>
+
+        <p class="text-xs sm:text-base text-[#5c324d] leading-relaxed">
+          歌もゲームも雑談も全力で楽しませてくれるさくたんの魅力をぎゅっとまとめてみました。初めて知る人も、いつも応援してる人も気軽にのぞいてみてね。
+        </p>
+      </div>
+    </header>
+
+    <main class="space-y-8">
+
+      <!-- =========================================================
+           2. 基本プロフィール（配信スクショ＋アップ切り抜きワイプ）
+           ========================================================= -->
+      <section aria-labelledby="profile-heading" class="space-y-3">
+        <div class="flex items-center justify-between px-1">
+          <div class="flex items-center gap-2">
+            <span class="w-1.5 h-5 rounded-full bg-gradient-to-b from-[#e89ac9] to-[#b55d99]"></span>
+            <h2 id="profile-heading" class="font-maru text-lg sm:text-xl font-bold text-[#3d2033]">
+              基本プロフィール
+            </h2>
+          </div>
+          <span class="text-xs text-[#8f5b7d] font-medium">Profile</span>
+        </div>
+
+        <div class="glass-card rounded-2xl p-4 sm:p-6 grid grid-cols-1 md:grid-cols-12 gap-5 items-start">
+          <!-- 画像エリア：正方形〜やや縦長（aspect-square または aspect-[4/5]） -->
+          <div class="md:col-span-5">
+            <div class="aspect-square w-full rounded-xl overflow-hidden bg-[#f8e4ef] border border-[#cd87b9]/30">
+              <img
+                src="images/profile-stream-wide.jpg"
+                alt="さくたんのプロフィール画像"
+                loading="lazy"
+                class="w-full h-full object-cover object-middle"
+              />
+            </div>
+          </div>
+
+          <!-- プロフィール項目（2列カード並び・タイトルと内容を整列） -->
+          <div class="md:col-span-7 grid grid-cols-2 gap-2.5 text-xs sm:text-sm content-start">
+            <div class="rounded-xl p-3 bg-white/85 border border-[#cd87b9]/25">
+              <div class="text-[11px] text-[#7a4b69] leading-tight">名前</div>
+              <div class="font-medium text-[#3d2033] leading-snug mt-1">結城さくな</div>
+            </div>
+
+            <div class="rounded-xl p-3 bg-white/85 border border-[#cd87b9]/25">
+              <div class="text-[11px] text-[#7a4b69] leading-tight">愛称</div>
+              <div class="font-medium text-[#3d2033] leading-snug mt-1">さくたん / さくにゃん / ゆうさく</div>
+            </div>
+
+            <div class="rounded-xl p-3 bg-white/85 border border-[#cd87b9]/25">
+              <div class="text-[11px] text-[#7a4b69] leading-tight">誕生日</div>
+              <div class="font-medium text-[#3d2033] leading-snug mt-1">12月2日</div>
+            </div>
+
+            <div class="rounded-xl p-3 bg-white/85 border border-[#cd87b9]/25">
+              <div class="text-[11px] text-[#7a4b69] leading-tight">デビュー日</div>
+              <div class="font-medium text-[#3d2033] leading-snug mt-1">2024年10月27日</div>
+            </div>
+
+            <div class="rounded-xl p-3 bg-white/85 border border-[#cd87b9]/25">
+              <div class="text-[11px] text-[#7a4b69] leading-tight">身長 / 体重</div>
+              <div class="font-medium text-[#3d2033] leading-snug mt-1">148cm / ひみつ（クリオネ3つ分）</div>
+            </div>
+
+            <div class="rounded-xl p-3 bg-white/85 border border-[#cd87b9]/25">
+              <div class="text-[11px] text-[#7a4b69] leading-tight">血液型 / 性格</div>
+              <div class="font-medium text-[#3d2033] leading-snug mt-1">B型 / マイペース 負けず嫌い まったり 逆張り</div>
+            </div>
+
+            <div class="rounded-xl p-3 bg-white/85 border border-[#cd87b9]/25">
+              <div class="text-[11px] text-[#7a4b69] leading-tight">ファンネーム</div>
+              <div class="font-medium text-[#3d2033] leading-snug mt-1">さくなだふぁみりあ（略称：さくふぁみ）</div>
+            </div>
+
+            <div class="rounded-xl p-3 bg-white/85 border border-[#cd87b9]/25">
+              <div class="text-[11px] text-[#7a4b69] leading-tight">ファンマーク</div>
+              <div class="font-medium text-[#3d2033] leading-snug mt-1">🎀🐾</div>
+            </div>
+
+            <div class="rounded-xl p-3 bg-white/85 border border-[#cd87b9]/25">
+              <div class="text-[11px] text-[#7a4b69] leading-tight">職業</div>
+              <div class="font-medium text-[#3d2033] leading-snug mt-1">猫メイド / VTuber / さくなだ王国 こくおー&プリンセス</div>
+            </div>
+
+            <div class="rounded-xl p-3 bg-white/85 border border-[#cd87b9]/25">
+              <div class="text-[11px] text-[#7a4b69] leading-tight">主な活動</div>
+              <div class="font-medium text-[#3d2033] leading-snug mt-1">YouTube配信（雑談・ゲーム配信・歌・企画） / ラジオ / グッズ / イベント / タイアップ</div>
+            </div>
+
+            <div class="rounded-xl p-3 bg-white/85 border border-[#cd87b9]/25">
+              <div class="text-[11px] text-[#7a4b69] leading-tight">挨拶</div>
+              <div class="font-medium text-[#3d2033] leading-snug mt-1">
+                こんさくな～🎀🐾 / おつさくな～🎀🐾
+              </div>
+            </div>
+
+            <div class="rounded-xl p-3 bg-white/85 border border-[#cd87b9]/25">
+              <div class="text-[11px] text-[#7a4b69] leading-tight">タグ</div>
+              <div class="font-medium text-[#3d2033] leading-snug mt-1">
+                #結城さくな #結城さくな生放送 #さくなあーと
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           3. さくたんの魅力・特徴（JS配列 CHARM_POINTS から自動描画）
+           ========================================================= -->
+      <section aria-labelledby="charm-heading" class="space-y-3">
+        <div class="flex items-center justify-between px-1">
+          <div class="flex items-center gap-2">
+            <span class="w-1.5 h-5 rounded-full bg-gradient-to-b from-[#e89ac9] to-[#b55d99]"></span>
+            <h2 id="charm-heading" class="font-maru text-lg sm:text-xl font-bold text-[#3d2033]">
+              さくたんのここが魅力！
+            </h2>
+          </div>
+          <span class="text-xs text-[#8f5b7d] font-medium">Highlights</span>
+        </div>
+
+        <div id="charmGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-5"></div>
+      </section>
+
+      <!-- =========================================================
+           4. まず見てほしいおすすめ入門（JS配列 PICKUP_ITEMS から自動描画）
+           ========================================================= -->
+      <section aria-labelledby="pickup-heading" class="space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2 px-1">
+          <div class="flex items-center gap-2">
+            <span class="w-1.5 h-5 rounded-full bg-gradient-to-b from-[#e89ac9] to-[#b55d99]"></span>
+            <h2 id="pickup-heading" class="font-maru text-lg sm:text-xl font-bold text-[#3d2033]">
+              まずはこれから！おすすめ入門
+            </h2>
+          </div>
+          <a
+            href="sakuna-ch-database.html"
+            class="text-xs font-bold text-[#9e4783] hover:underline"
+          >
+            アーカイブをチャンネルデータベースで探す →
+          </a>
+        </div>
+
+        <div id="pickupGrid" class="grid grid-cols-1 sm:grid-cols-3 gap-4"></div>
+      </section>
+
+    </main>
+
+    <!-- =========================================================
+         フッターセクション（全ページ共通の公式リンク＋クレジット）
+         ========================================================= -->
+    <footer class="mt-12 pt-6 border-t border-[#cd87b9]/25 text-center space-y-5">
+      <div class="space-y-2">
+        <p class="text-[12px] sm:text-xs text-[#6e3e5d] font-medium">🎀さくたん公式リンク🐾</p>
+        <div class="grid grid-cols-3 sm:flex sm:flex-wrap items-stretch sm:items-center justify-center gap-1.5 sm:gap-2">
+          <a
+            href="https://yuuki-sakuna.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="flex flex-col sm:flex-row items-center justify-center gap-0 sm:gap-1 px-2 sm:px-3 py-1.5 sm:py-1 rounded-2xl sm:rounded-full text-[12px] sm:text-xs font-bold bg-[#cd87b9] hover:bg-[#be73a9] text-white border border-[#b55d99]/40 shadow-sm transition leading-tight text-center whitespace-nowrap"
+          >
+            <span class="sm:hidden">オフィシャル</span>
+            <span class="sm:hidden">サイト</span>
+            <span class="hidden sm:inline">オフィシャルサイト</span>
+          </a>
+          <a
+            href="https://www.youtube.com/@%E7%B5%90%E5%9F%8E%E3%81%95%E3%81%8F%E3%81%AA"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="flex flex-col sm:flex-row items-center justify-center gap-0 sm:gap-1 px-2 sm:px-3 py-1.5 sm:py-1 rounded-2xl sm:rounded-full text-[12px] sm:text-xs font-bold bg-white/85 hover:bg-white text-[#4a263e] border border-[#cd87b9]/35 shadow-sm transition leading-tight text-center whitespace-nowrap"
+          >
+            <span>YouTube</span>
+            <span class="text-[11px] sm:text-xs font-normal sm:font-bold text-[#7a4b69] sm:text-[#4a263e]">@結城さくな</span>
+          </a>
+          <a
+            href="https://x.com/yuki_sakuna"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="flex flex-col sm:flex-row items-center justify-center gap-0 sm:gap-1 px-2 sm:px-3 py-1.5 sm:py-1 rounded-2xl sm:rounded-full text-[12px] sm:text-xs font-bold bg-white/85 hover:bg-white text-[#4a263e] border border-[#cd87b9]/35 shadow-sm transition leading-tight text-center whitespace-nowrap"
+          >
+            <span>X</span>
+            <span class="text-[11px] sm:text-xs font-normal sm:font-bold text-[#7a4b69] sm:text-[#4a263e]">@yuki_sakuna</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="space-y-3">
+        <div class="inline-flex items-center justify-center gap-3.5 px-5 py-2 rounded-full bg-white/75 border border-[#cd87b9]/30 shadow-sm">
+          <span class="text-xs sm:text-sm text-[#5c324d] font-medium">
+            Created by <span class="font-maru font-bold text-[#3d2033]">はるくろ⚓️🎀🐾</span>
+          </span>
+
+          <a
+            href="https://x.com/harukuro_aqua"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="X プロフィールへ"
+            title="X (@harukuro_aqua)"
+            class="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-[#cd87b9] hover:bg-[#be73a9] text-white border border-[#b55d99]/40 flex items-center justify-center transition active:scale-95"
+          >
+            <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+            </svg>
+          </a>
+        </div>
+
+        <p class="text-[11px] text-[#7a4b69]/75 leading-relaxed">
+          ※本ページはファン個人による非公式の紹介ページです。<br />
+          ※公開配信のスクリーンショット・情報を元に作成しています。
+        </p>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    // =========================================================
+    // ★編集箇所：魅力ポイント（引きの配信画面＋アップ切り抜き）
+    // =========================================================
+    const CHARM_POINTS = [
+      {
+        title: '① 透明感と表現力のある歌',
+        description: '歌枠はもちろん、オリジナル曲や歌ってみたでも曲ごとの空気感をしっかり引き出す歌声。聴き入る瞬間のギャップがたまらない。かわいい。',
+        wideImg: 'images/charm-song-wide.jpg',
+      },
+      {
+        title: '② 全力リアクションのゲーム配信',
+        description: '夢中になって突き進む姿や、驚いたとき・うまくいったときのストレートな反応が魅力。長時間枠でも最後まで一緒に楽しめる！諦めない姿もかわいい。',
+        wideImg: 'images/charm-game-wide.jpg',
+      },
+      {
+        title: '③ ゆるくて自然体な雑談・トーク',
+        description: '日常の出来事やちょっとしたこだわりを気ままに話してくれる雑談枠。リスナーとの距離感が心地よくて、ふらっと立ち寄りたくなる実家のような安心感でかわいい。',
+        wideImg: 'images/charm-talk-wide.jpg',
+      },
+      {
+        title: '④ ファンとの交流・節目を大切にする温かさ',
+        description: '記念日や企画、日々の配信の積み重ねを大事にしてくれるところも大きな魅力。さくふぁみ（ファン）と一緒に作る空気感がすごく温かい。やっぱりかわいい。',
+        wideImg: 'images/charm-special-wide.jpg',
+      },
+    ];
+
+    // =========================================================
+    // ★編集箇所：おすすめ入門コンテンツ（3本目安）
+    // =========================================================
+    function getYouTubeThumb(videoId) {
+      return `https://i.ytimg.com/vi/${encodeURIComponent(videoId)}/hqdefault.jpg`;
+    }
+
+    const PICKUP_ITEMS = [
+      {
+        title: 'オリジナル曲をチェック',
+        comment: 'まずはさくたんの世界観や歌声を一番わかりやすく感じられる1曲から！はじめてのオリ曲 Re,bloom* をどうぞ。',
+        videoId: 'aeMXTgGHJCo',
+        url: 'https://www.youtube.com/watch?v=aeMXTgGHJCo',
+      },
+      {
+        title: '歌枠おすすめ（かわいい曲中心）',
+        comment: 'さくたんの声にピッタリ合うかわいい曲がアツい！カッコいい曲もたくさんあるよ。',
+        videoId: 'HsWCHCE3njk',
+        url: 'https://www.youtube.com/watch?v=HsWCHCE3njk',
+      },
+      {
+        title: '歌枠おすすめ（老人会）',
+        comment: '人気の歌枠は月1回のペースだけど増える場合もあり。アニソンやボカロが多く老人会になりがちではあるｗ',
+        videoId: 'S7vO7QkPms0',
+        url: 'https://www.youtube.com/watch?v=S7vO7QkPms0',
+      },
+      {
+        title: 'ゲームおすすめ（アクションRPG）',
+        comment: '高難易度でも諦めずにクリアを目指す姿がカッコいい！さくたんのリアクションをたっぷり味わおう！',
+        videoId: '0aQ0Mks54qE',
+        url: 'https://www.youtube.com/watch?v=0aQ0Mks54qE',
+      },
+      {
+        title: 'ゲームおすすめ（クリア耐久）',
+        comment: '夢中になって進める姿やリアクションが楽しいゲーム枠。長時間耐久配信もたまにありますｗ',
+        videoId: 'glK4dMry9SA',
+        url: 'https://www.youtube.com/watch?v=glK4dMry9SA',
+      },
+      {
+        title: '雑談おすすめ（朝活 さくもに）',
+        comment: 'ゆるっと自然体なトークや空気感を楽しめる雑談枠。朝活は終了したけどどの時間でも楽しめるよ。',
+        videoId: '3DTeTY-hu4M',
+        url: 'https://www.youtube.com/watch?v=3DTeTY-hu4M',
+      },
+      {
+        title: '企画おすすめ（さくなだ王国 国勢調査）',
+        comment: '特別感やさくふぁみとの一体感を味わえる企画枠。記念すべきさくなだ王国の国勢調査はリスナー参加型で楽しかった！',
+        videoId: 'ejuBOl7s-uo',
+        url: 'https://www.youtube.com/watch?v=ejuBOl7s-uo',
+      },
+      {
+        title: '企画おすすめ（実食レビュー）',
+        comment: '食べるのが大好きなさくたんのかわいいもぐもぐ配信も楽しめます。飯テロ注意。いっぱい食べてねｗ',
+        videoId: 'p3z259AbclM',
+        url: 'https://www.youtube.com/watch?v=p3z259AbclM',
+      },
+      {
+        title: '初見さんおすすめ（ネタ）',
+        comment: '初見さん向けのニコニコ動画風萌え声配信（色々事情があってのネタです）。通常枠以外にもユニークな配信がいっぱいです。',
+        videoId: 'o7aKk5SOrXQ',
+        url: 'https://www.youtube.com/watch?v=o7aKk5SOrXQ',
+      },
+    ];
+
+    function renderCharmPoints() {
+      const grid = document.getElementById('charmGrid');
+      grid.innerHTML = CHARM_POINTS.map((item) => `
+        <article class="glass-card rounded-2xl p-4 sm:p-5 flex flex-col justify-between space-y-4">
+          <div class="space-y-3">
+            <div class="relative pb-2 pr-2">
+              <div class="aspect-video w-full rounded-xl overflow-hidden bg-[#f8e4ef] border border-[#cd87b9]/30">
+                <img
+                  src="${item.wideImg}"
+                  alt="${item.title}（配信画面全体）"
+                  loading="lazy"
+                  class="w-full h-full object-cover"
+                />
+              </div>
+            </div>
+
+            <h3 class="font-maru text-base sm:text-lg font-bold text-[#3d2033] leading-snug">
+              ${item.title}
+            </h3>
+
+            <p class="text-xs sm:text-sm text-[#5c324d] leading-relaxed">
+              ${item.description}
+            </p>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function renderPickupItems() {
+      const grid = document.getElementById('pickupGrid');
+      grid.innerHTML = PICKUP_ITEMS.map((item) => `
+        <a
+          href="${item.url}"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="glass-card group rounded-2xl overflow-hidden flex flex-col"
+        >
+          <div class="aspect-video w-full overflow-hidden bg-[#f8e4ef] border-b border-[#cd87b9]/25">
+            <img
+              src="${getYouTubeThumb(item.videoId)}"
+              alt="${item.title}"
+              loading="lazy"
+              class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300"
+            />
+          </div>
+          <div class="p-3.5 sm:p-4 space-y-1.5">
+            <h3 class="font-maru text-sm sm:text-base font-bold text-[#3d2033] group-hover:text-[#9e4783] transition-colors">
+              ${item.title}
+            </h3>
+            <p class="text-xs text-[#5c324d] leading-relaxed">
+              ${item.comment}
+            </p>
+          </div>
+        </a>
+      `).join('');
+    }
+
+    renderCharmPoints();
+    renderPickupItems();
+  </script>
+</body>
+</html>
