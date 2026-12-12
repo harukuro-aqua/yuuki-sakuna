@@ -327,6 +327,19 @@
       background-color: rgba(252, 232, 243, 0.92) !important;
       border-color: rgba(205, 135, 185, 0.35) !important;
     }
+    
+    html[data-theme="light"] #sitemapFloatMenu {
+      background-color: rgba(255, 250, 252, 0.96);
+      border-color: rgba(205, 135, 185, 0.42);
+    }
+
+    html[data-theme="light"] #sitemapFloatMenu a:not([aria-current="page"]) {
+      color: #4a263e;
+    }
+
+    html[data-theme="light"] #sitemapFloatMenu a:not([aria-current="page"]):hover {
+      background-color: #fdeaf3;
+    }
   </style>
 </head>
 <body class="antialiased selection:bg-[#cd87b9] selection:text-white">
@@ -334,34 +347,79 @@
 
   <div class="relative z-10 max-w-[760px] sm:max-w-[960px] mx-auto px-4 sm:px-8 py-6 sm:py-9">
 
-    <!-- 上部ナビゲーション -->
-    <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
-      <a
-        href="index.html"
-        class="inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-1.5 sm:py-2 rounded-full text-xs sm:text-sm font-medium text-[#f3d7eb] bg-white/5 hover:bg-white/15 border border-white/15 transition"
+<!-- 上部ナビゲーション（表示切り替え＋フロートメニューのみ） -->
+    <div class="flex items-center justify-end gap-2 mb-5">
+      <button
+        type="button"
+        id="themeToggleBtn"
+        class="inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-1.5 sm:py-2 rounded-full text-xs sm:text-sm font-medium text-[#f3d7eb] bg-white/5 hover:bg-white/15 border border-white/15 transition cursor-pointer"
       >
-        <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#cd87b9]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
-        </svg>
-        <span>トップに戻る</span>
-      </a>
+        <span id="themeToggleIcon">☀️</span>
+        <span id="themeToggleLabel">ライト表示</span>
+      </button>
 
-      <div class="flex items-center gap-2">
+      <div class="relative">
         <button
           type="button"
-          id="themeToggleBtn"
-          class="inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-1.5 sm:py-2 rounded-full text-xs sm:text-sm font-medium text-[#f3d7eb] bg-white/5 hover:bg-white/15 border border-white/15 transition cursor-pointer"
+          id="sitemapMenuBtn"
+          aria-expanded="false"
+          aria-controls="sitemapFloatMenu"
+          aria-label="メニューを開く"
+          class="inline-flex items-center gap-1.5 px-3.5 py-1.5 sm:py-2 rounded-full text-xs sm:text-sm font-bold text-[#f3d7eb] bg-white/10 hover:bg-white/20 border border-white/15 transition cursor-pointer"
         >
-          <span id="themeToggleIcon">☀️</span>
-          <span id="themeToggleLabel">ライト表示</span>
+          <span aria-hidden="true">☰</span>
+          <span>メニュー</span>
         </button>
 
-        <a
-          href="https://harukuro-aqua.github.io/yuuki-sakuna/sakuna-ch-analytics.html"
-          class="inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-1.5 sm:py-2 rounded-full text-xs sm:text-sm font-medium text-[#f3d7eb] bg-white/5 hover:bg-white/15 border border-white/15 transition"
+        <div
+          id="sitemapFloatMenu"
+          class="hidden absolute right-0 mt-2 w-fit min-w-[240px] rounded-2xl p-2 bg-[#261621]/95 backdrop-blur-md border border-[#cd87b9]/35 shadow-xl z-30 space-y-1 text-xs sm:text-sm"
         >
-          <span>📊 配信まとめ ↗</span>
-        </a>
+          <a
+            href="index.html"
+            class="flex items-center justify-between gap-3 px-3 py-2 rounded-xl font-medium text-[#f3d7eb] hover:bg-white/10 transition whitespace-nowrap"
+          >
+            <span>さくたん 応援・制作物まとめ🎀🐾</span>
+          </a>
+          <a
+            href="sakuna-profile.html"
+            class="flex items-center justify-between gap-3 px-3 py-2 rounded-xl font-medium text-[#f3d7eb] hover:bg-white/10 transition whitespace-nowrap"
+          >
+            <span>さくたん 紹介🎀🐾</span>
+          </a>
+          <a
+            href="sakuna-ch-database.html"
+            aria-current="page"
+            class="flex items-center justify-between gap-3 px-3 py-2 rounded-xl font-bold text-white bg-[#cd87b9] whitespace-nowrap"
+          >
+            <span>さくたん チャンネルデータベース🎀🐾</span>
+            <span class="text-[10px] shrink-0">表示中</span>
+          </a>
+          <a
+            href="yuuki-sakuna-utawaku-list.html"
+            class="flex items-center justify-between gap-3 px-3 py-2 rounded-xl font-medium text-[#f3d7eb] hover:bg-white/10 transition whitespace-nowrap"
+          >
+            <span>さくたん 歌枠リスト🎀🐾</span>
+          </a>
+          <a
+            href="sakuna-ch-analytics.html"
+            class="flex items-center justify-between gap-3 px-3 py-2 rounded-xl font-medium text-[#f3d7eb] hover:bg-white/10 transition whitespace-nowrap"
+          >
+            <span>さくたん 配信まとめ🎀🐾</span>
+          </a>
+          <a
+            href="sakuna-gourmet.html"
+            class="flex items-center justify-between gap-3 px-3 py-2 rounded-xl font-medium text-[#f3d7eb] hover:bg-white/10 transition whitespace-nowrap"
+          >
+            <span>さくたん 推し飯・グルメメモ🎀🐾</span>
+          </a>
+          <a
+            href="sakuna-special-posts.html"
+            class="flex items-center justify-between gap-3 px-3 py-2 rounded-xl font-medium text-[#f3d7eb] hover:bg-white/10 transition whitespace-nowrap"
+          >
+            <span>さくたん 特別な節目の投稿まとめ 🎀🐾</span>
+          </a>
+        </div>
       </div>
     </div>
 
@@ -1704,6 +1762,39 @@
         }
       }
     }
+
+    (function () {
+      const btn = document.getElementById('sitemapMenuBtn');
+      const menu = document.getElementById('sitemapFloatMenu');
+      if (!btn || !menu) return;
+
+      function closeMenu() {
+        menu.classList.add('hidden');
+        btn.setAttribute('aria-expanded', 'false');
+      }
+
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        const isOpen = !menu.classList.contains('hidden');
+        if (isOpen) {
+          closeMenu();
+        } else {
+          menu.classList.remove('hidden');
+          btn.setAttribute('aria-expanded', 'true');
+        }
+      });
+
+      document.addEventListener('click', (e) => {
+        if (!menu.contains(e.target) && !btn.contains(e.target)) {
+          closeMenu();
+        }
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeMenu();
+      });
+    })();
 
     initDatabasePage();
   </script>
