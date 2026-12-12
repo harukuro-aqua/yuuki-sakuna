@@ -1404,7 +1404,11 @@
       const kingdom = calcMilestoneStatus(today, KINGDOM_START_DATE);
 
       document.getElementById('currentAgeText').textContent = String(bday.age);
-      document.getElementById('birthdayProgressBar').style.width = `${bday.progressPct}%`;
+      document.getElementById('currentAgeText').textContent = String(bday.age);
+      const progressBarEl = document.getElementById('birthdayProgressBar');
+      if (progressBarEl) {
+        progressBarEl.style.width = `${bday.progressPct}%`;
+      }
 
       const pawBadge = document.getElementById('catPawBadge');
       if (pawBadge) {
