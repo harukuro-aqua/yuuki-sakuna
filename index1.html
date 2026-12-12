@@ -426,7 +426,7 @@
 
       <div class="space-y-2 sm:space-y-2.5">
         <!-- 1枚目：右上に誕生日 12/2・カウントダウン -->
-        <div id="ageHeroBox" class="glass-card rounded-2xl sm:rounded-3xl px-3.5 py-2 sm:px-5 sm:py-3 h-[60px] sm:h-[92px] border border-[#f3d7eb]/25 flex flex-col justify-between">
+        <div id="ageHeroBox" class="glass-card rounded-2xl sm:rounded-3xl px-3.5 py-2 sm:px-5 sm:py-3 min-h-[64px] sm:h-[92px] border border-[#f3d7eb]/25 flex flex-col justify-between gap-1 sm:gap-0">
           <div class="flex items-center justify-between gap-2 leading-none">
             <span class="text-[10px] sm:text-lg font-semibold text-[#f3d7eb]/90 leading-none">
               現在の年齢
@@ -450,17 +450,17 @@
             </div>
 
             <div class="flex-1 min-w-0 flex flex-col items-end justify-center text-right">
-              <p id="nextBirthdayCountdown" class="font-maru text-[9px] sm:text-lg text-[#f3d7eb]/90 leading-none">
+              <p id="nextBirthdayCountdown" class="font-maru text-[9.5px] sm:text-lg text-[#f3d7eb]/90 leading-tight">
                 次の誕生日まで <span class="whitespace-nowrap">あと <span id="nextBirthdayDaysNum" class="text-base sm:text-2xl font-extrabold text-white mx-0.5 tabular-nums" style="font-family: 'M PLUS Rounded 1c', 'Zen Maru Gothic', sans-serif;">354</span> 日</span>
               </p>
-              <p id="shortCountdownText" class="hidden font-maru text-[9px] sm:text-base font-bold text-[#ffd1ea] mt-0.5 tabular-nums"></p>
-              <p id="stageSubMessage" class="text-[9px] sm:text-sm text-[#f3d7eb]/75 mt-0.5 empty:hidden"></p>
+              <p id="shortCountdownText" class="hidden font-maru text-[9.5px] sm:text-base font-bold text-[#ffd1ea] mt-0.5 tabular-nums"></p>
+              <p id="stageSubMessage" class="text-[9.5px] sm:text-sm text-[#f3d7eb]/75 mt-0.5 empty:hidden"></p>
             </div>
           </div>
         </div>
 
         <!-- 2枚目：活動ステータス -->
-        <div class="glass-card rounded-2xl sm:rounded-3xl px-3.5 py-2 sm:px-5 sm:py-3 h-[60px] sm:h-[92px] border border-[#f3d7eb]/25 flex flex-col justify-between">
+        <div class="glass-card rounded-2xl sm:rounded-3xl px-3.5 py-2 sm:px-5 sm:py-3 min-h-[64px] sm:h-[92px] border border-[#f3d7eb]/25 flex flex-col justify-between gap-1 sm:gap-0">
           <div class="flex items-center justify-between gap-2 leading-none">
             <span class="text-[10px] sm:text-lg font-semibold text-[#f3d7eb]/90 leading-none">活動ステータス</span>
             <span class="text-[10px] sm:text-lg text-[#f3d7eb]/75 leading-none">デビュー日：2024/10/27</span>
@@ -477,10 +477,10 @@
             </div>
 
             <div class="text-right shrink-0 flex flex-col justify-center">
-              <p id="activityNextText" class="font-maru text-[9px] sm:text-base text-[#f3d7eb]/85 leading-none">
+              <p id="activityNextText" class="font-maru text-[9.5px] sm:text-base text-[#f3d7eb]/85 leading-tight">
                 次の周年まで <span class="whitespace-nowrap">あと <span id="activityNextNum" class="text-xs sm:text-xl font-extrabold text-white tabular-nums" style="font-family: 'M PLUS Rounded 1c', 'Zen Maru Gothic', sans-serif;">318</span> 日</span>
               </p>
-              <p id="activityMilestoneText" class="font-maru text-[9px] sm:text-base text-[#f3d7eb]/75 leading-none mt-0.5 sm:mt-1">
+              <p id="activityMilestoneText" class="font-maru text-[9.5px] sm:text-base text-[#f3d7eb]/75 leading-tight mt-0.5 sm:mt-1">
                 通算 <span id="activityTargetNum" class="text-xs sm:text-xl font-extrabold text-[#f3d7eb] tabular-nums" style="font-family: 'M PLUS Rounded 1c', 'Zen Maru Gothic', sans-serif;">1000</span> 日まで <span class="whitespace-nowrap">あと <span id="activityMilestoneDays" class="text-xs sm:text-xl font-extrabold text-white tabular-nums" style="font-family: 'M PLUS Rounded 1c', 'Zen Maru Gothic', sans-serif;">222</span> 日</span>
               </p>
             </div>
@@ -488,7 +488,7 @@
         </div>
 
         <!-- 3枚目：さくなだ王国 -->
-        <div class="glass-card rounded-2xl sm:rounded-3xl px-3.5 py-2 sm:px-5 sm:py-3 h-[60px] sm:h-[92px] border border-[#f3d7eb]/25 flex flex-col justify-between">
+        <div class="glass-card rounded-2xl sm:rounded-3xl px-3.5 py-2 sm:px-5 sm:py-3 min-h-[64px] sm:h-[92px] border border-[#f3d7eb]/25 flex flex-col justify-between gap-1 sm:gap-0">
           <div class="flex items-center justify-between gap-2 leading-none">
             <span class="text-[10px] sm:text-lg font-semibold text-[#f3d7eb]/90 leading-none">さくなだ王国</span>
             <span class="text-[10px] sm:text-lg text-[#f3d7eb]/75 leading-none">建国記念日：2026/9/26</span>
@@ -505,10 +505,10 @@
             </div>
 
             <div class="text-right shrink-0 flex flex-col justify-center">
-              <p id="kingdomNextText" class="font-maru text-[9px] sm:text-base text-[#f3d7eb]/85 leading-none">
+              <p id="kingdomNextText" class="font-maru text-[9.5px] sm:text-base text-[#f3d7eb]/85 leading-tight">
                 次の記念日まで <span class="whitespace-nowrap">あと <span id="kingdomNextNum" class="text-xs sm:text-xl font-extrabold text-white tabular-nums" style="font-family: 'M PLUS Rounded 1c', 'Zen Maru Gothic', sans-serif;">287</span> 日</span>
               </p>
-              <p id="kingdomMilestoneText" class="font-maru text-[9px] sm:text-base text-[#f3d7eb]/75 leading-none mt-0.5 sm:mt-1">
+              <p id="kingdomMilestoneText" class="font-maru text-[9.5px] sm:text-base text-[#f3d7eb]/75 leading-tight mt-0.5 sm:mt-1">
                 通算 <span id="kingdomTargetNum" class="text-xs sm:text-xl font-extrabold text-[#f3d7eb] tabular-nums" style="font-family: 'M PLUS Rounded 1c', 'Zen Maru Gothic', sans-serif;">100</span> 日まで <span class="whitespace-nowrap">あと <span id="kingdomMilestoneDays" class="text-xs sm:text-xl font-extrabold text-white tabular-nums" style="font-family: 'M PLUS Rounded 1c', 'Zen Maru Gothic', sans-serif;">21</span> 日</span>
               </p>
             </div>
