@@ -50,6 +50,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@700;800&display=swap" rel="stylesheet" />
 
   <script>
     tailwind.config = {
@@ -448,120 +449,103 @@
     <!-- =========================================================
          さくたんカウンター（現在地＆次の節目 ステータスボード）
          ========================================================= -->
-    <section data-section="status" class="mb-6">
-      <div class="flex items-center justify-between mb-3 px-1">
+    <section data-section="status" class="mb-5 sm:mb-6">
+      <div class="flex items-center justify-between mb-2 sm:mb-3 px-1">
         <div class="flex items-center gap-2">
-          <span class="w-1.5 h-5 rounded-full bg-gradient-to-b from-[#f3d7eb] to-[#cd87b9]"></span>
-          <h2 class="font-maru text-lg sm:text-xl font-bold text-white">
+          <span class="w-1.5 h-4 sm:h-5 rounded-full bg-gradient-to-b from-[#f3d7eb] to-[#cd87b9]"></span>
+          <h2 class="font-maru text-base sm:text-xl font-bold text-white">
             さくたんカウンター
           </h2>
         </div>
-        <span class="text-xs text-[#f3d7eb]/60">Sakutan Counter</span>
+        <span class="text-[11px] sm:text-xs text-[#f3d7eb]/60">Sakutan Counter</span>
       </div>
 
-      <div class="glass-card rounded-3xl p-4 sm:p-6 border border-[#f3d7eb]/25">
-        <!-- メイン：現在年齢＋猫仕様の誕生日ゲージ -->
-        <div id="ageHeroBox" class="rounded-2xl p-4 sm:p-5 bg-gradient-to-r from-[#4a2940]/80 via-[#381e30]/80 to-[#2a1724]/80 border border-[#cd87b9]/30 mb-4">
-          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-3">
-            <div>
-              <span class="inline-block text-xs font-semibold text-[#f3d7eb]/80 mb-1">
-                現在の年齢
-              </span>
-              <div class="flex items-baseline gap-2">
-                <span id="currentAgeText" class="font-maru text-4xl sm:text-5xl font-bold text-white tracking-tight">
-                  10003
-                </span>
-                <span class="font-maru text-lg sm:text-xl font-bold text-[#f3d7eb]">
-                  歳
-                </span>
-                <span id="stageBadge" class="hidden ml-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-[#cd87b9]/25 text-[#f3d7eb] border border-[#cd87b9]/40"></span>
-              </div>
-            </div>
-
-            <div class="sm:text-right">
-              <p id="nextBirthdayCountdown" class="font-maru text-sm sm:text-base text-[#f3d7eb]/90">
-                12/2の誕生日まで あと <span id="nextBirthdayDaysNum" class="text-xl sm:text-2xl font-bold text-white mx-0.5">--</span> 日
-              </p>
-              <p id="shortCountdownText" class="hidden font-maru text-xs sm:text-sm font-bold text-[#ffd1ea] mt-0.5 tabular-nums"></p>
-              <p id="stageSubMessage" class="text-xs text-[#f3d7eb]/75 mt-0.5"></p>
-            </div>
+      <div class="space-y-2 sm:space-y-2.5">
+        <!-- 1枚目：右上に誕生日 12/2・カウントダウン -->
+        <div id="ageHeroBox" class="glass-card rounded-2xl sm:rounded-3xl px-3.5 py-2 sm:px-5 sm:py-3 min-h-[64px] sm:h-[92px] border border-[#f3d7eb]/25 flex flex-col justify-between gap-1 sm:gap-0">
+          <div class="flex items-center justify-between gap-2 leading-none">
+            <span class="text-[10px] sm:text-lg font-semibold text-[#f3d7eb]/90 leading-none">
+              現在の年齢
+            </span>
+            <span class="text-[10px] sm:text-lg text-[#f3d7eb]/75 leading-none shrink-0">
+              誕生日：12/2
+            </span>
           </div>
 
-          <!-- 猫仕様ゲージ：細いゲージ（h-2.5）の中心を4本指ピンク肉球バッジが進む＋下に余白 -->
-          <div class="pt-3 pb-5 mt-1">
-            <div class="relative w-full h-2.5 rounded-full bg-black/45 border border-white/15 overflow-visible">
-              <div
-                id="birthdayProgressBar"
-                class="h-full rounded-full bg-gradient-to-r from-[#cd87b9] via-[#e69bc8] to-[#f7c8e6] transition-all duration-500"
-                style="width: 0%;"
-              ></div>
-
-              <div
-                id="catPawBadge"
-                class="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-8 h-8 rounded-full bg-[#fff9fc] text-[#df75b6] border-2 border-[#f3d7eb] shadow-md flex items-center justify-center transition-all duration-500 pointer-events-none"
-                style="left: 18px;"
-                aria-hidden="true"
-              >
-                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
-                  <ellipse cx="4.8" cy="10.2" rx="1.8" ry="2.4" transform="rotate(-22 4.8 10.2)" />
-                  <ellipse cx="9.2" cy="7.2" rx="1.9" ry="2.6" transform="rotate(-8 9.2 7.2)" />
-                  <ellipse cx="14.8" cy="7.2" rx="1.9" ry="2.6" transform="rotate(8 14.8 7.2)" />
-                  <ellipse cx="19.2" cy="10.2" rx="1.8" ry="2.4" transform="rotate(22 19.2 10.2)" />
-                  <path d="M12 11.4c-3.5 0-6.1 2.2-6.1 4.9 0 1.6 1.2 2.7 2.8 2.7 1.3 0 2.2-.5 3.3-.5s2 .5 3.3.5c1.6 0 2.8-1.1 2.8-2.7 0-2.7-2.6-4.9-6.1-4.9z" />
-                </svg>
+          <div class="flex-1 w-full flex items-center justify-between gap-3 sm:gap-6">
+            <div class="min-w-0 shrink-0 pl-1 sm:pl-4 flex items-center">
+              <div class="flex items-baseline gap-1 sm:gap-1.5 flex-wrap leading-none">
+                <span id="currentAgeText" class="text-2xl sm:text-4xl font-extrabold text-white tracking-wide leading-none tabular-nums" style="font-family: 'M PLUS Rounded 1c', 'Zen Maru Gothic', sans-serif;">
+                  10003
+                </span>
+                <span class="font-maru text-[11px] sm:text-xl font-bold text-[#f3d7eb] leading-none">
+                  歳
+                </span>
+                <span id="stageBadge" class="hidden ml-1 px-2 py-0.5 rounded-full text-[10px] sm:text-xs font-medium bg-[#cd87b9]/25 text-[#f3d7eb] border border-[#cd87b9]/40"></span>
               </div>
+            </div>
+
+            <div class="flex-1 min-w-0 flex flex-col items-end justify-center text-right">
+              <p id="nextBirthdayCountdown" class="font-maru text-[9.5px] sm:text-lg text-[#f3d7eb]/90 leading-tight">
+                次の誕生日まで <span class="whitespace-nowrap">あと <span id="nextBirthdayDaysNum" class="text-base sm:text-2xl font-extrabold text-white mx-0.5 tabular-nums" style="font-family: 'M PLUS Rounded 1c', 'Zen Maru Gothic', sans-serif;">354</span> 日</span>
+              </p>
+              <p id="shortCountdownText" class="hidden font-maru text-[9.5px] sm:text-base font-bold text-[#ffd1ea] mt-0.5 tabular-nums"></p>
+              <p id="stageSubMessage" class="text-[9.5px] sm:text-sm text-[#f3d7eb]/75 mt-0.5 empty:hidden"></p>
             </div>
           </div>
         </div>
 
-        <!-- サブ：左＝活動ステータス / 右＝さくなだ王国 -->
-        <div class="grid grid-cols-2 gap-2.5 sm:gap-3.5">
-          <!-- 左：活動ステータス -->
-          <div class="rounded-2xl p-3 sm:p-4 bg-white/[0.04] border border-white/10 min-w-0">
-            <div class="flex flex-wrap items-center justify-between gap-1 mb-1.5">
-              <span class="text-xs font-semibold text-[#f3d7eb]/80">活動ステータス</span>
-              <span class="text-[11px] text-[#f3d7eb]/60">開始 2024/10/27</span>
+        <!-- 2枚目：活動ステータス -->
+        <div class="glass-card rounded-2xl sm:rounded-3xl px-3.5 py-2 sm:px-5 sm:py-3 min-h-[64px] sm:h-[92px] border border-[#f3d7eb]/25 flex flex-col justify-between gap-1 sm:gap-0">
+          <div class="flex items-center justify-between gap-2 leading-none">
+            <span class="text-[10px] sm:text-lg font-semibold text-[#f3d7eb]/90 leading-none">活動ステータス</span>
+            <span class="text-[10px] sm:text-lg text-[#f3d7eb]/75 leading-none">デビュー日：2024/10/27</span>
+          </div>
+
+          <div class="flex-1 w-full flex items-center justify-between gap-2 sm:gap-3">
+            <div class="min-w-0 flex items-center pl-1 sm:pl-4">
+              <p class="font-maru text-xl sm:text-3xl font-bold text-white tracking-tight leading-none">
+                <span id="activityYearText" class="text-2xl sm:text-4xl font-extrabold text-white tracking-wide leading-none tabular-nums" style="font-family: 'M PLUS Rounded 1c', 'Zen Maru Gothic', sans-serif;">3</span><span class="font-maru text-[11px] sm:text-xl font-bold text-[#f3d7eb] leading-none"> 年目</span>
+                <span class="text-[#f3d7eb]/75 font-bold mx-0.5">[</span>
+                <span id="activityDaysNum" class="text-2xl sm:text-4xl font-extrabold text-white tracking-wide leading-none tabular-nums" style="font-family: 'M PLUS Rounded 1c', 'Zen Maru Gothic', sans-serif;">778</span><span class="font-maru text-[11px] sm:text-xl font-bold text-[#f3d7eb] leading-none"> 日</span>
+                <span class="text-[#f3d7eb]/75 font-bold ml-0.5">]</span>
+              </p>
             </div>
-            <div class="flex flex-wrap items-baseline justify-between gap-1.5">
-              <p id="activityYearText" class="font-maru text-lg sm:text-xl font-bold text-white">
-                活動 3年目
+
+            <div class="text-right shrink-0 flex flex-col justify-center">
+              <p id="activityNextText" class="font-maru text-[9.5px] sm:text-base text-[#f3d7eb]/85 leading-tight">
+                次の周年まで <span class="whitespace-nowrap">あと <span id="activityNextNum" class="text-xs sm:text-xl font-extrabold text-white tabular-nums" style="font-family: 'M PLUS Rounded 1c', 'Zen Maru Gothic', sans-serif;">318</span> 日</span>
               </p>
-              <p id="activityDaysText" class="text-xs text-[#f3d7eb]/85">
-                <span class="px-1.5 py-0.5 rounded bg-white/10 text-[11px] text-[#f3d7eb]">通算</span>
-                <span id="activityDaysNum" class="text-base sm:text-lg font-extrabold text-white ml-0.5">772</span> 日目
-              </p>
-            </div>
-            <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 sm:gap-2 mt-1.5">
-              <p id="activityNextText" class="text-[11px] sm:text-xs text-[#f3d7eb]/70">
-                10/27の周年まで <span class="whitespace-nowrap">あと <span id="activityNextNum" class="font-bold text-white">324</span> 日</span>
-              </p>
-              <p id="activityMilestoneText" class="text-[11px] sm:text-xs text-[#f3d7eb]/65 sm:text-right sm:shrink-0">
-                <span id="activityTargetNum" class="font-semibold text-[#f3d7eb]">1000</span> 日まで <span class="whitespace-nowrap">あと <span id="activityMilestoneDays" class="font-bold text-white">228</span> 日</span>
+              <p id="activityMilestoneText" class="font-maru text-[9.5px] sm:text-base text-[#f3d7eb]/75 leading-tight mt-0.5 sm:mt-1">
+                通算 <span id="activityTargetNum" class="text-xs sm:text-xl font-extrabold text-[#f3d7eb] tabular-nums" style="font-family: 'M PLUS Rounded 1c', 'Zen Maru Gothic', sans-serif;">1000</span> 日まで <span class="whitespace-nowrap">あと <span id="activityMilestoneDays" class="text-xs sm:text-xl font-extrabold text-white tabular-nums" style="font-family: 'M PLUS Rounded 1c', 'Zen Maru Gothic', sans-serif;">222</span> 日</span>
               </p>
             </div>
           </div>
+        </div>
 
-          <!-- 右：さくなだ王国 -->
-          <div class="rounded-2xl p-3 sm:p-4 bg-white/[0.04] border border-white/10 min-w-0">
-            <div class="flex flex-wrap items-center justify-between gap-1 mb-1.5">
-              <span class="text-xs font-semibold text-[#f3d7eb]/80">さくなだ王国</span>
-              <span class="text-[11px] text-[#f3d7eb]/60">建国 2026/9/26</span>
+        <!-- 3枚目：さくなだ王国 -->
+        <div class="glass-card rounded-2xl sm:rounded-3xl px-3.5 py-2 sm:px-5 sm:py-3 min-h-[64px] sm:h-[92px] border border-[#f3d7eb]/25 flex flex-col justify-between gap-1 sm:gap-0">
+          <div class="flex items-center justify-between gap-2 leading-none">
+            <span class="text-[10px] sm:text-lg font-semibold text-[#f3d7eb]/90 leading-none">さくなだ王国</span>
+            <span class="text-[10px] sm:text-lg text-[#f3d7eb]/75 leading-none">建国記念日：2026/9/26</span>
+          </div>
+
+          <div class="flex-1 w-full flex items-center justify-between gap-2 sm:gap-3">
+            <div class="min-w-0 flex items-center pl-1 sm:pl-4">
+              <p class="font-maru text-xl sm:text-3xl font-bold text-white tracking-tight leading-none">
+                <span id="kingdomYearText" class="text-2xl sm:text-4xl font-extrabold text-white tracking-wide leading-none tabular-nums" style="font-family: 'M PLUS Rounded 1c', 'Zen Maru Gothic', sans-serif;">1</span><span class="font-maru text-[11px] sm:text-lg font-bold text-[#f3d7eb] leading-none"> 年目</span>
+                <span class="text-[#f3d7eb]/75 font-bold mx-0.5">[</span>
+                <span id="kingdomDaysNum" class="text-2xl sm:text-4xl font-extrabold text-white tracking-wide leading-none tabular-nums" style="font-family: 'M PLUS Rounded 1c', 'Zen Maru Gothic', sans-serif;">79</span><span class="font-maru text-[11px] sm:text-lg font-bold text-[#f3d7eb] leading-none"> 日</span>
+                <span class="text-[#f3d7eb]/75 font-bold ml-0.5">]</span>
+              </p>
             </div>
-            <div class="flex flex-wrap items-baseline justify-between gap-1.5">
-              <p id="kingdomYearText" class="font-maru text-lg sm:text-xl font-bold text-white">
-                建国 1年目
+
+            <div class="text-right shrink-0 flex flex-col justify-center">
+              <p id="kingdomNextText" class="font-maru text-[9.5px] sm:text-base text-[#f3d7eb]/85 leading-tight">
+                次の記念日まで <span class="whitespace-nowrap">あと <span id="kingdomNextNum" class="text-xs sm:text-xl font-extrabold text-white tabular-nums" style="font-family: 'M PLUS Rounded 1c', 'Zen Maru Gothic', sans-serif;">287</span> 日</span>
               </p>
-              <p id="kingdomDaysText" class="text-xs text-[#f3d7eb]/85">
-                <span class="px-1.5 py-0.5 rounded bg-white/10 text-[11px] text-[#f3d7eb]">通算</span>
-                <span id="kingdomDaysNum" class="text-base sm:text-lg font-extrabold text-white ml-0.5">73</span> 日目
-              </p>
-            </div>
-            <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 sm:gap-2 mt-1.5">
-              <p id="kingdomNextText" class="text-[11px] sm:text-xs text-[#f3d7eb]/70">
-                9/26の建国記念日まで <span class="whitespace-nowrap">あと <span id="kingdomNextNum" class="font-bold text-white">293</span> 日</span>
-              </p>
-              <p id="kingdomMilestoneText" class="text-[11px] sm:text-xs text-[#f3d7eb]/65 sm:text-right sm:shrink-0">
-                <span id="kingdomTargetNum" class="font-semibold text-[#f3d7eb]">100</span> 日まで <span class="whitespace-nowrap">あと <span id="kingdomMilestoneDays" class="font-bold text-white">27</span> 日</span>
+              <p id="kingdomMilestoneText" class="font-maru text-[9.5px] sm:text-base text-[#f3d7eb]/75 leading-tight mt-0.5 sm:mt-1">
+                通算 <span id="kingdomTargetNum" class="text-xs sm:text-xl font-extrabold text-[#f3d7eb] tabular-nums" style="font-family: 'M PLUS Rounded 1c', 'Zen Maru Gothic', sans-serif;">100</span> 日まで <span class="whitespace-nowrap">あと <span id="kingdomMilestoneDays" class="text-xs sm:text-xl font-extrabold text-white tabular-nums" style="font-family: 'M PLUS Rounded 1c', 'Zen Maru Gothic', sans-serif;">21</span> 日</span>
               </p>
             </div>
           </div>
@@ -1420,14 +1404,24 @@
       const kingdom = calcMilestoneStatus(today, KINGDOM_START_DATE);
 
       document.getElementById('currentAgeText').textContent = String(bday.age);
-      document.getElementById('birthdayProgressBar').style.width = `${bday.progressPct}%`;
+      document.getElementById('currentAgeText').textContent = String(bday.age);
+      const progressBarEl = document.getElementById('birthdayProgressBar');
+      if (progressBarEl) {
+        progressBarEl.style.width = `${bday.progressPct}%`;
+      }
 
       const pawBadge = document.getElementById('catPawBadge');
       if (pawBadge) {
         if (bday.isToday || bday.progressPct >= 100) {
           pawBadge.style.left = '100%';
         } else {
-          pawBadge.style.left = `clamp(16px, ${bday.progressPct}%, calc(100% - 16px))`;
+          const pawSteps12 = [
+            '6%', '18%', '26%', '34%',
+            '42%', '50%', '58%', '66%',
+            '74%', '82%', '90%', '98%'
+          ];
+          const stepIndex = Math.min(11, Math.max(0, Math.floor((bday.progressPct / 100) * 12)));
+          pawBadge.style.left = pawSteps12[stepIndex];
         }
       }
 
@@ -1464,7 +1458,7 @@
         stageSubEl.textContent = '';
       }
 
-      document.getElementById('activityYearText').textContent = `活動 ${activity.currentYearNumber}年目`;
+      document.getElementById('activityYearText').textContent = `${activity.currentYearNumber}`;
       const actDaysNumEl = document.getElementById('activityDaysNum');
       const actNextNumEl = document.getElementById('activityNextNum');
       if (actDaysNumEl) actDaysNumEl.textContent = String(activity.elapsedDays);
@@ -1472,7 +1466,7 @@
         actNextNumEl.textContent = activity.isAnnivToday ? '0' : String(activity.daysUntilAnniv);
       }
 
-      document.getElementById('kingdomYearText').textContent = `建国 ${kingdom.currentYearNumber}年目`;
+      document.getElementById('kingdomYearText').textContent = `${kingdom.currentYearNumber}`;
       const kingDaysNumEl = document.getElementById('kingdomDaysNum');
       const kingNextNumEl = document.getElementById('kingdomNextNum');
       if (kingDaysNumEl) kingDaysNumEl.textContent = String(kingdom.elapsedDays);
