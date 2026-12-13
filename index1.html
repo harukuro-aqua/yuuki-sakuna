@@ -366,6 +366,20 @@
       background-color: #fff2f8 !important;
       box-shadow: 0 6px 18px -6px rgba(178, 92, 148, 0.35), 0 0 0 2px rgba(255, 255, 255, 0.85) !important;
     }
+
+    /* 透過PNGアイコンの背景（ダーク表示：スポットライト感をなくしてヘッダーに馴染ませる） */
+    .header-avatar-icon {
+      background: linear-gradient(145deg, rgba(205, 135, 185, 0.12) 0%, rgba(25, 15, 22, 0.35) 100%);
+      border: 1px solid rgba(243, 215, 235, 0.22);
+      box-shadow: 0 6px 16px -6px rgba(0, 0, 0, 0.4);
+    }
+
+    /* 透過PNGアイコンの背景（ライト表示：半透明ガラス風でヘッダーに馴染ませる） */
+    html[data-theme="light"] .header-avatar-icon {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.65) 0%, rgba(252, 225, 238, 0.45) 100%) !important;
+      border: 1px solid rgba(205, 135, 185, 0.4) !important;
+      box-shadow: 0 4px 12px -4px rgba(178, 92, 148, 0.2) !important;
+    }
   </style>
 </head>
 <body class="antialiased selection:bg-[#cd87b9] selection:text-white">
@@ -462,20 +476,20 @@
         <!-- 上段：バッジ＆タイトル ＋ 右上アイコン -->
         <div class="flex items-start justify-between gap-3 sm:gap-5">
           <div class="min-w-0 flex-1">
-            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs sm:text-sm font-medium tracking-wider uppercase bg-[#cd87b9]/25 text-[#f3d7eb] border border-[#cd87b9]/40 mb-2">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs sm:text-sm font-medium tracking-wider bg-[#cd87b9]/25 text-[#f3d7eb] border border-[#cd87b9]/40 mb-2">
               <span>🎀🐾</span>
-              <span>さくたん応援サイト</span>
+              <span>非公式ファンサイト</span>
             </span>
 
-            <h1 class="font-maru text-[21px] sm:text-4xl font-bold text-white leading-snug drop-shadow">
-              さくたん<br class="sm:hidden" /> 応援・制作物まとめ <span class="whitespace-nowrap">🎀🐾</span>
+            <h1 class="font-maru text-[23px] sm:text-4xl font-bold text-white leading-snug drop-shadow">
+              さくたん 応援サイト <span class="whitespace-nowrap">🎀🐾</span>
             </h1>
           </div>
 
           <img
-            src="images/profile-stream-wide.jpg"
-            alt="結城さくな プロフィールアイコン"
-            class="header-avatar-icon w-20 h-20 sm:w-24 sm:h-24 rounded-2xl object-cover shrink-0 border-2 border-[#f3d7eb]/45 bg-[#261722] shadow-lg"
+            src="images/sakuna-icon.png"
+            alt="さくたんアイコン"
+            class="header-avatar-icon w-20 h-20 sm:w-24 sm:h-24 rounded-2xl object-cover shrink-0"
           />
         </div>
 
