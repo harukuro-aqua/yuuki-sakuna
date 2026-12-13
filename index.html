@@ -147,7 +147,7 @@
       scrollbar-width: none;
     }
 
-    /* 誕生日カウントダウン終盤のやわらかい光彩演出 */
+    /* 誕生日・記念日カウントダウン終盤のやわらかい光彩演出 */
     @keyframes softPulse {
       0%, 100% { box-shadow: 0 0 0 0 rgba(205, 135, 185, 0.25); }
       50% { box-shadow: 0 0 24px 2px rgba(205, 135, 185, 0.38); }
@@ -427,7 +427,7 @@
           </h1>
 
           <p class="text-xs sm:text-base text-[#f3d7eb]/90 leading-relaxed">
-            さくたんへの感謝と応援の気持ちを込めて制作したものをまとめています。（個人勢VTuber・結城さくなさんの非公式ファンサイトです）
+            さくたんへの感謝と応援の気持ちを込めて制作したものをまとめています。<br class="hidden sm:inline">（個人勢VTuber・結城さくなさんの非公式ファンサイトです）
           </p>
         </div>
 
@@ -478,7 +478,7 @@
                 <span class="font-maru text-[11px] sm:text-xl font-bold text-[#f3d7eb] leading-none">
                   歳
                 </span>
-                <span id="stageBadge" class="hidden ml-1 px-2 py-0.5 rounded-full text-[10px] sm:text-xs font-medium bg-[#cd87b9]/25 text-[#f3d7eb] border border-[#cd87b9]/40"></span>
+                <span id="stageBadge" class="hidden ml-1 px-1 py-0.5 rounded-full text-[12px] sm:text-2xl font-medium bg-[#cd87b9]/25 text-[#ffd700] border border-[#cd87b9]/40"></span>
               </div>
             </div>
 
@@ -487,13 +487,13 @@
                 次の誕生日まで <span class="whitespace-nowrap">あと <span id="nextBirthdayDaysNum" class="text-base sm:text-2xl font-extrabold text-white mx-0.5 tabular-nums" style="font-family: 'M PLUS Rounded 1c', 'Zen Maru Gothic', sans-serif;">354</span> 日</span>
               </p>
               <p id="shortCountdownText" class="hidden font-maru text-[9.5px] sm:text-base font-bold text-[#ffd1ea] mt-0.5 tabular-nums"></p>
-              <p id="stageSubMessage" class="text-[9.5px] sm:text-sm text-[#f3d7eb]/75 mt-0.5 empty:hidden"></p>
+              <p id="stageSubMessage" class="text-[9.5px] sm:text-lg font-bold text-[#ffd700] mt-0.5 empty:hidden"></p>
             </div>
           </div>
         </div>
 
         <!-- 2枚目：活動ステータス -->
-        <div class="glass-card rounded-2xl sm:rounded-3xl px-3.5 py-2 sm:px-5 sm:py-3 min-h-[64px] sm:min-h-[92px] border border-[#f3d7eb]/25 flex flex-col justify-between gap-1 sm:gap-0">
+        <div id="activityHeroBox" class="glass-card rounded-2xl sm:rounded-3xl px-3.5 py-2 sm:px-5 sm:py-3 min-h-[64px] sm:min-h-[92px] border border-[#f3d7eb]/25 flex flex-col justify-between gap-1 sm:gap-0">
           <div class="flex items-center justify-between gap-2 leading-none">
             <span class="text-[10px] sm:text-lg font-semibold text-[#f3d7eb]/90 leading-none">活動ステータス</span>
             <span class="text-[10px] sm:text-lg text-[#f3d7eb]/75 leading-none">【デビュー日】 2024/10/27</span>
@@ -503,9 +503,9 @@
             <div class="min-w-0 flex items-center pl-1 sm:pl-4">
               <p class="font-maru text-xl sm:text-3xl font-bold text-white tracking-tight leading-none">
                 <span id="activityYearText" class="text-2xl sm:text-4xl font-extrabold text-white tracking-wide leading-none tabular-nums" style="font-family: 'M PLUS Rounded 1c', 'Zen Maru Gothic', sans-serif;">3</span><span class="font-maru text-[11px] sm:text-xl font-bold text-[#f3d7eb] leading-none"> 年目</span>
-                <span class="text-[#f3d7eb]/75 font-bold mx-0.5">[</span>
-                <span id="activityDaysNum" class="text-2xl sm:text-4xl font-extrabold text-white tracking-wide leading-none tabular-nums" style="font-family: 'M PLUS Rounded 1c', 'Zen Maru Gothic', sans-serif;">778</span><span class="font-maru text-[11px] sm:text-xl font-bold text-[#f3d7eb] leading-none"> 日</span>
-                <span class="text-[#f3d7eb]/75 font-bold ml-0.5">]</span>
+                <span class="text-[#f3d7eb]/75 mx-1">|</span>
+                <span id="activityDaysNum" class="text-2xl sm:text-4xl font-extrabold text-white tracking-wide leading-none tabular-nums" style="font-family: 'M PLUS Rounded 1c', 'Zen Maru Gothic', sans-serif;">778</span><span class="font-maru text-[11px] sm:text-xl font-bold text-[#f3d7eb] leading-none"> 日目</span>
+                <span id="activityStageBadge" class="hidden ml-1 px-1 py-0.5 rounded-full text-[12px] sm:text-2xl font-medium bg-[#cd87b9]/25 text-[#ffd700] border border-[#cd87b9]/40"></span>
               </p>
             </div>
 
@@ -516,12 +516,13 @@
               <p id="activityMilestoneText" class="font-maru text-[9.5px] sm:text-base text-[#f3d7eb]/75 leading-tight mt-0.5 sm:mt-1">
                 通算 <span id="activityTargetNum" class="text-xs sm:text-xl font-extrabold text-[#f3d7eb] tabular-nums" style="font-family: 'M PLUS Rounded 1c', 'Zen Maru Gothic', sans-serif;">1000</span> 日まで <span class="whitespace-nowrap">あと <span id="activityMilestoneDays" class="text-xs sm:text-xl font-extrabold text-white tabular-nums" style="font-family: 'M PLUS Rounded 1c', 'Zen Maru Gothic', sans-serif;">222</span> 日</span>
               </p>
+              <p id="activitySubMessage" class="text-[9.5px] sm:text-base font-bold text-[#ffd700] mt-0.5 empty:hidden"></p>
             </div>
           </div>
         </div>
 
         <!-- 3枚目：さくなだ王国 -->
-        <div class="glass-card rounded-2xl sm:rounded-3xl px-3.5 py-2 sm:px-5 sm:py-3 min-h-[64px] sm:min-h-[92px] border border-[#f3d7eb]/25 flex flex-col justify-between gap-1 sm:gap-0">
+        <div id="kingdomHeroBox" class="glass-card rounded-2xl sm:rounded-3xl px-3.5 py-2 sm:px-5 sm:py-3 min-h-[64px] sm:min-h-[92px] border border-[#f3d7eb]/25 flex flex-col justify-between gap-1 sm:gap-0">
           <div class="flex items-center justify-between gap-2 leading-none">
             <span class="text-[10px] sm:text-lg font-semibold text-[#f3d7eb]/90 leading-none">さくなだ王国</span>
             <span class="text-[10px] sm:text-lg text-[#f3d7eb]/75 leading-none">【建国記念日】 2026/9/26</span>
@@ -531,9 +532,9 @@
             <div class="min-w-0 flex items-center pl-1 sm:pl-4">
               <p class="font-maru text-xl sm:text-3xl font-bold text-white tracking-tight leading-none">
                 <span id="kingdomYearText" class="text-2xl sm:text-4xl font-extrabold text-white tracking-wide leading-none tabular-nums" style="font-family: 'M PLUS Rounded 1c', 'Zen Maru Gothic', sans-serif;">1</span><span class="font-maru text-[11px] sm:text-lg font-bold text-[#f3d7eb] leading-none"> 年目</span>
-                <span class="text-[#f3d7eb]/75 font-bold mx-0.5">[</span>
-                <span id="kingdomDaysNum" class="text-2xl sm:text-4xl font-extrabold text-white tracking-wide leading-none tabular-nums" style="font-family: 'M PLUS Rounded 1c', 'Zen Maru Gothic', sans-serif;">79</span><span class="font-maru text-[11px] sm:text-lg font-bold text-[#f3d7eb] leading-none"> 日</span>
-                <span class="text-[#f3d7eb]/75 font-bold ml-0.5">]</span>
+                <span class="text-[#f3d7eb]/75 mx-1">|</span>
+                <span id="kingdomDaysNum" class="text-2xl sm:text-4xl font-extrabold text-white tracking-wide leading-none tabular-nums" style="font-family: 'M PLUS Rounded 1c', 'Zen Maru Gothic', sans-serif;">79</span><span class="font-maru text-[11px] sm:text-lg font-bold text-[#f3d7eb] leading-none"> 日目</span>
+                <span id="kingdomStageBadge" class="hidden ml-1 px-1 py-0.5 rounded-full text-[12px] sm:text-2xl font-medium bg-[#cd87b9]/25 text-[#ffd700] border border-[#cd87b9]/40"></span>
               </p>
             </div>
 
@@ -544,6 +545,7 @@
               <p id="kingdomMilestoneText" class="font-maru text-[9.5px] sm:text-base text-[#f3d7eb]/75 leading-tight mt-0.5 sm:mt-1">
                 通算 <span id="kingdomTargetNum" class="text-xs sm:text-xl font-extrabold text-[#f3d7eb] tabular-nums" style="font-family: 'M PLUS Rounded 1c', 'Zen Maru Gothic', sans-serif;">100</span> 日まで <span class="whitespace-nowrap">あと <span id="kingdomMilestoneDays" class="text-xs sm:text-xl font-extrabold text-white tabular-nums" style="font-family: 'M PLUS Rounded 1c', 'Zen Maru Gothic', sans-serif;">21</span> 日</span>
               </p>
+              <p id="kingdomSubMessage" class="text-[9.5px] sm:text-base font-bold text-[#ffd700] mt-0.5 empty:hidden"></p>
             </div>
           </div>
         </div>
@@ -1212,7 +1214,7 @@
 
     function calcBirthdayStatus(today) {
       const year = today.getUTCFullYear();
-      let thisYearBday = new Date(Date.UTC(year, BIRTHDAY_MONTH - 1, BIRTHDAY_DAY));
+      const thisYearBday = new Date(Date.UTC(year, BIRTHDAY_MONTH - 1, BIRTHDAY_DAY));
       let nextBday;
       let prevBday;
 
@@ -1252,21 +1254,20 @@
 
     function calcMilestoneStatus(today, startDateStr) {
       const startDate = parseJSTDate(startDateStr);
+      // 起算日当日を「1日目」としてカウント（例：2024/10/27 当日は 1日目）
       const elapsedDays = Math.max(1, diffDays(startDate, today) + 1);
       const startMonth = startDate.getUTCMonth() + 1;
       const startDay = startDate.getUTCDate();
 
       const year = today.getUTCFullYear();
-      let thisYearAnniv = new Date(Date.UTC(year, startMonth - 1, startDay));
-      let nextAnniv;
-
-      if (today.getTime() > thisYearAnniv.getTime()) {
-        nextAnniv = new Date(Date.UTC(year + 1, startMonth - 1, startDay));
-      } else {
-        nextAnniv = thisYearAnniv;
-      }
-
+      const thisYearAnniv = new Date(Date.UTC(year, startMonth - 1, startDay));
       const isAnnivToday = (today.getUTCMonth() === startMonth - 1) && (today.getUTCDate() === startDay);
+
+      // 当日（today <= thisYearAnniv）は今年の記念日が次の節目、過ぎたら翌年
+      const nextAnniv = (today.getTime() > thisYearAnniv.getTime())
+        ? new Date(Date.UTC(year + 1, startMonth - 1, startDay))
+        : thisYearAnniv;
+
       const daysUntilAnniv = isAnnivToday ? 0 : Math.max(0, diffDays(today, nextAnniv));
 
       let completedYears = year - startDate.getUTCFullYear();
@@ -1294,28 +1295,41 @@
       return `あと ${mins}分 ${secs}秒`;
     }
 
-    function getNextBirthdayAndAnnivTargetsJstMs() {
+    function getNextAnnualTargetJstMs(nowJstMs, y, month1Based, day) {
+      let targetUtc = Date.UTC(y, month1Based - 1, day, 0, 0, 0, 0);
+      if (nowJstMs >= targetUtc) {
+        targetUtc = Date.UTC(y + 1, month1Based - 1, day, 0, 0, 0, 0);
+      }
+      return targetUtc;
+    }
+
+    function getNextMilestoneTargetsJstMs() {
       const now = new Date();
       const jstNow = new Date(now.getTime() + JST_OFFSET_MS);
       const y = jstNow.getUTCFullYear();
       const nowJstMs = jstNow.getTime();
 
-      let bdayTargetUTC = Date.UTC(y, BIRTHDAY_MONTH - 1, BIRTHDAY_DAY, 0, 0, 0, 0);
-      if (nowJstMs >= bdayTargetUTC) {
-        bdayTargetUTC = Date.UTC(y + 1, BIRTHDAY_MONTH - 1, BIRTHDAY_DAY, 0, 0, 0, 0);
-      }
+      const activityStart = parseJSTDate(ACTIVITY_START_DATE);
+      const actM = activityStart.getUTCMonth() + 1;
+      const actD = activityStart.getUTCDate();
 
-      const startDate = parseJSTDate(ACTIVITY_START_DATE);
-      const annivMonth = startDate.getUTCMonth();
-      const annivDay = startDate.getUTCDate();
-      let annivTargetUTC = Date.UTC(y, annivMonth, annivDay, 0, 0, 0, 0);
-      if (nowJstMs >= annivTargetUTC) {
-        annivTargetUTC = Date.UTC(y + 1, annivMonth, annivDay, 0, 0, 0, 0);
-      }
+      const kingdomStart = parseJSTDate(KINGDOM_START_DATE);
+      const kingM = kingdomStart.getUTCMonth() + 1;
+      const kingD = kingdomStart.getUTCDate();
 
       return [
-        { label: '12/2の誕生日まで', targetJstMs: bdayTargetUTC },
-        { label: `${annivMonth + 1}/${annivDay}の周年まで`, targetJstMs: annivTargetUTC }
+        {
+          label: `${BIRTHDAY_MONTH}/${BIRTHDAY_DAY}の誕生日まで`,
+          targetJstMs: getNextAnnualTargetJstMs(nowJstMs, y, BIRTHDAY_MONTH, BIRTHDAY_DAY)
+        },
+        {
+          label: `${actM}/${actD}の周年まで`,
+          targetJstMs: getNextAnnualTargetJstMs(nowJstMs, y, actM, actD)
+        },
+        {
+          label: `${kingM}/${kingD}の建国記念日まで`,
+          targetJstMs: getNextAnnualTargetJstMs(nowJstMs, y, kingM, kingD)
+        }
       ];
     }
 
@@ -1323,7 +1337,7 @@
       const countdownEl = document.getElementById('shortCountdownText');
       if (!countdownEl) return;
 
-      const targets = getNextBirthdayAndAnnivTargetsJstMs();
+      const targets = getNextMilestoneTargetsJstMs();
 
       const renderOnce = () => {
         const now = new Date();
@@ -1399,7 +1413,7 @@
       const kingdom = calcMilestoneStatus(today, KINGDOM_START_DATE);
 
       document.getElementById('currentAgeText').textContent = String(bday.age);
-      document.getElementById('currentAgeText').textContent = String(bday.age);
+
       const progressBarEl = document.getElementById('birthdayProgressBar');
       if (progressBarEl) {
         progressBarEl.style.width = `${bday.progressPct}%`;
@@ -1420,6 +1434,7 @@
         }
       }
 
+      // 1. 誕生日当日バッジ
       const ageHeroBox = document.getElementById('ageHeroBox');
       const stageBadge = document.getElementById('stageBadge');
       const nextBdayDaysEl = document.getElementById('nextBirthdayDaysNum');
@@ -1435,22 +1450,57 @@
 
       if (bday.isToday) {
         if (nextBdayDaysEl) nextBdayDaysEl.textContent = '0';
-        setStageBadge('誕生日当日');
-        stageSubEl.textContent = 'お誕生日おめでとうございます🎉🎉🎉';
+        setStageBadge('✨️本日 お誕生日✨️');
+        stageSubEl.textContent = '🎉🎂お誕生日おめでとう🎂🎉';
         ageHeroBox.classList.add('birthday-glow');
-      } else if (bday.daysUntilNext <= 30) {
-        if (nextBdayDaysEl) nextBdayDaysEl.textContent = String(bday.daysUntilNext);
-        setStageBadge('カウントダウン直前');
-        stageSubEl.textContent = 'あと1ヶ月以内！12/2に向けてカウントダウン中🕛️';
-        ageHeroBox.classList.add('birthday-glow');
-      } else if (bday.daysUntilNext <= 100) {
-        if (nextBdayDaysEl) nextBdayDaysEl.textContent = String(bday.daysUntilNext);
-        setStageBadge('100日カウントダウン中');
-        stageSubEl.textContent = '100日を切って12/2に少しずつ接近中';
       } else {
         if (nextBdayDaysEl) nextBdayDaysEl.textContent = String(bday.daysUntilNext);
         setStageBadge('');
         stageSubEl.textContent = '';
+      }
+
+      // 2. 活動ステータス 周年当日バッジ
+      const activityHeroBox = document.getElementById('activityHeroBox');
+      const activityStageBadge = document.getElementById('activityStageBadge');
+      const activitySubEl = document.getElementById('activitySubMessage');
+
+      function setActivityStageBadge(text) {
+        const clean = (text || '').trim();
+        activityStageBadge.textContent = clean;
+        activityStageBadge.classList.toggle('hidden', clean.length === 0);
+      }
+
+      activityHeroBox.classList.remove('birthday-glow');
+
+      if (activity.isAnnivToday) {
+        setActivityStageBadge(`✨️本日 活動 ${activity.currentYearNumber} 周年✨️`);
+        if (activitySubEl) activitySubEl.textContent = `🎉🎀活動 ${activity.currentYearNumber} 周年おめでとう🐾🎉`;
+        activityHeroBox.classList.add('birthday-glow');
+      } else {
+        setActivityStageBadge('');
+        if (activitySubEl) activitySubEl.textContent = '';
+      }
+
+      // 3. さくなだ王国 建国記念日当日バッジ
+      const kingdomHeroBox = document.getElementById('kingdomHeroBox');
+      const kingdomStageBadge = document.getElementById('kingdomStageBadge');
+      const kingdomSubEl = document.getElementById('kingdomSubMessage');
+
+      function setKingdomStageBadge(text) {
+        const clean = (text || '').trim();
+        kingdomStageBadge.textContent = clean;
+        kingdomStageBadge.classList.toggle('hidden', clean.length === 0);
+      }
+
+      kingdomHeroBox.classList.remove('birthday-glow');
+
+      if (kingdom.isAnnivToday) {
+        setKingdomStageBadge(`✨️本日 建国 ${kingdom.currentYearNumber} 周年✨️`);
+        if (kingdomSubEl) kingdomSubEl.textContent = `🎉👑建国 ${kingdom.currentYearNumber} 周年おめでとう👑🎉`;
+        kingdomHeroBox.classList.add('birthday-glow');
+      } else {
+        setKingdomStageBadge('');
+        if (kingdomSubEl) kingdomSubEl.textContent = '';
       }
 
       document.getElementById('activityYearText').textContent = `${activity.currentYearNumber}`;
