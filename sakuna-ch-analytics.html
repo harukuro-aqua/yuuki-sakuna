@@ -177,7 +177,6 @@
       color: #3d1c32 !important;
     }
 
-    /* サブテキスト・単位表示 */
     html[data-theme="light"] .text-\[\#f3d7eb\],
     html[data-theme="light"] .text-\[\#f3d7eb\]\/90,
     html[data-theme="light"] .text-\[\#f3d7eb\]\/85,
@@ -194,7 +193,6 @@
       color: #8a3266 !important;
     }
 
-    /* バッジ・チップ・コラボリスト */
     html[data-theme="light"] .bg-white\/5,
     html[data-theme="light"] .bg-white\/10,
     html[data-theme="light"] .bg-white\/\[0\.04\] {
@@ -212,14 +210,12 @@
       border-color: rgba(205, 135, 185, 0.34) !important;
     }
 
-    /* コラボリストの日付チップ・ランキング回数 */
     html[data-theme="light"] .bg-\[\#cd87b9\]\/25 {
       background-color: #f7dbe9 !important;
       color: #8c2562 !important;
       border-color: #d689b5 !important;
     }
 
-    /* 4位以下の順位サークル */
     html[data-theme="light"] .rank-circle-pink {
       background-color: #fce4f1 !important;
       color: #9c286b !important;
@@ -247,8 +243,7 @@
     html[data-theme="light"] footer a.bg-\[\#cd87b9\]\/25 {
       color: #ffffff !important;
     }
-    
-    /* フッタークレジットのXアイコン：ライト表示でピンク系ボタンに揃える */
+
     html[data-theme="light"] footer a[aria-label="X プロフィールへ"] {
       background-color: #c772ae !important;
       color: #ffffff !important;
@@ -512,6 +507,30 @@
             </div>
             <div id="shortestList" class="space-y-2 text-xs"></div>
           </div>
+
+          <div class="glass-card rounded-2xl p-4 sm:p-5 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <h3 class="font-maru text-base font-bold text-white">ビジュアル 出現回数ランキング</h3>
+              <span class="text-[11px] text-[#f3d7eb]/60 font-medium">配信のみ（回）</span>
+            </div>
+            <div id="visualRankingList" class="space-y-2 text-xs"></div>
+          </div>
+
+          <div class="glass-card rounded-2xl p-4 sm:p-5 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <h3 class="font-maru text-base font-bold text-white">髪型 出現回数ランキング</h3>
+              <span class="text-[11px] text-[#f3d7eb]/60 font-medium">配信のみ（回）</span>
+            </div>
+            <div id="hairRankingList" class="space-y-2 text-xs"></div>
+          </div>
+
+          <div class="glass-card rounded-2xl p-4 sm:p-5 space-y-2.5 sm:col-span-2">
+            <div class="flex items-center justify-between">
+              <h3 class="font-maru text-base font-bold text-white">他要素 出現回数ランキング</h3>
+              <span class="text-[11px] text-[#f3d7eb]/60 font-medium">配信のみ（回）</span>
+            </div>
+            <div id="extraElementRankingList" class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs"></div>
+          </div>
         </div>
       </section>
 
@@ -584,7 +603,7 @@
 
   <script>
     const GAS_WEBAPP_URL = 'https://script.google.com/macros/s/AKfycbyRmuxmtDrpDjxI6kDIg_yvTI-OdtOema9J-6FujkbSCaslO500qBYz_ZbqqvE4xL72aA/exec';
-    const CACHE_KEY = 'sakuna_stats_cache_v17';
+    const CACHE_KEY = 'sakuna_stats_cache_v18';
     const THEME_STORAGE_KEY = 'sakuna_portal_theme_v1';
     const LEGACY_THEME_STORAGE_KEY = 'sakuna_ch_database_theme_v1';
     const TARGET_CHANNEL = 'Sakuna Ch. 結城さくな';
@@ -856,12 +875,33 @@
       });
     }
 
+    function splitMultiValues(raw) {
+      if (!raw) return [];
+      return Array.from(
+        new Set(
+          String(raw)
+            .split(/[、,，]/)
+            .map((s) => s.trim())
+            .filter(Boolean)
+        )
+      );
+    }
+
     function splitCollabNames(raw) {
       if (!raw) return [];
       return String(raw)
         .split(/[、,，]/)
         .map((s) => s.trim())
         .filter(Boolean);
+    }
+
+    function buildCountRankingFromMap(countMap) {
+      return withCompetitionRanks(
+        Array.from(countMap.entries())
+          .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'ja'))
+          .map(([name, count]) => ({ name, count })),
+        (item) => item.count
+      );
     }
 
     function aggregateSheetRows(rawRows) {
@@ -894,6 +934,9 @@
       const gameGenreStatsMap = new Map();
       const collabCountMap = new Map();
       const collabHistoryMap = new Map();
+      const visualCountMap = new Map();
+      const hairCountMap = new Map();
+      const extraElementCountMap = new Map();
 
       const streamRecords = [];
       let streamCount = 0;
@@ -917,9 +960,22 @@
         const gameTitle = String(r[13] ?? '').trim();
         const weekdayRaw = r[15];
         const gameGenre = String(r[16] ?? '').trim();
+        const visualRaw = String(r[18] ?? '').trim();
+        const hairRaw = String(r[19] ?? '').trim();
+        const extraElementsRaw = String(r[20] ?? '').trim();
 
         if (kind === '配信') {
           streamCount += 1;
+
+          for (const v of splitMultiValues(visualRaw)) {
+            visualCountMap.set(v, (visualCountMap.get(v) || 0) + 1);
+          }
+          for (const h of splitMultiValues(hairRaw)) {
+            hairCountMap.set(h, (hairCountMap.get(h) || 0) + 1);
+          }
+          for (const ex of splitMultiValues(extraElementsRaw)) {
+            extraElementCountMap.set(ex, (extraElementCountMap.get(ex) || 0) + 1);
+          }
 
           const historyEntry = { date, url, title };
 
@@ -1035,6 +1091,10 @@
         (item) => item.count
       );
 
+      const visualRanking = buildCountRankingFromMap(visualCountMap);
+      const hairRanking = buildCountRankingFromMap(hairCountMap);
+      const extraElementRanking = buildCountRankingFromMap(extraElementCountMap);
+
       const longest = withCompetitionRanks(
         [...streamRecords].sort((a, b) => b.mins - a.mins).slice(0, 10),
         (item) => item.mins
@@ -1085,6 +1145,9 @@
         gameCountRanking,
         gameGenres,
         collabRanking,
+        visualRanking,
+        hairRanking,
+        extraElementRanking,
         longest,
         shortest,
       };
@@ -1388,6 +1451,22 @@
       });
     }
 
+    function renderCountRankingRows(list, emptyMessage) {
+      const rows = Array.isArray(list) ? list : [];
+      if (rows.length === 0) {
+        return `<div class="p-3 rounded-xl bg-white/[0.04] border border-white/10 text-[#f3d7eb]/70">${escapeHtml(emptyMessage)}</div>`;
+      }
+      return rows.map((row) => `
+        <div class="p-2.5 rounded-xl bg-white/[0.04] border border-white/10 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5 min-w-0">
+            ${renderRankText(row.rank)}
+            <span class="text-white font-bold break-words leading-snug">${escapeHtml(row.name)}</span>
+          </div>
+          <span class="font-bold text-[#f3d7eb] tabular-nums shrink-0">${row.count} 回</span>
+        </div>
+      `).join('');
+    }
+
     function renderRankingsAndGenres(data) {
       document.getElementById('gameGenreList').innerHTML = (data.gameGenres || []).map((g) => `
         <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-white/[0.04] border border-white/10">
@@ -1413,6 +1492,21 @@
           ${renderDateHistoryChips(row.history)}
         </div>
       `).join('');
+
+      document.getElementById('visualRankingList').innerHTML = renderCountRankingRows(
+        data.visualRanking,
+        'ビジュアルの集計データがまだありません。'
+      );
+
+      document.getElementById('hairRankingList').innerHTML = renderCountRankingRows(
+        data.hairRanking,
+        '髪型の集計データがまだありません。'
+      );
+
+      document.getElementById('extraElementRankingList').innerHTML = renderCountRankingRows(
+        data.extraElementRanking,
+        '他要素の集計データがまだありません。'
+      );
 
       document.getElementById('gameHoursRankingList').innerHTML = (data.gameHoursRanking || []).map((row) => `
         <div class="p-2.5 rounded-xl bg-white/[0.04] border border-white/10 flex items-center justify-between gap-2">

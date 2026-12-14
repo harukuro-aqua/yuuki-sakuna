@@ -197,7 +197,7 @@
       border-color: rgba(205, 135, 185, 0.45);
       color: #35192b;
     }
-    
+
     html[data-theme="light"] .form-control::placeholder {
       color: rgba(102, 56, 85, 0.55);
     }
@@ -211,7 +211,6 @@
       color: #35192b;
     }
 
-    /* 選択中のタブ・表示切替・チップ・アクセントボタンは白文字で高コントラスト化 */
     html[data-theme="light"] #modeTabGroup [aria-selected="true"],
     html[data-theme="light"] .view-mode-btn.is-active,
     html[data-theme="light"] .chip-btn.is-active,
@@ -245,7 +244,6 @@
       background-color: #fdeaf3 !important;
     }
 
-    /* バッジ類がピンク背景と被って見づらくならないように整理 */
     html[data-theme="light"] .bg-pink-500\/25.text-pink-200 {
       background-color: #fce4ef !important;
       color: #962b63 !important;
@@ -325,7 +323,7 @@
       background-color: rgba(252, 232, 243, 0.92) !important;
       border-color: rgba(205, 135, 185, 0.35) !important;
     }
-    
+
     html[data-theme="light"] #sitemapFloatMenu {
       background-color: rgba(255, 250, 252, 0.96);
       border-color: rgba(205, 135, 185, 0.42);
@@ -421,7 +419,6 @@
       </div>
     </div>
 
-
     <!-- ヘッダー -->
     <header class="relative rounded-2xl p-4 sm:p-6 mb-5 overflow-hidden border border-[#f3d7eb]/20 bg-gradient-to-br from-[#3d2335]/90 via-[#2a1824]/88 to-[#1f111b]/92 shadow-xl">
       <div class="pointer-events-none absolute -top-12 -right-12 w-36 h-36 rounded-full bg-[#cd87b9]/20 blur-2xl"></div>
@@ -491,7 +488,7 @@
           <input
             id="keywordInput"
             type="search"
-            placeholder="例：タイトル、ゲーム名、コラボ相手、タイアップ..."
+            placeholder="例：タイトル、ゲーム名、コラボ相手、タイアップ、ビジュアル、髪型..."
             class="form-control w-full rounded-lg px-3 text-xs sm:text-sm placeholder:text-[#f3d7eb]/40"
           />
         </div>
@@ -513,6 +510,29 @@
               <div>
                 <label for="collabPartnerSelect" class="block text-xs text-[#f3d7eb]/85 mb-1">コラボ相手</label>
                 <select id="collabPartnerSelect" class="form-control w-full rounded-lg px-2.5 text-xs">
+                  <option value="">すべて</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div>
+                <label for="visualSelect" class="block text-xs text-[#f3d7eb]/85 mb-1">ビジュアル</label>
+                <select id="visualSelect" class="form-control w-full rounded-lg px-2.5 text-xs">
+                  <option value="">すべて</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="hairSelect" class="block text-xs text-[#f3d7eb]/85 mb-1">髪型</label>
+                <select id="hairSelect" class="form-control w-full rounded-lg px-2.5 text-xs">
+                  <option value="">すべて</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="extraElementSelect" class="block text-xs text-[#f3d7eb]/85 mb-1">他要素</label>
+                <select id="extraElementSelect" class="form-control w-full rounded-lg px-2.5 text-xs">
                   <option value="">すべて</option>
                 </select>
               </div>
@@ -691,7 +711,7 @@
 
   <script>
     const GAS_WEBAPP_URL = 'https://script.google.com/macros/s/AKfycbyRmuxmtDrpDjxI6kDIg_yvTI-OdtOema9J-6FujkbSCaslO500qBYz_ZbqqvE4xL72aA/exec';
-    const CACHE_KEY = 'sakuna_ch_database_cache_v1';
+    const CACHE_KEY = 'sakuna_ch_database_cache_v2';
     const VIEW_MODE_KEY = 'sakuna_ch_database_view_mode_v1';
     const FILTER_CACHE_KEY = 'sakuna_ch_database_filters_v1';
     const THEME_STORAGE_KEY = 'sakuna_ch_database_theme_v1';
@@ -781,15 +801,6 @@
       }
 
       return [];
-    }
-
-    function openKaraokeListPage(e) {
-      if (e) {
-        e.preventDefault();
-        e.stopPropagation();
-      }
-      if (!KARAOKE_LIST_PAGE_URL) return;
-      window.open(KARAOKE_LIST_PAGE_URL, '_blank', 'noopener,noreferrer');
     }
 
     function buildKaraokeSongsHtml(s) {
@@ -887,6 +898,9 @@
       kind: 'すべて',
       collabFilter: 'すべて',
       collabPartner: '',
+      visual: '',
+      hair: '',
+      extraElement: '',
       genre: 'すべて',
       gameGenre: '',
       gameTitle: '',
@@ -903,6 +917,9 @@
           kind: filterState.kind,
           collabFilter: filterState.collabFilter,
           collabPartner: filterState.collabPartner,
+          visual: filterState.visual,
+          hair: filterState.hair,
+          extraElement: filterState.extraElement,
           genre: filterState.genre,
           gameGenre: filterState.gameGenre,
           gameTitle: filterState.gameTitle,
@@ -932,6 +949,9 @@
         filterState.kind = typeof saved.kind === 'string' ? saved.kind : 'すべて';
         filterState.collabFilter = typeof saved.collabFilter === 'string' ? saved.collabFilter : 'すべて';
         filterState.collabPartner = typeof saved.collabPartner === 'string' ? saved.collabPartner : '';
+        filterState.visual = typeof saved.visual === 'string' ? saved.visual : '';
+        filterState.hair = typeof saved.hair === 'string' ? saved.hair : '';
+        filterState.extraElement = typeof saved.extraElement === 'string' ? saved.extraElement : '';
         filterState.genre = typeof saved.genre === 'string' ? saved.genre : 'すべて';
         filterState.gameGenre = typeof saved.gameGenre === 'string' ? saved.gameGenre : '';
         filterState.gameTitle = typeof saved.gameTitle === 'string' ? saved.gameTitle : '';
@@ -1051,6 +1071,14 @@
       return '';
     }
 
+    function splitMultiValues(raw) {
+      if (!raw) return [];
+      return String(raw)
+        .split(/[、,，]/)
+        .map((s) => s.trim())
+        .filter(Boolean);
+    }
+
     function splitCollabNames(raw) {
       if (!raw) return [];
       return String(raw)
@@ -1103,6 +1131,13 @@
         const gameGenre = String(r[16] ?? '').trim();
         const tieupRaw = String(r[17] ?? '').trim();
 
+        const visualRaw = String(r[18] ?? '').trim();
+        const visuals = splitMultiValues(visualRaw);
+        const hairRaw = String(r[19] ?? '').trim();
+        const hairs = splitMultiValues(hairRaw);
+        const extraElementsRaw = String(r[20] ?? '').trim();
+        const extraElements = splitMultiValues(extraElementsRaw);
+
         const mediaCategory = classifyMediaCategory(title, kind);
         const isVtuberCollab = Boolean(collabPartnersRaw);
         const hasTieup = Boolean(tieupRaw);
@@ -1126,8 +1161,26 @@
           gameTitle,
           weekday,
           gameGenre,
+          visualRaw,
+          visuals,
+          hairRaw,
+          hairs,
+          extraElementsRaw,
+          extraElements,
           mediaCategory,
-          searchBlob: [title, gameTitle, collabPartnersRaw, tieupRaw, gameGenre, genre, kind, mediaCategory].join(' ').toLowerCase(),
+          searchBlob: [
+            title,
+            gameTitle,
+            collabPartnersRaw,
+            tieupRaw,
+            gameGenre,
+            genre,
+            kind,
+            mediaCategory,
+            visualRaw,
+            hairRaw,
+            extraElementsRaw,
+          ].join(' ').toLowerCase(),
         });
       });
 
@@ -1246,6 +1299,7 @@
       container.querySelectorAll('button[data-mode-kind]').forEach((btn) => {
         btn.addEventListener('click', () => {
           filterState.kind = btn.getAttribute('data-mode-kind') || 'すべて';
+          populateVisualHairExtraSelects(allItems);
           renderFilterChips();
           applyFiltersAndRender();
         });
@@ -1308,6 +1362,20 @@
       });
     }
 
+    function syncMultiSelectOptions(selectId, values, currentVal, stateKey) {
+      const el = document.getElementById(selectId);
+      if (!el) return;
+      el.innerHTML = `<option value="">すべて</option>` + values.map((v) => (
+        `<option value="${escapeHtml(v)}">${escapeHtml(v)}</option>`
+      )).join('');
+      if (currentVal && values.includes(currentVal)) {
+        el.value = currentVal;
+      } else {
+        filterState[stateKey] = '';
+        el.value = '';
+      }
+    }
+
     function populateVtuberPartnerSelect(items) {
       const vtuberPartners = Array.from(
         new Set(
@@ -1317,19 +1385,68 @@
         )
       ).sort((a, b) => a.localeCompare(b, 'ja'));
 
-      const selectEl = document.getElementById('collabPartnerSelect');
-      const prevSelected = filterState.collabPartner;
+      syncMultiSelectOptions('collabPartnerSelect', vtuberPartners, filterState.collabPartner, 'collabPartner');
+    }
 
-      selectEl.innerHTML = `<option value="">すべて</option>` + vtuberPartners.map((p) => (
-        `<option value="${escapeHtml(p)}">${escapeHtml(p)}</option>`
-      )).join('');
+    function getItemsMatchingExcept(items, excludeKey) {
+      const kw = filterState.keyword.trim().toLowerCase();
+      const isStreamMode = filterState.kind === '配信';
+      const isMediaMode = filterState.kind === '動画' || filterState.kind === 'ショート';
+      const applyStreamGenre = isStreamMode && filterState.genre !== 'すべて';
+      const applyMediaCategory = isMediaMode && filterState.mediaCategory !== 'すべて';
 
-      if (prevSelected && vtuberPartners.includes(prevSelected)) {
-        selectEl.value = prevSelected;
-      } else {
-        filterState.collabPartner = '';
-        selectEl.value = '';
-      }
+      return items.filter((s) => {
+        if (kw) {
+          const songTitles = getMatchedSongTitles(s).join(' ').toLowerCase();
+          if (!s.searchBlob.includes(kw) && !songTitles.includes(kw)) return false;
+        }
+        if (filterState.kind !== 'すべて' && s.kind !== filterState.kind) return false;
+        if (applyStreamGenre && (s.kind !== '配信' || s.genre !== filterState.genre)) return false;
+        if (applyMediaCategory && (s.kind === '配信' || s.mediaCategory !== filterState.mediaCategory)) return false;
+        if (filterState.collabFilter === 'コラボあり' && !s.isVtuberCollab) return false;
+        if (filterState.collabFilter === 'コラボなし' && s.isVtuberCollab) return false;
+        if (filterState.collabPartner && !s.collabPartners.includes(filterState.collabPartner)) return false;
+        if (excludeKey !== 'visual' && filterState.visual && !(Array.isArray(s.visuals) && s.visuals.includes(filterState.visual))) return false;
+        if (excludeKey !== 'hair' && filterState.hair && !(Array.isArray(s.hairs) && s.hairs.includes(filterState.hair))) return false;
+        if (excludeKey !== 'extraElement' && filterState.extraElement && !(Array.isArray(s.extraElements) && s.extraElements.includes(filterState.extraElement))) return false;
+        if (isStreamMode && filterState.gameGenre && s.gameGenre !== filterState.gameGenre) return false;
+        if (isStreamMode && filterState.gameTitle && s.gameTitle !== filterState.gameTitle) return false;
+        if (filterState.weekday && s.weekday !== filterState.weekday) return false;
+        if (!matchesDuration(s.mins, filterState.duration)) return false;
+        return true;
+      });
+    }
+
+    function populateVisualHairExtraSelects(items) {
+      const forVisual = getItemsMatchingExcept(items, 'visual');
+      const forHair = getItemsMatchingExcept(items, 'hair');
+      const forExtra = getItemsMatchingExcept(items, 'extraElement');
+
+      const visuals = Array.from(
+        new Set(forVisual.flatMap((s) => Array.isArray(s.visuals) ? s.visuals : []))
+      ).sort((a, b) => a.localeCompare(b, 'ja'));
+
+      const hairs = Array.from(
+        new Set(forHair.flatMap((s) => Array.isArray(s.hairs) ? s.hairs : []))
+      ).sort((a, b) => a.localeCompare(b, 'ja'));
+
+      const extras = Array.from(
+        new Set(forExtra.flatMap((s) => Array.isArray(s.extraElements) ? s.extraElements : []))
+      ).sort((a, b) => a.localeCompare(b, 'ja'));
+
+      syncMultiSelectOptions('visualSelect', visuals, filterState.visual, 'visual');
+      syncMultiSelectOptions('hairSelect', hairs, filterState.hair, 'hair');
+      syncMultiSelectOptions('extraElementSelect', extras, filterState.extraElement, 'extraElement');
+
+      const toggleSelectDisabled = (id, list) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.disabled = list.length === 0;
+        el.classList.toggle('opacity-50', list.length === 0);
+      };
+      toggleSelectDisabled('visualSelect', visuals);
+      toggleSelectDisabled('hairSelect', hairs);
+      toggleSelectDisabled('extraElementSelect', extras);
     }
 
     function populateGameTitleSelect(items) {
@@ -1341,19 +1458,7 @@
         new Set(targetItems.map((s) => s.gameTitle).filter(Boolean))
       ).sort((a, b) => a.localeCompare(b, 'ja'));
 
-      const gameEl = document.getElementById('gameTitleSelect');
-      const prevSelected = filterState.gameTitle;
-
-      gameEl.innerHTML = `<option value="">すべて</option>` + games.map((g) => (
-        `<option value="${escapeHtml(g)}">${escapeHtml(g)}</option>`
-      )).join('');
-
-      if (prevSelected && games.includes(prevSelected)) {
-        gameEl.value = prevSelected;
-      } else {
-        filterState.gameTitle = '';
-        gameEl.value = '';
-      }
+      syncMultiSelectOptions('gameTitleSelect', games, filterState.gameTitle, 'gameTitle');
     }
 
     function populateDynamicOptions(items) {
@@ -1387,6 +1492,7 @@
       }
 
       populateVtuberPartnerSelect(items);
+      populateVisualHairExtraSelects(items);
       populateGameTitleSelect(items);
       renderFilterChips();
     }
@@ -1451,6 +1557,10 @@
               <img src="${escapeHtml(s.thumbnail)}" alt="${escapeHtml(s.title || 'サムネイル')}" loading="lazy" onerror="this.closest('div').style.display='none'" class="w-full h-full object-cover" />
             </div>`
           : '';
+        const subDetailsStd = [s.hairRaw, s.extraElementsRaw].filter(Boolean).join(' / ');
+        const visualDisplayStd = s.visualRaw
+          ? (subDetailsStd ? `${s.visualRaw}（${subDetailsStd}）` : s.visualRaw)
+          : subDetailsStd;
         return wrapCard(`
           <div class="p-3 sm:p-3.5 flex flex-col justify-between h-full space-y-2">
             <div>
@@ -1462,6 +1572,11 @@
               <h3 class="font-maru text-xs sm:text-sm font-bold text-white leading-snug break-words">
                 ${escapeHtml(s.title || '（タイトルなし）')}
               </h3>
+              ${visualDisplayStd ? `
+                <p class="mt-1 text-[10px] text-[#f3d7eb]/70 leading-snug break-words">
+                  ${escapeHtml(visualDisplayStd)}
+                </p>
+              ` : ''}
             </div>
             ${metaBadges ? `<div class="flex flex-wrap gap-1 pt-1">${metaBadges}</div>` : ''}
           </div>
@@ -1514,6 +1629,19 @@
                   ${s.tieupRaw ? `<div><span class="text-[#f3d7eb]/60">タイアップ：</span><span class="font-medium text-white">${escapeHtml(s.tieupRaw)}</span></div>` : ''}
                 </div>
               ` : ''}
+
+              ${(() => {
+                const subDetails = [s.hairRaw, s.extraElementsRaw].filter(Boolean).join(' / ');
+                const visualDisplay = s.visualRaw
+                  ? (subDetails ? `${s.visualRaw}（${subDetails}）` : s.visualRaw)
+                  : subDetails;
+                if (!visualDisplay) return '';
+                return `
+                  <div class="text-[11px] sm:text-xs text-[#f3d7eb]/85 leading-relaxed">
+                    <span class="text-[#f3d7eb]/60">ビジュアル：</span><span class="font-medium text-white">${escapeHtml(visualDisplay)}</span>
+                  </div>
+                `;
+              })()}
             </div>
           </div>
 
@@ -1543,6 +1671,9 @@
         if (filterState.collabFilter === 'コラボあり' && !s.isVtuberCollab) return false;
         if (filterState.collabFilter === 'コラボなし' && s.isVtuberCollab) return false;
         if (filterState.collabPartner && !s.collabPartners.includes(filterState.collabPartner)) return false;
+        if (filterState.visual && !(Array.isArray(s.visuals) && s.visuals.includes(filterState.visual))) return false;
+        if (filterState.hair && !(Array.isArray(s.hairs) && s.hairs.includes(filterState.hair))) return false;
+        if (filterState.extraElement && !(Array.isArray(s.extraElements) && s.extraElements.includes(filterState.extraElement))) return false;
         if (isStreamMode && filterState.gameGenre && s.gameGenre !== filterState.gameGenre) return false;
         if (isStreamMode && filterState.gameTitle && s.gameTitle !== filterState.gameTitle) return false;
         if (filterState.weekday && s.weekday !== filterState.weekday) return false;
@@ -1580,6 +1711,9 @@
       if (filterState.kind !== 'すべて') activeLabels.push(`種別：${filterState.kind}`);
       if (filterState.collabFilter !== 'すべて') activeLabels.push(filterState.collabFilter);
       if (filterState.collabPartner) activeLabels.push(`相手：${filterState.collabPartner}`);
+      if (filterState.visual) activeLabels.push(`ビジュアル：${filterState.visual}`);
+      if (filterState.hair) activeLabels.push(`髪型：${filterState.hair}`);
+      if (filterState.extraElement) activeLabels.push(`他要素：${filterState.extraElement}`);
       if (applyStreamGenre) activeLabels.push(`配信ジャンル：${filterState.genre}`);
       if (isStreamMode && filterState.gameGenre) activeLabels.push(`ゲームジャンル：${filterState.gameGenre}`);
       if (isStreamMode && filterState.gameTitle) activeLabels.push(`ゲーム：${filterState.gameTitle}`);
@@ -1664,11 +1798,17 @@
       const bindSelect = (id, key) => {
         document.getElementById(id).addEventListener('change', (e) => {
           filterState[key] = e.target.value;
+          if (key === 'visual' || key === 'hair' || key === 'extraElement') {
+            populateVisualHairExtraSelects(allItems);
+          }
           applyFiltersAndRender();
         });
       };
 
       bindSelect('collabPartnerSelect', 'collabPartner');
+      bindSelect('visualSelect', 'visual');
+      bindSelect('hairSelect', 'hair');
+      bindSelect('extraElementSelect', 'extraElement');
       bindSelect('gameTitleSelect', 'gameTitle');
       bindSelect('weekdaySelect', 'weekday');
       bindSelect('durationSelect', 'duration');
@@ -1679,6 +1819,9 @@
         filterState.kind = 'すべて';
         filterState.collabFilter = 'すべて';
         filterState.collabPartner = '';
+        filterState.visual = '';
+        filterState.hair = '';
+        filterState.extraElement = '';
         filterState.genre = 'すべて';
         filterState.gameGenre = '';
         filterState.gameTitle = '';
@@ -1694,6 +1837,7 @@
         document.getElementById('sortSelect').value = 'date_desc';
 
         populateVtuberPartnerSelect(allItems);
+        populateVisualHairExtraSelects(allItems);
         populateGameTitleSelect(allItems);
         renderFilterChips();
         applyFiltersAndRender();
