@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>さくたんカウンター Widget</title>
+
+  <script>
+    (function () {
+      try {
+        const saved =
+          window.localStorage.getItem('sakuna_portal_theme_v1') ||
+          window.localStorage.getItem('sakuna_ch_database_theme_v1');
+        if (saved === 'light') {
+          document.documentElement.setAttribute('data-theme', 'light');
+        } else {
+          document.documentElement.removeAttribute('data-theme');
+        }
+      } catch (_) {}
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@700;800&family=Noto+Sans+JP:wght@500;700&family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet" />
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      font-family: 'Noto Sans JP', sans-serif;
+      background-color: #190f16;
+      background-image:
+        radial-gradient(circle at 15% 15%, rgba(205, 135, 185, 0.28) 0%, transparent 48%),
+        radial-gradient(circle at 85% 80%, rgba(158, 88, 138, 0.24) 0%, transparent 52%),
+        linear-gradient(180deg, #21141e 0%, #170e15 100%);
+      color: #fff9fc;
+    }
+
+    .font-maru {
+      font-family: 'Zen Maru Gothic', 'Noto Sans JP', sans-serif;
+    }
+
+    .font-num {
+      font-family: 'M PLUS Rounded 1c', 'Zen Maru Gothic', sans-serif;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .widget-wrap {
+      width: 100%;
+      height: 100%;
+      padding: 6px 8px;
+      display: grid;
+      grid-template-rows: auto repeat(3, minmax(0, 1fr));
+      gap: 5px;
+    }
+
+    .w-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 2px 1px;
+      gap: 8px;
+    }
+
+    .w-header-left {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .w-header-bar {
+      width: 4px;
+      height: clamp(13px, 3.4vw, 16px);
+      border-radius: 9999px;
+      background: linear-gradient(180deg, #f3d7eb 0%, #cd87b9 100%);
+      flex-shrink: 0;
+    }
+
+    .w-header-title {
+      font-size: clamp(12px, 3.2vw, 15px);
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.1;
+      white-space: nowrap;
+    }
+
+    .w-header-sub {
+      font-size: clamp(9px, 2.2vw, 11px);
+      color: rgba(243, 215, 235, 0.62);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .w-card {
+      min-height: 0;
+      border-radius: 14px;
+      padding: 5px 10px;
+      background: rgba(45, 28, 40, 0.78);
+      border: 1px solid rgba(243, 215, 235, 0.22);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.32);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+    }
+
+    .w-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: clamp(9px, 2.3vw, 11px);
+      line-height: 1.1;
+      color: rgba(243, 215, 235, 0.85);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .w-meta {
+      color: rgba(243, 215, 235, 0.68);
+      font-weight: 500;
+    }
+
+    .w-main {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .w-left {
+      display: flex;
+      align-items: baseline;
+      gap: 2px;
+      min-width: 0;
+      white-space: nowrap;
+      line-height: 1;
+    }
+
+    .w-big-num {
+      font-size: clamp(18px, 5.2vw, 26px);
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1;
+    }
+
+    .w-unit {
+      font-size: clamp(10px, 2.6vw, 13px);
+      font-weight: 700;
+      color: #f3d7eb;
+      margin-left: 1px;
+    }
+
+    .w-sep {
+      color: rgba(243, 215, 235, 0.55);
+      margin: 0 4px;
+      font-size: clamp(11px, 2.8vw, 14px);
+    }
+
+    .w-right {
+      min-width: 0;
+      text-align: right;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 1px;
+      line-height: 1.15;
+    }
+
+    .w-sub-line {
+      font-size: clamp(9px, 2.35vw, 11.5px);
+      color: rgba(243, 215, 235, 0.88);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .w-sub-line.muted {
+      color: rgba(243, 215, 235, 0.72);
+    }
+
+    .w-sub-num {
+      font-size: clamp(11px, 3vw, 14px);
+      font-weight: 800;
+      color: #ffffff;
+      margin: 0 1px;
+    }
+
+    .w-badge {
+      display: inline-block;
+      margin-left: 4px;
+      padding: 1px 6px;
+      border-radius: 9999px;
+      font-size: clamp(9px, 2.3vw, 11px);
+      font-weight: 700;
+      background: rgba(205, 135, 185, 0.3);
+      color: #ffd700;
+      border: 1px solid rgba(255, 215, 0, 0.45);
+      vertical-align: middle;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .birthday-glow {
+      border-color: rgba(255, 215, 0, 0.65);
+      box-shadow: 0 0 14px rgba(205, 135, 185, 0.35);
+    }
+
+    html[data-theme="light"] body {
+      background-color: #fff6fa;
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(244, 165, 208, 0.36) 0%, transparent 45%),
+        radial-gradient(circle at 88% 85%, rgba(205, 135, 185, 0.28) 0%, transparent 50%),
+        linear-gradient(180deg, #fff8fb 0%, #fdebf4 100%);
+      color: #35192b;
+    }
+
+    html[data-theme="light"] .w-header-title {
+      color: #35192b;
+    }
+
+    html[data-theme="light"] .w-header-sub {
+      color: rgba(102, 56, 85, 0.72);
+    }
+
+    html[data-theme="light"] .w-card {
+      background: rgba(255, 255, 255, 0.88);
+      border-color: rgba(205, 135, 185, 0.36);
+      box-shadow: 0 4px 12px rgba(178, 92, 148, 0.14);
+    }
+
+    html[data-theme="light"] .w-top,
+    html[data-theme="light"] .w-unit,
+    html[data-theme="light"] .w-sub-line {
+      color: #5c2e4b;
+    }
+
+    html[data-theme="light"] .w-meta,
+    html[data-theme="light"] .w-sub-line.muted,
+    html[data-theme="light"] .w-sep {
+      color: #875274;
+    }
+
+    html[data-theme="light"] .w-big-num,
+    html[data-theme="light"] .w-sub-num {
+      color: #2e1324;
+    }
+  </style>
+</head>
+<body>
+  <div class="widget-wrap font-maru">
+    <!-- タイトル行 -->
+    <div class="w-header">
+      <div class="w-header-left">
+        <span class="w-header-bar" aria-hidden="true"></span>
+        <span class="w-header-title">さくたんカウンター</span>
+      </div>
+      <span class="w-header-sub">Sakutan Counter</span>
+    </div>
+
+    <!-- 1段目：現在の年齢 -->
+    <div id="ageHeroBox" class="w-card">
+      <div class="w-top">
+        <span>現在の年齢</span>
+        <span class="w-meta">【誕生日】12/2</span>
+      </div>
+      <div class="w-main">
+        <div class="w-left">
+          <span id="currentAgeText" class="w-big-num font-num">10003</span>
+          <span class="w-unit">歳</span>
+          <span id="stageBadge" class="w-badge hidden"></span>
+        </div>
+        <div class="w-right">
+          <p id="nextBirthdayCountdown" class="w-sub-line">
+            次の誕生日まで あと <span id="nextBirthdayDaysNum" class="w-sub-num font-num">354</span> 日
+          </p>
+          <p id="shortCountdownText" class="w-sub-line hidden" style="color:#ff9ed2;font-weight:700;"></p>
+          <p id="stageSubMessage" class="w-sub-line hidden" style="color:#ffd700;font-weight:700;"></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2段目：活動ステータス -->
+    <div id="activityHeroBox" class="w-card">
+      <div class="w-top">
+        <span>活動ステータス</span>
+        <span class="w-meta">【デビュー】2024/10/27</span>
+      </div>
+      <div class="w-main">
+        <div class="w-left">
+          <span id="activityYearText" class="w-big-num font-num">3</span>
+          <span class="w-unit">年目</span>
+          <span class="w-sep">|</span>
+          <span id="activityDaysNum" class="w-big-num font-num">778</span>
+          <span class="w-unit">日目</span>
+          <span id="activityStageBadge" class="w-badge hidden"></span>
+        </div>
+        <div class="w-right">
+          <p class="w-sub-line">
+            次の周年まで あと <span id="activityNextNum" class="w-sub-num font-num">318</span> 日
+          </p>
+          <p class="w-sub-line muted">
+            通算 <span id="activityTargetNum" class="w-sub-num font-num">1000</span> 日まで あと <span id="activityMilestoneDays" class="w-sub-num font-num">222</span> 日
+          </p>
+          <p id="activitySubMessage" class="w-sub-line hidden" style="color:#ffd700;font-weight:700;"></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3段目：さくなだ王国 -->
+    <div id="kingdomHeroBox" class="w-card">
+      <div class="w-top">
+        <span>さくなだ王国</span>
+        <span class="w-meta">【建国】2026/9/26</span>
+      </div>
+      <div class="w-main">
+        <div class="w-left">
+          <span id="kingdomYearText" class="w-big-num font-num">1</span>
+          <span class="w-unit">年目</span>
+          <span class="w-sep">|</span>
+          <span id="kingdomDaysNum" class="w-big-num font-num">79</span>
+          <span class="w-unit">日目</span>
+          <span id="kingdomStageBadge" class="w-badge hidden"></span>
+        </div>
+        <div class="w-right">
+          <p class="w-sub-line">
+            次の記念日まで あと <span id="kingdomNextNum" class="w-sub-num font-num">287</span> 日
+          </p>
+          <p class="w-sub-line muted">
+            通算 <span id="kingdomTargetNum" class="w-sub-num font-num">100</span> 日まで あと <span id="kingdomMilestoneDays" class="w-sub-num font-num">21</span> 日
+          </p>
+          <p id="kingdomSubMessage" class="w-sub-line hidden" style="color:#ffd700;font-weight:700;"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const BIRTHDAY_MONTH = 12;
+    const BIRTHDAY_DAY = 2;
+    const BASE_AGE_ON_2026_BDAY = 10003;
+    const ACTIVITY_START_DATE = '2024-10-27';
+    const KINGDOM_START_DATE = '2026-09-26';
+    const MS_PER_DAY = 24 * 60 * 60 * 1000;
+    const JST_OFFSET_MS = 9 * 60 * 60 * 1000;
+    const SHORT_COUNTDOWN_WINDOW_SEC = 10 * 60;
+    const SPECIAL_MILESTONES = [222, 777];
+
+    let midnightTimerId = null;
+    let shortCountdownTimerId = null;
+
+    function parseJSTDate(ymdStr) {
+      const [y, m, d] = ymdStr.split('-').map(Number);
+      return new Date(Date.UTC(y, m - 1, d));
+    }
+
+    function getTodayJST() {
+      const params = new URLSearchParams(window.location.search);
+      const testDateStr = params.get('testDate');
+      if (testDateStr && /^\d{4}-\d{2}-\d{2}$/.test(testDateStr)) {
+        return parseJSTDate(testDateStr);
+      }
+      const now = new Date();
+      const jstNow = new Date(now.getTime() + JST_OFFSET_MS);
+      return new Date(Date.UTC(jstNow.getUTCFullYear(), jstNow.getUTCMonth(), jstNow.getUTCDate()));
+    }
+
+    function diffDays(fromDate, toDate) {
+      return Math.round((toDate.getTime() - fromDate.getTime()) / MS_PER_DAY);
+    }
+
+    function calcBirthdayStatus(today) {
+      const year = today.getUTCFullYear();
+      const thisYearBday = new Date(Date.UTC(year, BIRTHDAY_MONTH - 1, BIRTHDAY_DAY));
+      const nextBday = today.getTime() >= thisYearBday.getTime()
+        ? new Date(Date.UTC(year + 1, BIRTHDAY_MONTH - 1, BIRTHDAY_DAY))
+        : thisYearBday;
+
+      let age;
+      if (today.getUTCFullYear() === 2026 && today.getUTCMonth() === 11 && today.getUTCDate() < 2) {
+        age = BASE_AGE_ON_2026_BDAY - 1;
+      } else if (today.getUTCFullYear() < 2026) {
+        age = BASE_AGE_ON_2026_BDAY - (2026 - today.getUTCFullYear());
+      } else {
+        const passedThisYear =
+          (today.getUTCMonth() > BIRTHDAY_MONTH - 1) ||
+          (today.getUTCMonth() === BIRTHDAY_MONTH - 1 && today.getUTCDate() >= BIRTHDAY_DAY);
+        age = BASE_AGE_ON_2026_BDAY + (today.getUTCFullYear() - 2026) - (passedThisYear ? 0 : 1);
+      }
+
+      const isToday = (today.getUTCMonth() === BIRTHDAY_MONTH - 1) && (today.getUTCDate() === BIRTHDAY_DAY);
+      const daysUntilNext = isToday ? 0 : Math.max(0, diffDays(today, nextBday));
+      return { age, isToday, daysUntilNext };
+    }
+
+    function calcMilestoneStatus(today, startDateStr) {
+      const startDate = parseJSTDate(startDateStr);
+      const elapsedDays = Math.max(1, diffDays(startDate, today) + 1);
+      const startMonth = startDate.getUTCMonth() + 1;
+      const startDay = startDate.getUTCDate();
+      const year = today.getUTCFullYear();
+      const thisYearAnniv = new Date(Date.UTC(year, startMonth - 1, startDay));
+      const isAnnivToday = (today.getUTCMonth() === startMonth - 1) && (today.getUTCDate() === startDay);
+      const nextAnniv = (today.getTime() > thisYearAnniv.getTime())
+        ? new Date(Date.UTC(year + 1, startMonth - 1, startDay))
+        : thisYearAnniv;
+      const daysUntilAnniv = isAnnivToday ? 0 : Math.max(0, diffDays(today, nextAnniv));
+
+      let completedYears = year - startDate.getUTCFullYear();
+      const beforeStartThisYear =
+        (today.getUTCMonth() < startMonth - 1) ||
+        (today.getUTCMonth() === startMonth - 1 && today.getUTCDate() < startDay);
+      if (beforeStartThisYear) completedYears -= 1;
+
+      return {
+        elapsedDays,
+        daysUntilAnniv,
+        isAnnivToday,
+        currentYearNumber: Math.max(1, completedYears + 1),
+        startMonth,
+        startDay
+      };
+    }
+
+    function getNextMilestone(elapsedDays, firstTarget, stepAfter) {
+      const candidates = [];
+      if (elapsedDays < firstTarget) {
+        candidates.push(firstTarget);
+      } else {
+        candidates.push((Math.floor(elapsedDays / stepAfter) + 1) * stepAfter);
+      }
+      for (const m of SPECIAL_MILESTONES) {
+        if (elapsedDays < m) candidates.push(m);
+      }
+      const nextTarget = Math.min(...candidates);
+      return { target: nextTarget, daysLeft: Math.max(0, nextTarget - elapsedDays) };
+    }
+
+    function formatZeroPadMinSec(totalSeconds) {
+      const safe = Math.max(0, Math.floor(totalSeconds));
+      const mins = String(Math.floor(safe / 60)).padStart(2, '0');
+      const secs = String(safe % 60).padStart(2, '0');
+      return `あと ${mins}分 ${secs}秒`;
+    }
+
+    function getNextAnnualTargetJstMs(nowJstMs, y, month1Based, day) {
+      let targetUtc = Date.UTC(y, month1Based - 1, day, 0, 0, 0, 0);
+      if (nowJstMs >= targetUtc) {
+        targetUtc = Date.UTC(y + 1, month1Based - 1, day, 0, 0, 0, 0);
+      }
+      return targetUtc;
+    }
+
+    function updateShortCountdown() {
+      const countdownEl = document.getElementById('shortCountdownText');
+      if (!countdownEl) return;
+
+      const now = new Date();
+      const jstNow = new Date(now.getTime() + JST_OFFSET_MS);
+      const y = jstNow.getUTCFullYear();
+      const actStart = parseJSTDate(ACTIVITY_START_DATE);
+      const kingStart = parseJSTDate(KINGDOM_START_DATE);
+
+      const targets = [
+        { label: `${BIRTHDAY_MONTH}/${BIRTHDAY_DAY}まで`, targetJstMs: getNextAnnualTargetJstMs(jstNow.getTime(), y, BIRTHDAY_MONTH, BIRTHDAY_DAY) },
+        { label: `${actStart.getUTCMonth() + 1}/${actStart.getUTCDate()}周年まで`, targetJstMs: getNextAnnualTargetJstMs(jstNow.getTime(), y, actStart.getUTCMonth() + 1, actStart.getUTCDate()) },
+        { label: `${kingStart.getUTCMonth() + 1}/${kingStart.getUTCDate()}建国日まで`, targetJstMs: getNextAnnualTargetJstMs(jstNow.getTime(), y, kingStart.getUTCMonth() + 1, kingStart.getUTCDate()) }
+      ];
+
+      const renderOnce = () => {
+        const jstNowMs = new Date().getTime() + JST_OFFSET_MS;
+        let nearest = null;
+        for (const item of targets) {
+          const remSec = Math.floor((item.targetJstMs - jstNowMs) / 1000);
+          if (remSec > 0 && remSec <= SHORT_COUNTDOWN_WINDOW_SEC) {
+            if (!nearest || remSec < nearest.remSec) nearest = { ...item, remSec };
+          }
+        }
+        if (nearest) {
+          countdownEl.classList.remove('hidden');
+          countdownEl.textContent = `${nearest.label} ${formatZeroPadMinSec(nearest.remSec)}`;
+          return true;
+        }
+        countdownEl.classList.add('hidden');
+        countdownEl.textContent = '';
+        return false;
+      };
+
+      if (shortCountdownTimerId !== null) {
+        clearInterval(shortCountdownTimerId);
+        shortCountdownTimerId = null;
+      }
+      if (renderOnce()) {
+        shortCountdownTimerId = setInterval(() => {
+          if (!renderOnce() && shortCountdownTimerId !== null) {
+            clearInterval(shortCountdownTimerId);
+            shortCountdownTimerId = null;
+          }
+        }, 1000);
+      }
+    }
+
+    function scheduleNextMidnightRefresh() {
+      if (midnightTimerId !== null) clearTimeout(midnightTimerId);
+      const now = new Date();
+      const jstNow = new Date(now.getTime() + JST_OFFSET_MS);
+      const nextMidnightJstMs = Date.UTC(jstNow.getUTCFullYear(), jstNow.getUTCMonth(), jstNow.getUTCDate() + 1, 0, 0, 0, 0);
+      const delayMs = Math.max(250, (nextMidnightJstMs - jstNow.getTime()) + 50);
+      midnightTimerId = setTimeout(() => {
+        renderWidget();
+        scheduleNextMidnightRefresh();
+      }, delayMs);
+    }
+
+    function renderWidget() {
+      const today = getTodayJST();
+      const bday = calcBirthdayStatus(today);
+      const activity = calcMilestoneStatus(today, ACTIVITY_START_DATE);
+      const kingdom = calcMilestoneStatus(today, KINGDOM_START_DATE);
+
+      document.getElementById('currentAgeText').textContent = String(bday.age);
+      document.getElementById('nextBirthdayDaysNum').textContent = String(bday.daysUntilNext);
+
+      const ageBox = document.getElementById('ageHeroBox');
+      const ageBadge = document.getElementById('stageBadge');
+      const ageSub = document.getElementById('stageSubMessage');
+      ageBox.classList.toggle('birthday-glow', bday.isToday);
+      ageBadge.classList.toggle('hidden', !bday.isToday);
+      ageSub.classList.toggle('hidden', !bday.isToday);
+      ageBadge.textContent = bday.isToday ? '✨️本日 誕生日✨️' : '';
+      ageSub.textContent = bday.isToday ? '🎉🎂お誕生日おめでとう🎂🎉' : '';
+
+      document.getElementById('activityYearText').textContent = String(activity.currentYearNumber);
+      document.getElementById('activityDaysNum').textContent = String(activity.elapsedDays);
+      document.getElementById('activityNextNum').textContent = activity.isAnnivToday ? '0' : String(activity.daysUntilAnniv);
+      const actMilestone = getNextMilestone(activity.elapsedDays, 1000, 100);
+      document.getElementById('activityTargetNum').textContent = String(actMilestone.target);
+      document.getElementById('activityMilestoneDays').textContent = String(actMilestone.daysLeft);
+
+      const actBox = document.getElementById('activityHeroBox');
+      const actBadge = document.getElementById('activityStageBadge');
+      const actSub = document.getElementById('activitySubMessage');
+      actBox.classList.toggle('birthday-glow', activity.isAnnivToday);
+      actBadge.classList.toggle('hidden', !activity.isAnnivToday);
+      actSub.classList.toggle('hidden', !activity.isAnnivToday);
+      actBadge.textContent = activity.isAnnivToday ? `✨️活動 ${activity.currentYearNumber} 周年✨️` : '';
+      actSub.textContent = activity.isAnnivToday ? `🎉活動 ${activity.currentYearNumber} 周年おめでとう🎉` : '';
+
+      document.getElementById('kingdomYearText').textContent = String(kingdom.currentYearNumber);
+      document.getElementById('kingdomDaysNum').textContent = String(kingdom.elapsedDays);
+      document.getElementById('kingdomNextNum').textContent = kingdom.isAnnivToday ? '0' : String(kingdom.daysUntilAnniv);
+      const kingMilestone = getNextMilestone(kingdom.elapsedDays, 100, 100);
+      document.getElementById('kingdomTargetNum').textContent = String(kingMilestone.target);
+      document.getElementById('kingdomMilestoneDays').textContent = String(kingMilestone.daysLeft);
+
+      const kingBox = document.getElementById('kingdomHeroBox');
+      const kingBadge = document.getElementById('kingdomStageBadge');
+      const kingSub = document.getElementById('kingdomSubMessage');
+      kingBox.classList.toggle('birthday-glow', kingdom.isAnnivToday);
+      kingBadge.classList.toggle('hidden', !kingdom.isAnnivToday);
+      kingSub.classList.toggle('hidden', !kingdom.isAnnivToday);
+      kingBadge.textContent = kingdom.isAnnivToday ? `✨️建国 ${kingdom.currentYearNumber} 周年✨️` : '';
+      kingSub.textContent = kingdom.isAnnivToday ? `🎉建国 ${kingdom.currentYearNumber} 周年おめでとう🎉` : '';
+
+      updateShortCountdown();
+      scheduleNextMidnightRefresh();
+    }
+
+    renderWidget();
+  </script>
+</body>
+</html>
