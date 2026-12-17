@@ -711,7 +711,7 @@
 
   <script>
     const GAS_WEBAPP_URL = 'https://script.google.com/macros/s/AKfycbyRmuxmtDrpDjxI6kDIg_yvTI-OdtOema9J-6FujkbSCaslO500qBYz_ZbqqvE4xL72aA/exec';
-    const CACHE_KEY = 'sakuna_ch_database_cache_v2';
+    const CACHE_KEY = 'sakuna_ch_database_cache_v3';
     const VIEW_MODE_KEY = 'sakuna_ch_database_view_mode_v1';
     const FILTER_CACHE_KEY = 'sakuna_ch_database_filters_v1';
     const THEME_STORAGE_KEY = 'sakuna_ch_database_theme_v1';
@@ -1120,8 +1120,10 @@
         const thumbnail = getYouTubeThumbnailUrl(url);
         const startTime = formatStartTime(r[9]);
         const startMins = parseStartMinutes(startTime);
-        const durNum = Number(String(r[11] ?? '').replace(/,/g, '').trim());
-        const mins = Number.isFinite(durNum) && durNum > 0 ? durNum : 0;
+        const rawDurStr = String(r[11] ?? '').replace(/,/g, '').trim();
+        const durSecs = rawDurStr !== '' && Number.isFinite(Number(rawDurStr)) && Number(rawDurStr) > 0
+          ? Math.floor(Number(rawDurStr))
+          : 0;
 
         const collabPartnersRaw = String(r[12] ?? '').trim();
         const collabPartners = splitCollabNames(collabPartnersRaw);
@@ -1152,7 +1154,7 @@
           thumbnail,
           startTime,
           startMins,
-          mins,
+          mins: durSecs,
           collabPartnersRaw,
           collabPartners,
           isVtuberCollab,
@@ -1187,10 +1189,12 @@
       return list;
     }
 
-    function formatDurationLabel(mins) {
-      if (!mins || mins <= 0) return '時間未計測';
-      const h = Math.floor(mins / 60);
-      const m = mins % 60;
+    function formatDurationLabel(secs) {
+      if (!secs || secs <= 0) return '時間未計測';
+      if (secs < 60) return `${secs}秒`;
+      const totalMins = Math.floor(secs / 60);
+      const h = Math.floor(totalMins / 60);
+      const m = totalMins % 60;
       if (h === 0) return `${m}分`;
       if (m === 0) return `${h}時間`;
       return `${h}時間${m}分`;
@@ -1497,13 +1501,14 @@
       renderFilterChips();
     }
 
-    function matchesDuration(mins, rule) {
+    function matchesDuration(secs, rule) {
       if (!rule) return true;
-      if (!mins || mins <= 0) return false;
-      if (rule === 'under60') return mins < 60;
-      if (rule === '60to120') return mins >= 60 && mins <= 120;
-      if (rule === '120to240') return mins > 120 && mins <= 240;
-      if (rule === 'over240') return mins > 240;
+      if (!secs || secs <= 0) return false;
+      const approxMins = secs / 60;
+      if (rule === 'under60') return approxMins < 60;
+      if (rule === '60to120') return approxMins >= 60 && approxMins <= 120;
+      if (rule === '120to240') return approxMins > 120 && approxMins <= 240;
+      if (rule === 'over240') return approxMins > 240;
       return true;
     }
 
