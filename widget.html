@@ -33,15 +33,13 @@
     }
 
     html, body {
-      width: 100vw;
-      height: 100vh;
+      width: 100%;
+      height: auto; /* 100vhをやめる */
+      margin: 0;
+      padding: 0;
       overflow: hidden;
       font-family: 'Noto Sans JP', sans-serif;
       background-color: #190f16;
-      background-image:
-        radial-gradient(circle at 15% 15%, rgba(205, 135, 185, 0.28) 0%, transparent 48%),
-        radial-gradient(circle at 85% 80%, rgba(158, 88, 138, 0.24) 0%, transparent 52%),
-        linear-gradient(180deg, #21141e 0%, #170e15 100%);
       color: #fff9fc;
     }
 
@@ -56,7 +54,8 @@
 
     .widget-wrap {
       width: 100%;
-      height: 100%;
+      max-width: 100%;
+      aspect-ratio: 7 / 3; /* Nova Launcherの7×3比率に固定 */
       padding: 6px 8px;
       display: grid;
       grid-template-rows: auto repeat(3, minmax(0, 1fr));
