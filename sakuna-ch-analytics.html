@@ -495,7 +495,7 @@
           <div class="glass-card rounded-2xl p-4 sm:p-5 space-y-2.5">
             <div class="flex items-center justify-between">
               <h3 class="font-maru text-base font-bold text-white">最長配信 TOP10</h3>
-              <span class="text-[11px] text-[#f3d7eb]/60 font-medium">長時間枠（5分単位）</span>
+              <span class="text-[11px] text-[#f3d7eb]/60 font-medium">長時間枠（実測秒基準）</span>
             </div>
             <div id="longestList" class="space-y-2 text-xs"></div>
           </div>
@@ -503,7 +503,7 @@
           <div class="glass-card rounded-2xl p-4 sm:p-5 space-y-2.5">
             <div class="flex items-center justify-between">
               <h3 class="font-maru text-base font-bold text-white">最短配信 TOP10</h3>
-              <span class="text-[11px] text-[#f3d7eb]/60 font-medium">短時間枠（5分単位）</span>
+              <span class="text-[11px] text-[#f3d7eb]/60 font-medium">短時間枠（実測秒基準）</span>
             </div>
             <div id="shortestList" class="space-y-2 text-xs"></div>
           </div>
@@ -603,7 +603,7 @@
 
   <script>
     const GAS_WEBAPP_URL = 'https://script.google.com/macros/s/AKfycbyRmuxmtDrpDjxI6kDIg_yvTI-OdtOema9J-6FujkbSCaslO500qBYz_ZbqqvE4xL72aA/exec';
-    const CACHE_KEY = 'sakuna_stats_cache_v18';
+    const CACHE_KEY = 'sakuna_stats_cache_v19';
     const THEME_STORAGE_KEY = 'sakuna_portal_theme_v1';
     const LEGACY_THEME_STORAGE_KEY = 'sakuna_ch_database_theme_v1';
     const TARGET_CHANNEL = 'Sakuna Ch. 結城さくな';
@@ -838,10 +838,11 @@
       return h * 60 + min;
     }
 
-    function addActiveHoursToHeatmap(hourCounts, startTimeStr, durMins) {
+    function addActiveHoursToHeatmap(hourCounts, startTimeStr, durSecs) {
       const startMin = parseStartMinutes(startTimeStr);
-      if (startMin === null || !Number.isFinite(durMins) || durMins <= 0) return;
+      if (startMin === null || !Number.isFinite(durSecs) || durSecs <= 0) return;
 
+      const durMins = durSecs / 60;
       const clampedDur = Math.min(durMins, 1440);
       const endMin = startMin + clampedDur;
 
@@ -909,7 +910,7 @@
       const genreCounts = { ゲーム: 0, 雑談: 0, 歌枠: 0, 企画: 0, その他: 0 };
 
       const weekdayCounts = { 月: 0, 火: 0, 水: 0, 木: 0, 金: 0, 土: 0, 日: 0 };
-      const weekdayMins = { 月: 0, 火: 0, 水: 0, 木: 0, 金: 0, 土: 0, 日: 0 };
+      const weekdaySecs = { 月: 0, 火: 0, 水: 0, 木: 0, 金: 0, 土: 0, 日: 0 };
 
       const hourLabels = [
         '0時','1時','2時','3時','4時','5時','6時','7時','8時','9時','10時','11時',
@@ -928,7 +929,7 @@
         { label: '6h超', min: 360, max: Infinity, count: 0 },
       ];
 
-      const gameMinsMap = new Map();
+      const gameSecsMap = new Map();
       const gameCountMap = new Map();
       const gameHistoryMap = new Map();
       const gameGenreStatsMap = new Map();
@@ -941,7 +942,7 @@
       const streamRecords = [];
       let streamCount = 0;
       let personCollabCount = 0;
-      let totalStreamMins = 0;
+      let totalStreamSecs = 0;
 
       for (const r of rawRows) {
         if (!Array.isArray(r) || r.every((v) => String(v ?? '').trim() === '')) continue;
@@ -955,7 +956,10 @@
         const url = sanitizeUrl(r[5]);
         const kind = String(r[8] ?? '').trim();
         const startTime = r[9];
-        const durNum = Number(String(r[11] ?? '').replace(/,/g, '').trim());
+        const rawDurStr = String(r[11] ?? '').replace(/,/g, '').trim();
+        const durSecs = rawDurStr !== '' && Number.isFinite(Number(rawDurStr)) && Number(rawDurStr) > 0
+          ? Math.floor(Number(rawDurStr))
+          : 0;
         const collabPartnersRaw = String(r[12] ?? '').trim();
         const gameTitle = String(r[13] ?? '').trim();
         const weekdayRaw = r[15];
@@ -1014,52 +1018,53 @@
             }
           }
 
-          if (Number.isFinite(durNum) && durNum > 0) {
-            totalStreamMins += durNum;
+          if (durSecs > 0) {
+            totalStreamSecs += durSecs;
+            const durMins = durSecs / 60;
 
-            if (wd && Object.prototype.hasOwnProperty.call(weekdayMins, wd)) {
-              weekdayMins[wd] += durNum;
+            if (wd && Object.prototype.hasOwnProperty.call(weekdaySecs, wd)) {
+              weekdaySecs[wd] += durSecs;
             }
 
-            addActiveHoursToHeatmap(activeHourCounts, startTime, durNum);
+            addActiveHoursToHeatmap(activeHourCounts, startTime, durSecs);
 
             const bucket = durationBuckets.find((b) =>
-              b.max === Infinity ? durNum > b.min : durNum <= b.max && durNum > (b.min === 0 ? -1 : b.min)
+              b.max === Infinity ? durMins > b.min : durMins <= b.max && durMins > (b.min === 0 ? -1 : b.min)
             );
             if (bucket) bucket.count += 1;
 
             if (gameTitle) {
-              gameMinsMap.set(gameTitle, (gameMinsMap.get(gameTitle) || 0) + durNum);
+              gameSecsMap.set(gameTitle, (gameSecsMap.get(gameTitle) || 0) + durSecs);
             }
 
             if (gameGenre) {
-              const cur = gameGenreStatsMap.get(gameGenre) || { genre: gameGenre, count: 0, mins: 0 };
+              const cur = gameGenreStatsMap.get(gameGenre) || { genre: gameGenre, count: 0, secs: 0 };
               cur.count += 1;
-              cur.mins += durNum;
+              cur.secs += durSecs;
               gameGenreStatsMap.set(gameGenre, cur);
             }
 
-            streamRecords.push({ date, title, mins: durNum });
+            streamRecords.push({ date, title, secs: durSecs });
           } else if (gameGenre) {
-            const cur = gameGenreStatsMap.get(gameGenre) || { genre: gameGenre, count: 0, mins: 0 };
+            const cur = gameGenreStatsMap.get(gameGenre) || { genre: gameGenre, count: 0, secs: 0 };
             cur.count += 1;
             gameGenreStatsMap.set(gameGenre, cur);
           }
         }
       }
 
-      const avgHours = streamCount > 0 ? ((totalStreamMins / 60) / streamCount).toFixed(1) : '0.0';
+      const avgHours = streamCount > 0 ? ((totalStreamSecs / 3600) / streamCount).toFixed(1) : '0.0';
 
       const gameHoursRanking = withCompetitionRanks(
-        Array.from(gameMinsMap.entries())
+        Array.from(gameSecsMap.entries())
           .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'ja'))
           .slice(0, 10)
-          .map(([name, mins]) => ({
+          .map(([name, secs]) => ({
             name,
-            mins,
+            secs,
             history: gameHistoryMap.get(name) || [],
           })),
-        (item) => item.mins
+        (item) => item.secs
       );
 
       const gameCountRanking = withCompetitionRanks(
@@ -1076,8 +1081,8 @@
 
       const gameGenres = withCompetitionRanks(
         Array.from(gameGenreStatsMap.values())
-          .sort((a, b) => b.mins - a.mins || b.count - a.count || a.genre.localeCompare(b.genre, 'ja')),
-        (item) => item.mins
+          .sort((a, b) => b.secs - a.secs || b.count - a.count || a.genre.localeCompare(b.genre, 'ja')),
+        (item) => item.secs
       );
 
       const collabRanking = withCompetitionRanks(
@@ -1096,12 +1101,12 @@
       const extraElementRanking = buildCountRankingFromMap(extraElementCountMap);
 
       const longest = withCompetitionRanks(
-        [...streamRecords].sort((a, b) => b.mins - a.mins).slice(0, 10),
-        (item) => item.mins
+        [...streamRecords].sort((a, b) => b.secs - a.secs).slice(0, 10),
+        (item) => item.secs
       );
       const shortest = withCompetitionRanks(
-        [...streamRecords].sort((a, b) => a.mins - b.mins).slice(0, 10),
-        (item) => item.mins
+        [...streamRecords].sort((a, b) => a.secs - b.secs).slice(0, 10),
+        (item) => item.secs
       );
 
       const genreTotal = genreOrder.reduce((acc, g) => acc + genreCounts[g], 0);
@@ -1114,14 +1119,14 @@
       return {
         summary: [
           { label: '配信回数', value: String(streamCount), unit: '回' },
-          { label: '総配信時間', value: (totalStreamMins / 60).toFixed(1), unit: '時間' },
+          { label: '総配信時間', value: (totalStreamSecs / 3600).toFixed(1), unit: '時間' },
           { label: '平均配信時間', value: avgHours, unit: '時間' },
           { label: 'コラボ回数', value: String(personCollabCount), unit: '回' },
         ],
         weekdays: {
           labels: WEEKDAY_ORDER,
           counts: WEEKDAY_ORDER.map((d) => weekdayCounts[d]),
-          hours: WEEKDAY_ORDER.map((d) => Number((weekdayMins[d] / 60).toFixed(1))),
+          hours: WEEKDAY_ORDER.map((d) => Number((weekdaySecs[d] / 3600).toFixed(1))),
         },
         genres: {
           labels: genreOrder,
@@ -1153,8 +1158,14 @@
       };
     }
 
-    function formatHoursFromMins(mins) {
-      return `${(mins / 60).toFixed(1)} 時間（${mins} 分）`;
+    function formatDurationFromSecs(secs) {
+      const s = Math.max(0, Math.floor(Number(secs) || 0));
+      const h = Math.floor(s / 3600);
+      const m = Math.floor((s % 3600) / 60);
+      const remSec = s % 60;
+      if (h > 0) return `${h}時間${m}分${remSec}秒`;
+      if (m > 0) return `${m}分${remSec}秒`;
+      return `${remSec}秒`;
     }
 
     function renderDateHistoryChips(history) {
@@ -1475,7 +1486,7 @@
             <span class="text-white font-medium break-words leading-snug">${escapeHtml(g.genre)}</span>
           </div>
           <span class="text-[#f3d7eb] font-semibold tabular-nums shrink-0">
-            ${(g.mins / 60).toFixed(1)} 時間（${g.count} 回）
+            ${((g.secs || 0) / 3600).toFixed(1)} 時間（${g.count} 回）
           </span>
         </div>
       `).join('');
@@ -1514,7 +1525,7 @@
             ${renderRankText(row.rank)}
             <span class="text-white font-bold break-words leading-snug">${escapeHtml(row.name)}</span>
           </div>
-          <span class="font-bold text-[#f3d7eb] tabular-nums shrink-0">${(row.mins / 60).toFixed(1)} 時間</span>
+          <span class="font-bold text-[#f3d7eb] tabular-nums shrink-0">${((row.secs || 0) / 3600).toFixed(1)} 時間</span>
         </div>
       `).join('');
 
@@ -1534,7 +1545,7 @@
             ${renderRankText(item.rank)}
             <span class="text-white break-words leading-snug">${escapeHtml(item.title)}</span>
           </div>
-          <span class="text-[#f3d7eb] font-semibold tabular-nums shrink-0">${escapeHtml(formatHoursFromMins(item.mins))}</span>
+          <span class="text-[#f3d7eb] font-semibold tabular-nums shrink-0">${escapeHtml(formatDurationFromSecs(item.secs))}</span>
         </div>
       `).join('');
 
@@ -1544,7 +1555,7 @@
             ${renderRankText(item.rank)}
             <span class="text-white break-words leading-snug">${escapeHtml(item.title)}</span>
           </div>
-          <span class="text-[#f3d7eb] font-semibold tabular-nums shrink-0">${escapeHtml(formatHoursFromMins(item.mins))}</span>
+          <span class="text-[#f3d7eb] font-semibold tabular-nums shrink-0">${escapeHtml(formatDurationFromSecs(item.secs))}</span>
         </div>
       `).join('');
     }
