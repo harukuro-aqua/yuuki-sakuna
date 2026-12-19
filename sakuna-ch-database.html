@@ -13,16 +13,16 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>さくたん チャンネルデータベース🎀🐾</title>
-  <meta name="description" content="さくたんのYouTubeチャンネル「Sakuna Ch. 結城さくな」（※メン限除く）を独自に分類したデータベースです。ジャンルや条件から見たいコンテンツを探してね。" />
+  <meta name="description" content="さくたんのYouTubeチャンネル「Sakuna Ch. 結城さくな」（※メン限除く）を独自に分類したデータベースです。" />
 
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://harukuro-aqua.github.io/yuuki-sakuna/sakuna-ch-database.html" />
   <meta property="og:title" content="さくたん チャンネルデータベース🎀🐾" />
-  <meta property="og:description" content="さくたんのYouTubeチャンネル「Sakuna Ch. 結城さくな」（※メン限除く）を独自に分類したデータベースです。ジャンルや条件から見たいコンテンツを探してね。" />
+  <meta property="og:description" content="さくたんのYouTubeチャンネル「Sakuna Ch. 結城さくな」（※メン限除く）を独自に分類したデータベースです。" />
   <meta property="og:image" content="https://harukuro-aqua.github.io/yuuki-sakuna/ogp-sakuna-ch-database.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="さくたん チャンネルデータベース🎀🐾" />
-  <meta name="twitter:description" content="さくたんのYouTubeチャンネル「Sakuna Ch. 結城さくな」（※メン限除く）を独自に分類したデータベースです。ジャンルや条件から見たいコンテンツを探してね。" />
+  <meta name="twitter:description" content="さくたんのYouTubeチャンネル「Sakuna Ch. 結城さくな」（※メン限除く）を独自に分類したデータベースです。" />
   <meta name="twitter:image" content="https://harukuro-aqua.github.io/yuuki-sakuna/ogp-sakuna-ch-database.jpg" />
 
   <link rel="icon" type="image/png" href="favicon.png" />
@@ -435,7 +435,7 @@
         </h1>
 
         <p class="text-xs sm:text-base text-[#f3d7eb]/90 leading-relaxed">
-          さくたんのYouTubeチャンネル「Sakuna Ch. 結城さくな」（※メン限除く）を独自に分類したデータベースです。ジャンルや条件から見たいコンテンツを探してね。
+          さくたんのYouTubeチャンネル「Sakuna Ch. 結城さくな」（※メン限除く）を独自に分類したデータベースです。
         </p>
       </div>
     </header>
@@ -515,30 +515,21 @@
               </div>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
               <div>
-                <label for="visualSelect" class="block text-xs text-[#f3d7eb]/85 mb-1">ビジュアル</label>
-                <select id="visualSelect" class="form-control w-full rounded-lg px-2.5 text-xs">
+                <label for="yearSelect" class="block text-xs text-[#f3d7eb]/85 mb-1">投稿年</label>
+                <select id="yearSelect" class="form-control w-full rounded-lg px-2.5 text-xs">
                   <option value="">すべて</option>
                 </select>
               </div>
 
               <div>
-                <label for="hairSelect" class="block text-xs text-[#f3d7eb]/85 mb-1">髪型</label>
-                <select id="hairSelect" class="form-control w-full rounded-lg px-2.5 text-xs">
+                <label for="monthSelect" class="block text-xs text-[#f3d7eb]/85 mb-1">投稿月</label>
+                <select id="monthSelect" class="form-control w-full rounded-lg px-2.5 text-xs">
                   <option value="">すべて</option>
                 </select>
               </div>
 
-              <div>
-                <label for="extraElementSelect" class="block text-xs text-[#f3d7eb]/85 mb-1">他要素</label>
-                <select id="extraElementSelect" class="form-control w-full rounded-lg px-2.5 text-xs">
-                  <option value="">すべて</option>
-                </select>
-              </div>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
                 <label for="weekdaySelect" class="block text-xs text-[#f3d7eb]/85 mb-1">投稿曜日</label>
                 <select id="weekdaySelect" class="form-control w-full rounded-lg px-2.5 text-xs">
@@ -561,6 +552,29 @@
                   <option value="60to120">1〜2時間（60〜120分）</option>
                   <option value="120to240">2〜4時間（120〜240分）</option>
                   <option value="over240">4時間以上（240分超）</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div>
+                <label for="visualSelect" class="block text-xs text-[#f3d7eb]/85 mb-1">ビジュアル</label>
+                <select id="visualSelect" class="form-control w-full rounded-lg px-2.5 text-xs">
+                  <option value="">すべて</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="hairSelect" class="block text-xs text-[#f3d7eb]/85 mb-1">髪型</label>
+                <select id="hairSelect" class="form-control w-full rounded-lg px-2.5 text-xs">
+                  <option value="">すべて</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="extraElementSelect" class="block text-xs text-[#f3d7eb]/85 mb-1">他要素</label>
+                <select id="extraElementSelect" class="form-control w-full rounded-lg px-2.5 text-xs">
+                  <option value="">すべて</option>
                 </select>
               </div>
             </div>
@@ -905,6 +919,8 @@
       gameGenre: '',
       gameTitle: '',
       mediaCategory: 'すべて',
+      year: '',
+      month: '',
       weekday: '',
       duration: '',
       sort: 'date_desc',
@@ -924,6 +940,8 @@
           gameGenre: filterState.gameGenre,
           gameTitle: filterState.gameTitle,
           mediaCategory: filterState.mediaCategory,
+          year: filterState.year,
+          month: filterState.month,
           weekday: filterState.weekday,
           duration: filterState.duration,
           sort: filterState.sort,
@@ -956,6 +974,8 @@
         filterState.gameGenre = typeof saved.gameGenre === 'string' ? saved.gameGenre : '';
         filterState.gameTitle = typeof saved.gameTitle === 'string' ? saved.gameTitle : '';
         filterState.mediaCategory = typeof saved.mediaCategory === 'string' ? saved.mediaCategory : 'すべて';
+        filterState.year = typeof saved.year === 'string' ? saved.year : '';
+        filterState.month = typeof saved.month === 'string' ? saved.month : '';
         filterState.weekday = typeof saved.weekday === 'string' ? saved.weekday : '';
         filterState.duration = typeof saved.duration === 'string' ? saved.duration : '';
         filterState.sort = typeof saved.sort === 'string' ? saved.sort : 'date_desc';
@@ -1392,6 +1412,48 @@
       syncMultiSelectOptions('collabPartnerSelect', vtuberPartners, filterState.collabPartner, 'collabPartner');
     }
 
+    function populateYearSelect(items) {
+      const years = Array.from(
+        new Set(
+          items
+            .map((s) => (s.date ? s.date.slice(0, 4) : ''))
+            .filter((y) => /^\d{4}$/.test(y))
+        )
+      ).sort((a, b) => b.localeCompare(a));
+
+      syncMultiSelectOptions('yearSelect', years, filterState.year, 'year');
+    }
+
+    function populateMonthSelect(items) {
+      const target = filterState.year
+        ? items.filter((s) => s.date && s.date.startsWith(`${filterState.year}-`))
+        : items;
+
+      const months = Array.from(
+        new Set(
+          target
+            .map((s) => {
+              const m = s.date ? s.date.match(/^\d{4}-(\d{2})/) : null;
+              return m ? m[1] : '';
+            })
+            .filter(Boolean)
+        )
+      ).sort((a, b) => Number(a) - Number(b));
+
+      const el = document.getElementById('monthSelect');
+      if (!el) return;
+      el.innerHTML = `<option value="">すべて</option>` + months.map((m) => (
+        `<option value="${escapeHtml(m)}">${Number(m)}月</option>`
+      )).join('');
+
+      if (filterState.month && months.includes(filterState.month)) {
+        el.value = filterState.month;
+      } else {
+        filterState.month = '';
+        el.value = '';
+      }
+    }
+
     function getItemsMatchingExcept(items, excludeKey) {
       const kw = filterState.keyword.trim().toLowerCase();
       const isStreamMode = filterState.kind === '配信';
@@ -1415,6 +1477,8 @@
         if (excludeKey !== 'extraElement' && filterState.extraElement && !(Array.isArray(s.extraElements) && s.extraElements.includes(filterState.extraElement))) return false;
         if (isStreamMode && filterState.gameGenre && s.gameGenre !== filterState.gameGenre) return false;
         if (isStreamMode && filterState.gameTitle && s.gameTitle !== filterState.gameTitle) return false;
+        if (filterState.year && (!s.date || !s.date.startsWith(`${filterState.year}-`))) return false;
+        if (filterState.month && (!s.date || s.date.slice(5, 7) !== filterState.month)) return false;
         if (filterState.weekday && s.weekday !== filterState.weekday) return false;
         if (!matchesDuration(s.mins, filterState.duration)) return false;
         return true;
@@ -1496,6 +1560,8 @@
       }
 
       populateVtuberPartnerSelect(items);
+      populateYearSelect(items);
+      populateMonthSelect(items);
       populateVisualHairExtraSelects(items);
       populateGameTitleSelect(items);
       renderFilterChips();
@@ -1681,6 +1747,8 @@
         if (filterState.extraElement && !(Array.isArray(s.extraElements) && s.extraElements.includes(filterState.extraElement))) return false;
         if (isStreamMode && filterState.gameGenre && s.gameGenre !== filterState.gameGenre) return false;
         if (isStreamMode && filterState.gameTitle && s.gameTitle !== filterState.gameTitle) return false;
+        if (filterState.year && (!s.date || !s.date.startsWith(`${filterState.year}-`))) return false;
+        if (filterState.month && (!s.date || s.date.slice(5, 7) !== filterState.month)) return false;
         if (filterState.weekday && s.weekday !== filterState.weekday) return false;
         if (!matchesDuration(s.mins, filterState.duration)) return false;
         return true;
@@ -1723,6 +1791,8 @@
       if (isStreamMode && filterState.gameGenre) activeLabels.push(`ゲームジャンル：${filterState.gameGenre}`);
       if (isStreamMode && filterState.gameTitle) activeLabels.push(`ゲーム：${filterState.gameTitle}`);
       if (applyMediaCategory) activeLabels.push(`動画・ショート：${filterState.mediaCategory}`);
+      if (filterState.year) activeLabels.push(`${filterState.year}年`);
+      if (filterState.month) activeLabels.push(`${Number(filterState.month)}月`);
       if (filterState.weekday) activeLabels.push(`${filterState.weekday}曜`);
       if (filterState.duration) activeLabels.push('長さ指定あり');
 
@@ -1800,10 +1870,17 @@
         applyFiltersAndRender();
       });
 
+      document.getElementById('yearSelect').addEventListener('change', (e) => {
+        filterState.year = e.target.value;
+        populateMonthSelect(allItems);
+        populateVisualHairExtraSelects(allItems);
+        applyFiltersAndRender();
+      });
+
       const bindSelect = (id, key) => {
         document.getElementById(id).addEventListener('change', (e) => {
           filterState[key] = e.target.value;
-          if (key === 'visual' || key === 'hair' || key === 'extraElement') {
+          if (key === 'visual' || key === 'hair' || key === 'extraElement' || key === 'month') {
             populateVisualHairExtraSelects(allItems);
           }
           applyFiltersAndRender();
@@ -1815,6 +1892,7 @@
       bindSelect('hairSelect', 'hair');
       bindSelect('extraElementSelect', 'extraElement');
       bindSelect('gameTitleSelect', 'gameTitle');
+      bindSelect('monthSelect', 'month');
       bindSelect('weekdaySelect', 'weekday');
       bindSelect('durationSelect', 'duration');
       bindSelect('sortSelect', 'sort');
@@ -1831,6 +1909,8 @@
         filterState.gameGenre = '';
         filterState.gameTitle = '';
         filterState.mediaCategory = 'すべて';
+        filterState.year = '';
+        filterState.month = '';
         filterState.weekday = '';
         filterState.duration = '';
         filterState.sort = 'date_desc';
@@ -1842,6 +1922,8 @@
         document.getElementById('sortSelect').value = 'date_desc';
 
         populateVtuberPartnerSelect(allItems);
+        populateYearSelect(allItems);
+        populateMonthSelect(allItems);
         populateVisualHairExtraSelects(allItems);
         populateGameTitleSelect(allItems);
         renderFilterChips();
