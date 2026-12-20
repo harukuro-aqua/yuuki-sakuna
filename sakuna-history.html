@@ -441,25 +441,27 @@
 
     <main class="space-y-6">
       <!-- 年フィルター & 並び替え & ジャンル絞り込み -->
-      <div class="sm:sticky sm:top-2 z-20 flex flex-col items-center gap-2 py-2.5 px-3 rounded-3xl glass-card w-fit max-w-full mx-auto">
-        <div class="flex items-center justify-center gap-1.5 sm:gap-2 flex-wrap">
-          <button type="button" class="filter-btn active px-3.5 py-1 rounded-full text-xs sm:text-sm font-bold cursor-pointer" data-year="ALL">すべて</button>
-          <button type="button" class="filter-btn px-3.5 py-1 rounded-full text-xs sm:text-sm font-bold cursor-pointer" data-year="2024">2024</button>
-          <button type="button" class="filter-btn px-3.5 py-1 rounded-full text-xs sm:text-sm font-bold cursor-pointer" data-year="2025">2025</button>
-          <button type="button" class="filter-btn px-3.5 py-1 rounded-full text-xs sm:text-sm font-bold cursor-pointer" data-year="2026">2026</button>
-          <span class="h-4 w-px bg-[#f3d7eb]/25 mx-0.5" aria-hidden="true"></span>
-          <button type="button" id="sortToggleBtn" class="filter-btn px-3 py-1 rounded-full text-xs sm:text-sm font-bold cursor-pointer" title="並び順を切り替え">
+      <div class="sm:sticky sm:top-2 z-20 flex flex-col items-center gap-2 py-2.5 px-2.5 sm:px-3.5 rounded-3xl glass-card w-full sm:w-fit mx-auto">
+        <!-- 1段目：年フィルター＋並び替え -->
+        <div class="flex items-center justify-center gap-1 sm:gap-1.5 w-full flex-nowrap">
+          <button type="button" class="filter-btn active px-2.5 sm:px-3.5 py-1 rounded-full text-[11px] sm:text-sm font-bold cursor-pointer whitespace-nowrap" data-year="ALL">すべて</button>
+          <button type="button" class="filter-btn px-2.5 sm:px-3.5 py-1 rounded-full text-[11px] sm:text-sm font-bold cursor-pointer whitespace-nowrap" data-year="2024">2024</button>
+          <button type="button" class="filter-btn px-2.5 sm:px-3.5 py-1 rounded-full text-[11px] sm:text-sm font-bold cursor-pointer whitespace-nowrap" data-year="2025">2025</button>
+          <button type="button" class="filter-btn px-2.5 sm:px-3.5 py-1 rounded-full text-[11px] sm:text-sm font-bold cursor-pointer whitespace-nowrap" data-year="2026">2026</button>
+          <span class="h-4 w-px bg-[#f3d7eb]/25 mx-0.5 shrink-0" aria-hidden="true"></span>
+          <button type="button" id="sortToggleBtn" class="filter-btn px-2.5 sm:px-3 py-1 rounded-full text-[11px] sm:text-sm font-bold cursor-pointer whitespace-nowrap" title="並び順を切り替え">
             ↓ 新しい順
           </button>
         </div>
 
-        <div class="flex items-center justify-center gap-1.5 flex-wrap">
-          <button type="button" class="filter-btn genre-btn active px-3 py-0.5 rounded-full text-[11px] sm:text-xs font-bold cursor-pointer" data-genre="ALL">全ジャンル</button>
-          <button type="button" class="filter-btn genre-btn px-3 py-0.5 rounded-full text-[11px] sm:text-xs font-bold cursor-pointer" data-genre="配信">配信</button>
-          <button type="button" class="filter-btn genre-btn px-3 py-0.5 rounded-full text-[11px] sm:text-xs font-bold cursor-pointer" data-genre="動画">動画</button>
-          <button type="button" class="filter-btn genre-btn px-3 py-0.5 rounded-full text-[11px] sm:text-xs font-bold cursor-pointer" data-genre="イベント">イベント</button>
-          <button type="button" class="filter-btn genre-btn px-3 py-0.5 rounded-full text-[11px] sm:text-xs font-bold cursor-pointer" data-genre="グッズ">グッズ</button>
-          <button type="button" class="filter-btn genre-btn px-3 py-0.5 rounded-full text-[11px] sm:text-xs font-bold cursor-pointer" data-genre="その他">その他</button>
+        <!-- 2段目：ジャンル絞り込み（スマホは3列×2行で綺麗に揃える） -->
+        <div class="grid grid-cols-3 sm:flex sm:flex-wrap items-center justify-center gap-1.5 w-full">
+          <button type="button" class="filter-btn genre-btn active px-2.5 sm:px-3 py-1 rounded-full text-[11px] sm:text-xs font-bold cursor-pointer whitespace-nowrap" data-genre="ALL">全ジャンル</button>
+          <button type="button" class="filter-btn genre-btn px-2.5 sm:px-3 py-1 rounded-full text-[11px] sm:text-xs font-bold cursor-pointer" data-genre="配信">配信</button>
+          <button type="button" class="filter-btn genre-btn px-2.5 sm:px-3 py-1 rounded-full text-[11px] sm:text-xs font-bold cursor-pointer" data-genre="動画">動画</button>
+          <button type="button" class="filter-btn genre-btn px-2.5 sm:px-3 py-1 rounded-full text-[11px] sm:text-xs font-bold cursor-pointer" data-genre="イベント">イベント</button>
+          <button type="button" class="filter-btn genre-btn px-2.5 sm:px-3 py-1 rounded-full text-[11px] sm:text-xs font-bold cursor-pointer" data-genre="グッズ">グッズ</button>
+          <button type="button" class="filter-btn genre-btn px-2.5 sm:px-3 py-1 rounded-full text-[11px] sm:text-xs font-bold cursor-pointer" data-genre="その他">その他</button>
         </div>
       </div>
 
