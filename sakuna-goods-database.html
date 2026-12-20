@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-6HCDZB19E9"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-6HCDZB19E9');
+  </script>
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>さくたん グッズデータベース🎀🐾</title>
+  <meta name="description" content="結城さくなの公式グッズ・コラボ・プライズ・特典を企画別・商品別に探せるデータベースです。" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://harukuro-aqua.github.io/yuuki-sakuna/sakuna-goods-database.html" />
+  <meta property="og:title" content="さくたん グッズデータベース🎀🐾" />
+  <meta property="og:description" content="結城さくなの公式グッズ・コラボ・プライズ・特典を企画別・商品別に探せるデータベースです。" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="さくたん グッズデータベース🎀🐾" />
+  <meta name="twitter:description" content="結城さくなの公式グッズ・コラボ・プライズ・特典を企画別・商品別に探せるデータベースです。" />
+
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <link rel="apple-touch-icon" href="favicon.png" />
+
+  <script>
+    (function () {
+      try {
+        const saved =
+          window.localStorage.getItem('sakuna_portal_theme_v1') ||
+          window.localStorage.getItem('sakuna_ch_database_theme_v1');
+        if (saved === 'light') {
+          document.documentElement.setAttribute('data-theme', 'light');
+        } else {
+          document.documentElement.removeAttribute('data-theme');
+        }
+      } catch (_) {}
+    })();
+  </script>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans JP"', 'sans-serif'],
+            maru: ['"Zen Maru Gothic"', '"Noto Sans JP"', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --bg-base: #190f16;
+      --bg-grad:
+        radial-gradient(circle at 15% 12%, rgba(205, 135, 185, 0.28) 0%, transparent 45%),
+        radial-gradient(circle at 85% 28%, rgba(158, 88, 138, 0.24) 0%, transparent 50%),
+        radial-gradient(circle at 50% 88%, rgba(205, 135, 185, 0.16) 0%, transparent 55%),
+        linear-gradient(180deg, #21141e 0%, #170e15 100%);
+      --paw-opacity: 0.035;
+      --text-primary: #fff9fc;
+      --text-muted: #f3d7eb;
+      --text-accent: #f7c8e6;
+      --text-meta-label: rgba(243, 215, 235, 0.65);
+      --text-link: #f7c8e6;
+      --card-bg: rgba(45, 28, 40, 0.66);
+      --card-bg-hover: rgba(62, 37, 54, 0.78);
+      --card-border: rgba(243, 215, 235, 0.16);
+      --card-border-hover: rgba(205, 135, 185, 0.48);
+      --ph-bg: linear-gradient(135deg, rgba(205, 135, 185, 0.22) 0%, rgba(158, 88, 138, 0.14) 50%, rgba(45, 28, 40, 0.9) 100%);
+      --summary-bg: rgba(255, 255, 255, 0.04);
+      --summary-border: rgba(243, 215, 235, 0.12);
+      --badge-bg: rgba(205, 135, 185, 0.25);
+      --badge-text: #f3d7eb;
+      --badge-border: rgba(205, 135, 185, 0.4);
+      --filter-bg: rgba(255, 255, 255, 0.08);
+      --filter-text: #f3d7eb;
+      --filter-border: rgba(243, 215, 235, 0.2);
+      --header-bg: linear-gradient(135deg, rgba(61, 35, 53, 0.9) 0%, rgba(42, 24, 36, 0.88) 55%, rgba(31, 17, 27, 0.92) 100%);
+      --modal-bg: #261621;
+      --input-bg: rgba(42, 24, 36, 0.92);
+    }
+
+    html[data-theme="light"] {
+      --bg-base: #fff6fa;
+      --bg-grad:
+        radial-gradient(circle at 12% 10%, rgba(244, 165, 208, 0.36) 0%, transparent 45%),
+        radial-gradient(circle at 88% 22%, rgba(205, 135, 185, 0.28) 0%, transparent 48%),
+        radial-gradient(circle at 50% 90%, rgba(252, 206, 229, 0.45) 0%, transparent 55%),
+        linear-gradient(180deg, #fff8fb 0%, #fdebf4 100%);
+      --paw-opacity: 0.075;
+      --text-primary: #2d1424;
+      --text-muted: #5c324d;
+      --text-accent: #8f3372;
+      --text-meta-label: #7a4767;
+      --text-link: #8f3372;
+      --card-bg: rgba(255, 255, 255, 0.9);
+      --card-bg-hover: #ffffff;
+      --card-border: rgba(205, 135, 185, 0.34);
+      --card-border-hover: rgba(181, 93, 153, 0.65);
+      --ph-bg: linear-gradient(135deg, #fce7f3 0%, #f7d9ea 55%, #fff5fa 100%);
+      --summary-bg: rgba(255, 255, 255, 0.78);
+      --summary-border: rgba(181, 93, 153, 0.26);
+      --badge-bg: rgba(205, 135, 185, 0.2);
+      --badge-text: #5a2849;
+      --badge-border: rgba(181, 93, 153, 0.42);
+      --filter-bg: rgba(255, 255, 255, 0.88);
+      --filter-text: #5c324d;
+      --filter-border: rgba(205, 135, 185, 0.4);
+      --header-bg: linear-gradient(135deg, #ffffff 0%, #fff0f7 55%, #fce1ee 100%);
+      --modal-bg: #fff8fb;
+      --input-bg: #ffffff;
+    }
+
+    body {
+      background-color: var(--bg-base);
+      background-image: var(--bg-grad);
+      color: var(--text-primary);
+      min-height: 100vh;
+    }
+
+    .paw-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      opacity: var(--paw-opacity);
+      transition: opacity 0.25s ease;
+      background-repeat: repeat;
+      background-size: 360px 360px;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='360' viewBox='0 0 360 360'%3E%3Cg fill='%23cd87b9'%3E%3Cg transform='translate(74 82) rotate(-22) scale(0.86)'%3E%3Cpath d='M0 -14 C16 -14, 29 -3, 27 10 C25 20, 13 22, 4 19 C1.5 18, -1.5 18, -4 19 C-13 22, -25 20, -27 10 C-29 -3, -16 -14, 0 -14 Z'/%3E%3Cellipse cx='-31' cy='-17' rx='8.5' ry='12' transform='rotate(-36 -31 -17)'/%3E%3Cellipse cx='-12' cy='-32' rx='9' ry='13' transform='rotate(-12 -12 -32)'/%3E%3Cellipse cx='12' cy='-32' rx='9' ry='13' transform='rotate(12 12 -32)'/%3E%3Cellipse cx='31' cy='-17' rx='8.5' ry='12' transform='rotate(36 31 -17)'/%3E%3C/g%3E%3Cg transform='translate(268 64) rotate(24) scale(0.58)'%3E%3Cpath d='M-6 -6 L-28 -22 C-38 -25, -45 -15, -44 0 C-43 15, -36 23, -25 19 L-6 6 Z'/%3E%3Cpath d='M6 -6 L28 -22 C38 -25, 45 -15, 44 0 C43 15, 36 23, 25 19 L6 6 Z'/%3E%3Cpath d='M-7 6 L-30 33 L-16 32 L-11 40 L0 9 Z'/%3E%3Cpath d='M7 6 L30 33 L16 32 L11 40 L0 9 Z'/%3E%3Crect x='-7' y='-10' width='14' height='20' rx='5'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+
+    .glass-card {
+      background: var(--card-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--card-border);
+      box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.22);
+      transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+    }
+    .glass-card:hover {
+      background: var(--card-bg-hover);
+      border-color: var(--card-border-hover);
+    }
+
+    .site-header {
+      background-image: var(--header-bg);
+      border-color: var(--card-border);
+    }
+
+    .support-badge {
+      background-color: var(--badge-bg);
+      color: var(--badge-text);
+      border-color: var(--badge-border);
+    }
+
+    .genre-badge {
+      background-color: rgba(205, 135, 185, 0.14);
+      color: var(--text-primary);
+      border: 1px solid var(--card-border);
+    }
+
+    .summary-box {
+      background: var(--summary-bg);
+      border: 1px solid var(--summary-border);
+    }
+
+    .ph-box {
+      background: var(--ph-bg);
+      border-bottom: 1px solid var(--card-border);
+    }
+
+    .tl-title { color: var(--text-primary); }
+    .tl-note { color: var(--text-muted); }
+    .tl-accent { color: var(--text-accent); }
+    .tl-meta-label { color: var(--text-meta-label); }
+    .tl-link { color: var(--text-link); }
+    .tl-divider { border-top: 1px solid var(--card-border); }
+
+    .nav-pill {
+      background: var(--filter-bg);
+      color: var(--filter-text);
+      border: 1px solid var(--filter-border);
+    }
+
+    .filter-btn {
+      background: var(--filter-bg);
+      color: var(--filter-text);
+      border: 1px solid var(--filter-border);
+      transition: all 0.18s ease;
+    }
+    .filter-btn:hover { border-color: var(--card-border-hover); }
+    .filter-btn.active {
+      background: linear-gradient(135deg, #cd87b9, #b55d99);
+      color: #ffffff;
+      border-color: transparent;
+      box-shadow: 0 4px 12px rgba(205, 135, 185, 0.35);
+    }
+
+    .db-input {
+      background: var(--input-bg);
+      color: var(--text-primary);
+      border: 1px solid var(--filter-border);
+      color-scheme: dark;
+    }
+    html[data-theme="light"] .db-input {
+      color-scheme: light;
+    }
+    .db-input option {
+      background-color: var(--modal-bg);
+      color: var(--text-primary);
+    }
+    .db-input::placeholder { color: var(--text-meta-label); }
+    .db-input:focus {
+      outline: none;
+      border-color: #cd87b9;
+      box-shadow: 0 0 0 2px rgba(205, 135, 185, 0.25);
+    }
+
+    .float-menu {
+      background-color: var(--card-bg-hover);
+      border: 1px solid var(--card-border-hover);
+    }
+    html[data-theme="dark"] .float-menu { background-color: rgba(38, 22, 33, 0.96); }
+    html[data-theme="light"] .float-menu { background-color: rgba(255, 250, 252, 0.98); }
+
+    .modal-panel {
+      background: var(--modal-bg);
+      border: 1px solid var(--card-border-hover);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-[#cd87b9] selection:text-white">
+  <div class="paw-bg" aria-hidden="true"></div>
+
+  <div class="relative z-10 max-w-[1060px] mx-auto px-4 sm:px-8 py-6 sm:py-9">
+
+    <div class="flex items-center justify-end gap-2 mb-5">
+      <button type="button" id="themeToggleBtn" class="nav-pill inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-1.5 sm:py-2 rounded-full text-xs sm:text-sm font-medium transition cursor-pointer">
+        <span id="themeToggleIcon">☀️</span>
+        <span id="themeToggleLabel">ライト表示</span>
+      </button>
+
+      <div class="relative">
+        <button type="button" id="sitemapMenuBtn" aria-expanded="false" aria-controls="sitemapFloatMenu" aria-label="メニューを開く" class="nav-pill inline-flex items-center gap-1.5 px-3.5 py-1.5 sm:py-2 rounded-full text-xs sm:text-sm font-bold transition cursor-pointer">
+          <span aria-hidden="true">☰</span>
+          <span>メニュー</span>
+        </button>
+
+        <div id="sitemapFloatMenu" class="float-menu hidden absolute right-0 mt-2 w-fit min-w-[240px] rounded-2xl p-2 backdrop-blur-md shadow-xl z-30 space-y-1 text-xs sm:text-sm">
+          <a href="index.html" class="flex items-center justify-between gap-3 px-3 py-2 rounded-xl font-medium tl-note hover:bg-[#cd87b9]/15 transition whitespace-nowrap"><span>さくたん 応援ポータル🎀🐾</span></a>
+          <a href="sakuna-profile.html" class="flex items-center justify-between gap-3 px-3 py-2 rounded-xl font-medium tl-note hover:bg-[#cd87b9]/15 transition whitespace-nowrap"><span>さくたん 紹介🎀🐾</span></a>
+          <a href="sakuna-history.html" class="flex items-center justify-between gap-3 px-3 py-2 rounded-xl font-medium tl-note hover:bg-[#cd87b9]/15 transition whitespace-nowrap"><span>さくたん ヒストリー🎀🐾</span></a>
+          <a href="sakuna-goods-database.html" aria-current="page" class="flex items-center justify-between gap-3 px-3 py-2 rounded-xl font-bold text-white bg-[#cd87b9] whitespace-nowrap"><span>さくたん グッズDB🎀🐾</span><span class="text-[10px] shrink-0">表示中</span></a>
+          <a href="sakuna-ch-database.html" class="flex items-center justify-between gap-3 px-3 py-2 rounded-xl font-medium tl-note hover:bg-[#cd87b9]/15 transition whitespace-nowrap"><span>さくたん チャンネルデータベース🎀🐾</span></a>
+          <a href="yuuki-sakuna-utawaku-list.html" class="flex items-center justify-between gap-3 px-3 py-2 rounded-xl font-medium tl-note hover:bg-[#cd87b9]/15 transition whitespace-nowrap"><span>さくたん 歌枠リスト🎀🐾</span></a>
+          <a href="sakuna-ch-analytics.html" class="flex items-center justify-between gap-3 px-3 py-2 rounded-xl font-medium tl-note hover:bg-[#cd87b9]/15 transition whitespace-nowrap"><span>さくたん 配信まとめ🎀🐾</span></a>
+          <a href="sakuna-gourmet.html" class="flex items-center justify-between gap-3 px-3 py-2 rounded-xl font-medium tl-note hover:bg-[#cd87b9]/15 transition whitespace-nowrap"><span>さくたん 推し飯・グルメメモ🎀🐾</span></a>
+          <a href="special-posts.html" class="flex items-center justify-between gap-3 px-3 py-2 rounded-xl font-medium tl-note hover:bg-[#cd87b9]/15 transition whitespace-nowrap"><span>さくたん 特別な節目の投稿まとめ 🎀🐾</span></a>
+        </div>
+      </div>
+    </div>
+
+    <header class="site-header relative rounded-2xl p-4 sm:p-6 mb-5 overflow-hidden border shadow-xl">
+      <div class="pointer-events-none absolute -top-12 -right-12 w-36 h-36 rounded-full bg-[#cd87b9]/20 blur-2xl"></div>
+      <div class="pointer-events-none absolute -bottom-14 -left-10 w-32 h-32 rounded-full bg-[#9e588a]/25 blur-2xl"></div>
+
+      <div class="relative z-10">
+        <span class="support-badge inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs sm:text-sm font-medium tracking-wider border mb-3">
+          <span>🎀🐾</span>
+          <span>非公式ファンサイト</span>
+        </span>
+        <h1 class="font-maru text-2xl sm:text-4xl font-bold tl-title leading-snug mb-2">さくたん グッズデータベース🎀🐾</h1>
+        <p class="text-xs sm:text-base tl-note leading-relaxed">公式グッズ・コラボ・プライズ・特典を企画別／商品別にまとめています。画像は順次追加予定です。</p>
+      </div>
+    </header>
+
+    <section id="summaryStats" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mb-5"></section>
+
+    <main class="space-y-5">
+      <section class="glass-card rounded-2xl p-3.5 sm:p-4 space-y-3">
+        <div class="flex flex-col sm:flex-row sm:items-center gap-2.5 justify-between">
+          <div class="inline-flex rounded-full p-1 summary-box self-start">
+            <button type="button" id="viewPlansBtn" class="filter-btn active px-3.5 py-1 rounded-full text-xs sm:text-sm font-bold cursor-pointer whitespace-nowrap">企画一覧（29）</button>
+            <button type="button" id="viewProductsBtn" class="filter-btn px-3.5 py-1 rounded-full text-xs sm:text-sm font-bold cursor-pointer whitespace-nowrap">商品一覧（168）</button>
+          </div>
+
+          <div class="flex items-center gap-2 flex-1 sm:max-w-[440px]">
+            <input type="search" id="searchInput" placeholder="企画名・商品名・イラストレーターで検索..." class="db-input w-full px-3.5 py-1.5 rounded-full text-xs sm:text-sm" />
+            <select id="sortSelect" class="db-input px-3 py-1.5 rounded-full text-xs font-bold shrink-0 cursor-pointer">
+              <option value="desc">新しい順</option>
+              <option value="asc">古い順</option>
+              <option value="price_desc">価格が高い順</option>
+              <option value="price_asc">価格が安い順</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="space-y-2 pt-1 tl-divider">
+          <div class="flex items-center gap-1.5 flex-wrap">
+            <span class="text-[11px] tl-meta-label font-bold w-10 shrink-0">年</span>
+            <div id="yearFilters" class="flex items-center gap-1 flex-wrap"></div>
+          </div>
+
+          <div class="flex items-center gap-1.5 flex-wrap">
+            <span class="text-[11px] tl-meta-label font-bold w-10 shrink-0">区分</span>
+            <div id="kubunFilters" class="flex items-center gap-1 flex-wrap"></div>
+            <span class="h-3.5 w-px bg-[#cd87b9]/35 mx-1" aria-hidden="true"></span>
+            <div id="formFilters" class="flex items-center gap-1 flex-wrap"></div>
+          </div>
+
+          <div id="productGenreRow" class="flex items-center gap-1.5 flex-wrap hidden">
+            <span class="text-[11px] tl-meta-label font-bold w-10 shrink-0">種類</span>
+            <div id="genreFilters" class="flex items-center gap-1 flex-wrap"></div>
+          </div>
+        </div>
+      </section>
+
+      <div class="flex items-center justify-between px-1">
+        <p id="resultCount" class="text-xs sm:text-sm tl-note font-medium"></p>
+        <button type="button" id="resetFilterBtn" class="text-xs tl-link hover:underline cursor-pointer hidden">絞り込みをリセット</button>
+      </div>
+
+      <div id="listContainer"></div>
+    </main>
+
+    <footer class="mt-12 pt-6 tl-divider text-center space-y-4">
+      <div class="inline-flex items-center justify-center gap-3.5 px-5 py-2 rounded-full summary-box">
+        <span class="text-xs sm:text-sm tl-note font-medium">Created by <span class="font-maru font-bold tl-title">はるくろ⚓️🎀🐾</span></span>
+        <a href="https://x.com/harukuro_aqua" target="_blank" rel="noopener noreferrer" aria-label="X プロフィールへ" title="X (@harukuro_aqua)" class="w-7 h-7 rounded-full bg-[#c772ae] hover:bg-[#b55e9c] text-white flex items-center justify-center transition">
+          <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+          </svg>
+        </a>
+      </div>
+      <p class="text-[11px] tl-meta-label leading-relaxed">
+        ※本ページはファン個人による非公式サイトです。<br />
+        ※価格・仕様・発送時期等は記録時点の情報に基づきます。
+      </p>
+    </footer>
+  </div>
+
+  <div id="detailModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/65 backdrop-blur-sm" role="dialog" aria-modal="true">
+    <div class="modal-panel relative w-full max-w-[600px] max-h-[88vh] overflow-y-auto rounded-2xl shadow-2xl">
+      <button type="button" id="modalCloseBtn" aria-label="閉じる" class="sticky top-3 float-right mr-3 z-10 w-8 h-8 rounded-full bg-black/50 hover:bg-black/70 text-white flex items-center justify-center cursor-pointer text-sm">✕</button>
+      <div id="modalBody" class="p-4 sm:p-6 space-y-4"></div>
+    </div>
+  </div>
+
+  <script>
+    const API_URL = 'https://script.google.com/macros/s/AKfycbx0SLyWc2Uqj3NV0P8rnuhq9rzAUXb5MQwtdDWCdA5N27C650pshAKuvKHCKk4DNNbJOQ/exec';
+    const DATA_CACHE_KEY = 'sakuna_goods_db_cache_v1';
+    const DATA_CACHE_TTL_MS = 10 * 60 * 1000;
+
+    let PLANS = [];
+    let PRODUCTS = [];
+    let PLAN_MAP = {};
+    let PRODUCTS_BY_PLAN = {};
+
+    const THEME_KEY = 'sakuna_portal_theme_v1';
+    const LEGACY_THEME_KEY = 'sakuna_ch_database_theme_v1';
+
+    function syncThemeUi() {
+      const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+      document.getElementById('themeToggleIcon').textContent = isLight ? '🌙' : '☀️';
+      document.getElementById('themeToggleLabel').textContent = isLight ? 'ダーク表示' : 'ライト表示';
+      document.querySelectorAll('.db-input option').forEach(opt => {
+        opt.style.backgroundColor = isLight ? '#fff8fb' : '#261621';
+        opt.style.color = isLight ? '#2d1424' : '#fff9fc';
+      });
+    }
+
+    (function () {
+      syncThemeUi();
+      document.getElementById('themeToggleBtn').addEventListener('click', () => {
+        const nextIsLight = document.documentElement.getAttribute('data-theme') !== 'light';
+        if (nextIsLight) {
+          document.documentElement.setAttribute('data-theme', 'light');
+          try { localStorage.setItem(THEME_KEY, 'light'); localStorage.setItem(LEGACY_THEME_KEY, 'light'); } catch (_) {}
+        } else {
+          document.documentElement.removeAttribute('data-theme');
+          try { localStorage.setItem(THEME_KEY, 'dark'); localStorage.setItem(LEGACY_THEME_KEY, 'dark'); } catch (_) {}
+        }
+        syncThemeUi();
+      });
+
+      const btn = document.getElementById('sitemapMenuBtn');
+      const menu = document.getElementById('sitemapFloatMenu');
+      const closeMenu = () => { menu.classList.add('hidden'); btn.setAttribute('aria-expanded', 'false'); };
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const isOpen = !menu.classList.contains('hidden');
+        if (isOpen) closeMenu(); else { menu.classList.remove('hidden'); btn.setAttribute('aria-expanded', 'true'); }
+      });
+      document.addEventListener('click', (e) => { if (!menu.contains(e.target) && !btn.contains(e.target)) closeMenu(); });
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { closeMenu(); closeModal(); } });
+    })();
+
+    function esc(str) {
+      return String(str || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    function fmtPrice(val, isLottery = false) {
+      if (val === null || val === undefined || isNaN(val)) return '';
+      if (val === 0) return isLottery ? '' : '特典';
+      return `¥${Number(val).toLocaleString('ja-JP')}`;
+    }
+
+    function formatShippingRow(text) {
+      const raw = String(text || '').trim();
+      if (!raw) return null;
+
+      const monthMap = {
+        Jan: '1月', Feb: '2月', Mar: '3月', Apr: '4月', May: '5月', Jun: '6月',
+        Jul: '7月', Aug: '8月', Sep: '9月', Oct: '10月', Nov: '11月', Dec: '12月'
+      };
+      let normalized = raw;
+      const gmtMatch = raw.match(/^(?:[A-Za-z]{3}\s+)?([A-Za-z]{3})\s+(\d{1,2})\s+(\d{4})/);
+      if (gmtMatch && monthMap[gmtMatch[1]]) {
+        normalized = `${gmtMatch[3]}年${monthMap[gmtMatch[1]]}${Number(gmtMatch[2])}日`;
+      } else {
+        normalized = normalized.replace(/^(?:発送は?|お届けは?)\s*/u, '');
+      }
+
+      if (/発売/.test(normalized) && !/発送/.test(normalized)) {
+        return { label: '発売', value: normalized };
+      }
+      if (/発送/.test(normalized)) {
+        const val = normalized.endsWith('予定') || normalized.endsWith('頃') || normalized.endsWith('開始') ? normalized : `${normalized}予定`;
+        return { label: '発売', value: val };
+      }
+      if (/到着|配布|開始|順次/.test(normalized)) {
+        return { label: '発売', value: normalized };
+      }
+      return { label: '発売', value: `${normalized}発送予定` };
+    }
+
+    const state = {
+      view: 'plans',
+      year: 'ALL',
+      kubun: 'ALL',
+      form: 'ALL',
+      genre: 'ALL',
+      q: '',
+      sort: 'desc'
+    };
+
+    function buildChips(containerId, items, key) {
+      const el = document.getElementById(containerId);
+      el.innerHTML = items.map(val => `
+        <button type="button" data-val="${esc(val)}" class="filter-btn px-2.5 py-0.5 rounded-full text-[11px] font-bold cursor-pointer ${state[key] === val ? 'active' : ''}">${val === 'ALL' ? 'すべて' : esc(val)}</button>
+      `).join('');
+      el.querySelectorAll('button').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state[key] = btn.dataset.val;
+          el.querySelectorAll('button').forEach(b => b.classList.toggle('active', b === btn));
+          render();
+        });
+      });
+    }
+
+    function initFilters() {
+      const years = ['ALL', ...Array.from(new Set(PLANS.map(p => p.year).filter(Boolean))).sort()];
+      const kubuns = ['ALL', ...Array.from(new Set(PLANS.map(p => p.kubun).filter(Boolean)))];
+      const forms = ['ALL', ...Array.from(new Set(PLANS.map(p => p.form).filter(Boolean)))];
+      const rawGenres = Array.from(new Set(PRODUCTS.map(p => p.genre).filter(Boolean)));
+      const preferredOrder = ['アクスタ', '缶バッジ', 'キーホルダー', 'タペストリー', 'ぬいぐるみ', 'アパレル', 'ステッカー', '食品', 'CD・書籍', 'その他'];
+      rawGenres.sort((a, b) => {
+        if (a === 'その他') return 1;
+        if (b === 'その他') return -1;
+        const ia = preferredOrder.indexOf(a);
+        const ib = preferredOrder.indexOf(b);
+        if (ia !== -1 && ib !== -1) return ia - ib;
+        if (ia !== -1) return -1;
+        if (ib !== -1) return 1;
+        return a.localeCompare(b, 'ja');
+      });
+      const genres = ['ALL', ...rawGenres];
+
+      buildChips('yearFilters', years, 'year');
+      buildChips('kubunFilters', kubuns, 'kubun');
+      buildChips('formFilters', forms, 'form');
+      buildChips('genreFilters', genres, 'genre');
+    }
+
+    function updateSummaryStats() {
+      const orderCount = PLANS.filter(p => p.form === '受注' || p.form === '予約').length;
+      const eventCount = PLANS.filter(p => /POP-UP|ROUND1|アニメイト|すいぞくかん|推し旅/.test(p.title)).length;
+      document.getElementById('summaryStats').innerHTML = [
+        ['総企画数', PLANS.length, '件'],
+        ['総アイテム数', PRODUCTS.length, '点'],
+        ['受注・予約', orderCount, '件'],
+        ['イベント・店舗', eventCount, '件'],
+      ].map(([label, num, unit]) => `
+        <div class="glass-card rounded-xl px-3.5 py-2.5 flex items-baseline justify-between gap-2">
+          <div class="text-xs tl-meta-label font-medium truncate">${label}</div>
+          <div class="font-maru text-lg sm:text-2xl font-bold tl-title leading-tight tabular-nums shrink-0">${num}<span class="text-xs font-normal tl-note ml-0.5">${unit}</span></div>
+        </div>
+      `).join('');
+    }
+
+    function applyData(payload) {
+      PLANS = Array.isArray(payload.plans) ? payload.plans : [];
+      PRODUCTS = Array.isArray(payload.products) ? payload.products : [];
+      PLAN_MAP = Object.fromEntries(PLANS.map(p => [p.id, p]));
+      PRODUCTS_BY_PLAN = {};
+      PRODUCTS.forEach(p => {
+        if (!PRODUCTS_BY_PLAN[p.planId]) PRODUCTS_BY_PLAN[p.planId] = [];
+        PRODUCTS_BY_PLAN[p.planId].push(p);
+      });
+      document.getElementById('viewPlansBtn').textContent = `企画一覧（${PLANS.length}）`;
+      document.getElementById('viewProductsBtn').textContent = `商品一覧（${PRODUCTS.length}）`;
+      updateSummaryStats();
+      initFilters();
+      render();
+    }
+
+    async function loadGoodsData() {
+      const container = document.getElementById('listContainer');
+      try {
+        const raw = window.sessionStorage.getItem(DATA_CACHE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && parsed.data && (Date.now() - parsed.ts) < DATA_CACHE_TTL_MS) {
+            applyData(parsed.data);
+            return;
+          }
+        }
+      } catch (_) {}
+
+      container.innerHTML = `<div class="glass-card rounded-2xl p-8 text-center text-sm tl-note">グッズデータを読み込み中...</div>`;
+      try {
+        const res = await fetch(API_URL, { cache: 'no-store' });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        try {
+          window.sessionStorage.setItem(DATA_CACHE_KEY, JSON.stringify({ ts: Date.now(), data }));
+        } catch (_) {}
+        applyData(data);
+      } catch (err) {
+        container.innerHTML = `<div class="glass-card rounded-2xl p-8 text-center text-sm tl-note">データの取得に失敗したわ。時間をおいて再読み込みしてみてな。</div>`;
+      }
+    }
+
+    document.getElementById('viewPlansBtn').addEventListener('click', () => {
+      state.view = 'plans';
+      document.getElementById('viewPlansBtn').classList.add('active');
+      document.getElementById('viewProductsBtn').classList.remove('active');
+      document.getElementById('productGenreRow').classList.add('hidden');
+      render();
+    });
+
+    document.getElementById('viewProductsBtn').addEventListener('click', () => {
+      state.view = 'products';
+      document.getElementById('viewProductsBtn').classList.add('active');
+      document.getElementById('viewPlansBtn').classList.remove('active');
+      document.getElementById('productGenreRow').classList.remove('hidden');
+      render();
+    });
+
+    document.getElementById('searchInput').addEventListener('input', (e) => {
+      state.q = e.target.value.trim().toLowerCase();
+      render();
+    });
+
+    document.getElementById('sortSelect').addEventListener('change', (e) => {
+      state.sort = e.target.value;
+      render();
+    });
+
+    document.getElementById('resetFilterBtn').addEventListener('click', () => {
+      state.year = 'ALL'; state.kubun = 'ALL'; state.form = 'ALL'; state.genre = 'ALL'; state.q = '';
+      document.getElementById('searchInput').value = '';
+      ['yearFilters', 'kubunFilters', 'formFilters', 'genreFilters'].forEach(id => {
+        document.getElementById(id).querySelectorAll('button').forEach(b => b.classList.toggle('active', b.dataset.val === 'ALL'));
+      });
+      render();
+    });
+
+    function planMatches(p) {
+      if (state.year !== 'ALL' && p.year !== state.year) return false;
+      if (state.kubun !== 'ALL' && p.kubun !== state.kubun) return false;
+      if (state.form !== 'ALL' && p.form !== state.form) return false;
+      if (state.q) {
+        const items = PRODUCTS_BY_PLAN[p.id] || [];
+        const hay = [p.title, p.desc, p.venue, p.bonus, ...items.map(i => i.name + ' ' + i.illustrator)].join(' ').toLowerCase();
+        if (!hay.includes(state.q)) return false;
+      }
+      return true;
+    }
+
+    function productMatches(prod) {
+      const p = PLAN_MAP[prod.planId] || {};
+      if (state.year !== 'ALL' && p.year !== state.year) return false;
+      if (state.kubun !== 'ALL' && p.kubun !== state.kubun) return false;
+      if (state.form !== 'ALL' && p.form !== state.form) return false;
+      if (state.genre !== 'ALL' && prod.genre !== state.genre) return false;
+      if (state.q) {
+        const hay = [prod.name, prod.desc, prod.illustrator, p.title || ''].join(' ').toLowerCase();
+        if (!hay.includes(state.q)) return false;
+      }
+      return true;
+    }
+
+    function render() {
+      const container = document.getElementById('listContainer');
+      const isFiltered = state.year !== 'ALL' || state.kubun !== 'ALL' || state.form !== 'ALL' || state.genre !== 'ALL' || Boolean(state.q);
+      document.getElementById('resetFilterBtn').classList.toggle('hidden', !isFiltered);
+
+      if (state.view === 'plans') {
+        const list = PLANS.filter(planMatches).sort((a, b) => {
+          if (state.sort === 'asc') return a.sortDate.localeCompare(b.sortDate);
+          return b.sortDate.localeCompare(a.sortDate);
+        });
+        document.getElementById('resultCount').textContent = `表示中：${list.length} / ${PLANS.length} 企画`;
+
+        if (!list.length) {
+          container.innerHTML = `<div class="glass-card rounded-2xl p-8 text-center text-sm tl-note">該当する企画が見つかりませんでした。</div>`;
+          return;
+        }
+
+        container.className = 'grid grid-cols-1 md:grid-cols-2 gap-4 items-start';
+        container.innerHTML = list.map(p => {
+          const items = PRODUCTS_BY_PLAN[p.id] || [];
+          const isLottery = /くじ/.test(p.title);
+          const mediaHtml = p.img
+            ? `<button type="button" onclick="openPlanModal('${p.id}')" class="ph-box relative w-full aspect-[16/9] overflow-hidden cursor-pointer block text-left">
+                 <img src="${esc(p.img)}" alt="${esc(p.title)}" class="w-full h-full object-cover" loading="lazy" />
+               </button>`
+            : '';
+
+          const shipRow = formatShippingRow(p.shipping);
+          const listItemsHtml = items.map(it => {
+            const priceText = fmtPrice(it.price, isLottery);
+            return `
+              <li class="flex items-baseline justify-between gap-3 text-[11px] leading-snug">
+                <button type="button" onclick="openProductModal('${it.id}')" class="text-left tl-link hover:underline cursor-pointer flex-1 min-w-0">${esc(it.name)}</button>
+                ${priceText ? `<span class="tl-meta-label shrink-0 tabular-nums text-right">${esc(priceText)}</span>` : ''}
+              </li>
+            `;
+          }).join('');
+
+          return `
+            <article class="glass-card rounded-2xl overflow-hidden flex flex-col">
+              ${mediaHtml}
+              <div class="p-4 flex-1 flex flex-col gap-2.5">
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <span class="tl-accent font-maru text-[11px] font-bold">${esc(p.sortDate)}</span>
+                  ${p.kubun ? `<span class="genre-badge px-2 py-0.5 rounded-full text-[10px] font-bold">${esc(p.kubun)}</span>` : ''}
+                  ${p.form ? `<span class="support-badge px-2 py-0.5 rounded-full text-[10px] font-medium border">${esc(p.form)}</span>` : ''}
+                </div>
+                <h2 class="font-maru text-sm sm:text-base font-bold tl-title leading-snug">
+                  <button type="button" onclick="openPlanModal('${p.id}')" class="text-left hover:underline cursor-pointer">${esc(p.title)}</button>
+                </h2>
+                <div class="summary-box rounded-xl px-3 py-2 text-[11px] leading-relaxed space-y-1">
+                  ${p.period ? `<div class="flex gap-2"><span class="tl-meta-label shrink-0 w-9">期間</span><span class="tl-title">${esc(p.period)}</span></div>` : ''}
+                  ${shipRow ? `<div class="flex gap-2"><span class="tl-meta-label shrink-0 w-9">${esc(shipRow.label)}</span><span class="tl-title">${esc(shipRow.value)}</span></div>` : ''}
+                  ${p.venue ? `<div class="flex gap-2"><span class="tl-meta-label shrink-0 w-9">場所</span><span class="tl-title">${esc(p.venue)}</span></div>` : ''}
+                </div>
+                ${items.length ? `
+                  <div class="summary-box rounded-xl px-3 py-2.5 space-y-1.5">
+                    <div class="text-[11px] font-bold tl-accent flex items-center justify-between">
+                      <span>内訳</span>
+                      <span class="text-[10px] tl-meta-label tabular-nums">${items.length}点</span>
+                    </div>
+                    <ul class="space-y-1 pt-1 tl-divider">${listItemsHtml}</ul>
+                  </div>
+                ` : ''}
+              </div>
+            </article>
+          `;
+        }).join('');
+      } else {
+        const list = PRODUCTS.filter(productMatches).sort((a, b) => {
+          const pa = PLAN_MAP[a.planId] || { sortDate: '' };
+          const pb = PLAN_MAP[b.planId] || { sortDate: '' };
+          if (state.sort === 'price_desc') return (b.price ?? -1) - (a.price ?? -1);
+          if (state.sort === 'price_asc') return (a.price ?? 9999999) - (b.price ?? 9999999);
+          if (state.sort === 'asc') return pa.sortDate.localeCompare(pb.sortDate);
+          return pb.sortDate.localeCompare(pa.sortDate);
+        });
+        document.getElementById('resultCount').textContent = `表示中：${list.length} / ${PRODUCTS.length} 点`;
+
+        if (!list.length) {
+          container.innerHTML = `<div class="glass-card rounded-2xl p-8 text-center text-sm tl-note">該当する商品が見つかりませんでした。</div>`;
+          return;
+        }
+
+        container.className = 'grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3 items-start';
+        container.innerHTML = list.map(it => {
+          const p = PLAN_MAP[it.planId] || {};
+          const isLottery = /くじ/.test(p.title || '');
+          const priceText = fmtPrice(it.price, isLottery);
+          const thumbHtml = it.img
+            ? `<div class="ph-box relative w-full aspect-[16/9] overflow-hidden">
+                 <img src="${esc(it.img)}" alt="${esc(it.name)}" class="w-full h-full object-cover" loading="lazy" />
+               </div>`
+            : '';
+          return `
+            <article onclick="openProductModal('${it.id}')" class="glass-card rounded-2xl overflow-hidden flex flex-col cursor-pointer">
+              ${thumbHtml}
+              <div class="p-3 flex-1 flex flex-col gap-1.5">
+                <div class="flex items-center gap-1 flex-wrap">
+                  <span class="genre-badge px-1.5 py-0.5 rounded-full text-[9px] font-bold">${esc(it.genre)}</span>
+                  <span class="text-[9px] tl-meta-label">${esc(it.kind)}</span>
+                  ${it.random ? `<span class="px-1.5 py-0.5 rounded text-[9px] font-bold bg-amber-400/90 text-amber-950">ランダム</span>` : ''}
+                </div>
+                <h3 class="font-maru text-xs sm:text-sm font-bold tl-title leading-snug">${esc(it.name)}</h3>
+                ${p.title ? `<p class="text-[10px] tl-meta-label truncate">${esc(p.title)}</p>` : ''}
+                <div class="mt-auto pt-1 flex items-center justify-between gap-2">
+                  <span class="text-[11px] font-bold tl-accent tabular-nums">${priceText || '—'}</span>
+                  <span class="text-[9px] tl-meta-label shrink-0">${esc(p.sortDate ? p.sortDate.slice(0, 7) : '')}</span>
+                </div>
+              </div>
+            </article>
+          `;
+        }).join('');
+      }
+    }
+
+    const modal = document.getElementById('detailModal');
+    const modalBody = document.getElementById('modalBody');
+    function openModal(html) {
+      modalBody.innerHTML = html;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeModal() {
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+    document.getElementById('modalCloseBtn').addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+
+    window.openPlanModal = function (pid) {
+      const p = PLAN_MAP[pid];
+      if (!p) return;
+      const items = PRODUCTS_BY_PLAN[pid] || [];
+      const isLottery = /くじ/.test(p.title);
+      const shipRow = formatShippingRow(p.shipping);
+      const linkButtons = [...p.urls, ...p.xUrls].map(u => `
+        <a href="${esc(u.url)}" target="_blank" rel="noopener noreferrer" class="nav-pill inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-bold hover:border-[#cd87b9]">${esc(u.label)} ↗</a>
+      `).join('');
+
+      openModal(`
+        <div class="space-y-3">
+          <div class="flex items-center gap-1.5 flex-wrap">
+            ${p.kubun ? `<span class="genre-badge px-2 py-0.5 rounded-full text-[10px] font-bold">${esc(p.kubun)}</span>` : ''}
+            ${p.form ? `<span class="support-badge px-2 py-0.5 rounded-full text-[10px] font-medium border">${esc(p.form)}</span>` : ''}
+            ${p.status ? `<span class="text-[10px] tl-meta-label ml-auto">確認：${esc(p.status)}</span>` : ''}
+          </div>
+          <h2 class="font-maru text-lg sm:text-xl font-bold tl-title leading-snug">${esc(p.title)}</h2>
+          ${p.desc ? `<p class="text-xs sm:text-sm tl-note leading-relaxed">${esc(p.desc)}</p>` : ''}
+          <div class="summary-box rounded-xl p-3 text-xs space-y-1.5">
+            ${p.period ? `<div class="flex gap-2"><span class="tl-meta-label shrink-0 w-12">期間</span><span class="tl-title">${esc(p.period)}</span></div>` : ''}
+            ${p.periodNote ? `<div class="flex gap-2"><span class="tl-meta-label shrink-0 w-12">期間備考</span><span class="tl-note">${esc(p.periodNote)}</span></div>` : ''}
+            ${shipRow ? `<div class="flex gap-2"><span class="tl-meta-label shrink-0 w-12">${esc(shipRow.label)}</span><span class="tl-title">${esc(shipRow.value)}</span></div>` : ''}
+            ${p.venue ? `<div class="flex gap-2"><span class="tl-meta-label shrink-0 w-12">場所</span><span class="tl-title">${esc(p.venue)}</span></div>` : ''}
+            ${p.bonus ? `<div class="flex gap-2"><span class="tl-meta-label shrink-0 w-12">特典</span><span class="tl-title">${esc(p.bonus)}</span></div>` : ''}
+          </div>
+          ${items.length ? `
+            <div class="space-y-1.5">
+              <div class="text-xs font-bold tl-accent flex items-center justify-between">
+                <span>収録アイテム</span>
+                <span class="text-[11px] tl-meta-label tabular-nums">${items.length}点</span>
+              </div>
+              <ul class="summary-box rounded-xl p-3 space-y-1.5 text-xs">
+                ${items.map(it => {
+                  const priceText = fmtPrice(it.price, isLottery);
+                  return `
+                    <li class="flex items-baseline justify-between gap-3">
+                      <button type="button" onclick="openProductModal('${it.id}')" class="text-left tl-link hover:underline cursor-pointer flex-1 min-w-0">${esc(it.name)}</button>
+                      <span class="tl-meta-label shrink-0 tabular-nums text-right">${esc(priceText || '—')}</span>
+                    </li>
+                  `;
+                }).join('')}
+              </ul>
+            </div>
+          ` : ''}
+          ${linkButtons ? `<div class="flex flex-wrap gap-2 pt-1">${linkButtons}</div>` : ''}
+        </div>
+      `);
+    };
+
+    window.openProductModal = function (id) {
+      const it = PRODUCTS.find(x => x.id === id);
+      if (!it) return;
+      const p = PLAN_MAP[it.planId] || {};
+      const isLottery = /くじ/.test(p.title || '');
+      const priceText = fmtPrice(it.price, isLottery);
+      openModal(`
+        <div class="space-y-3">
+          <div class="flex items-center gap-1.5 flex-wrap">
+            <span class="genre-badge px-2 py-0.5 rounded-full text-[10px] font-bold">${esc(it.genre)}</span>
+            <span class="support-badge px-2 py-0.5 rounded-full text-[10px] font-medium border">${esc(it.kind)}</span>
+            ${it.random ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-400/90 text-amber-950">ランダム</span>` : ''}
+            ${it.status ? `<span class="text-[10px] tl-meta-label ml-auto">確認：${esc(it.status)}</span>` : ''}
+          </div>
+          <h2 class="font-maru text-lg sm:text-xl font-bold tl-title leading-snug">${esc(it.name)}</h2>
+          ${priceText ? `<div class="font-maru text-lg font-bold tl-accent">${esc(priceText)} ${it.price > 0 ? '<span class="text-xs font-normal tl-meta-label">（税込）</span>' : ''}</div>` : ''}
+          ${it.desc ? `<p class="text-xs sm:text-sm tl-note leading-relaxed">${esc(it.desc)}</p>` : ''}
+          <div class="summary-box rounded-xl p-3 text-xs space-y-1.5">
+            ${it.spec ? `<div class="flex gap-2"><span class="tl-meta-label shrink-0 w-20">サイズ・仕様</span><span class="tl-title">${esc(it.spec)}</span></div>` : ''}
+            ${it.variation ? `<div class="flex gap-2"><span class="tl-meta-label shrink-0 w-20">バリエーション</span><span class="tl-title">${esc(it.variation)}</span></div>` : ''}
+            ${it.illustrator ? `<div class="flex gap-2"><span class="tl-meta-label shrink-0 w-20">イラスト</span><span class="tl-title">${esc(it.illustrator)}</span></div>` : ''}
+            ${p.title ? `<div class="flex gap-2"><span class="tl-meta-label shrink-0 w-20">収録企画</span><button type="button" onclick="openPlanModal('${p.id}')" class="text-left tl-link hover:underline cursor-pointer">${esc(p.title)}</button></div>` : ''}
+          </div>
+        </div>
+      `);
+    };
+
+    loadGoodsData();
+  </script>
+</body>
+</html>
