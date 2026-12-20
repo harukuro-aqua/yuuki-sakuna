@@ -68,31 +68,79 @@
 
   <style>
     :root {
+      --bg-base: #190f16;
+      --bg-grad:
+        radial-gradient(circle at 15% 12%, rgba(205, 135, 185, 0.28) 0%, transparent 45%),
+        radial-gradient(circle at 85% 28%, rgba(158, 88, 138, 0.24) 0%, transparent 50%),
+        radial-gradient(circle at 50% 88%, rgba(205, 135, 185, 0.16) 0%, transparent 55%),
+        linear-gradient(180deg, #21141e 0%, #170e15 100%);
       --paw-opacity: 0.035;
+      --text-primary: #fff9fc;
+      --text-muted: #f3d7eb;
+      --text-accent: #f7c8e6;
+      --text-meta-label: rgba(243, 215, 235, 0.65);
+      --text-link: #f7c8e6;
+      --card-bg: rgba(45, 28, 40, 0.66);
+      --card-bg-hover: rgba(62, 37, 54, 0.78);
+      --card-border: rgba(243, 215, 235, 0.16);
+      --card-border-hover: rgba(205, 135, 185, 0.48);
       --tl-line: rgba(205, 135, 185, 0.45);
       --tl-marker-bg: #2a1824;
       --tl-marker-border: #cd87b9;
       --tl-ph-bg1: rgba(61, 35, 53, 0.9);
       --tl-ph-bg2: rgba(31, 17, 27, 0.95);
+      --tl-event-bg: linear-gradient(135deg, rgba(205, 135, 185, 0.22) 0%, rgba(158, 88, 138, 0.14) 50%, rgba(45, 28, 40, 0.9) 100%);
+      --tl-event-border: rgba(243, 215, 235, 0.14);
+      --tl-summary-bg: rgba(255, 255, 255, 0.04);
+      --tl-summary-border: rgba(243, 215, 235, 0.12);
+      --badge-bg: rgba(205, 135, 185, 0.25);
+      --badge-text: #f3d7eb;
+      --badge-border: rgba(205, 135, 185, 0.4);
+      --filter-bg: rgba(255, 255, 255, 0.08);
+      --filter-text: #f3d7eb;
+      --filter-border: rgba(243, 215, 235, 0.2);
+      --header-bg: linear-gradient(135deg, rgba(61, 35, 53, 0.9) 0%, rgba(42, 24, 36, 0.88) 55%, rgba(31, 17, 27, 0.92) 100%);
     }
 
     html[data-theme="light"] {
+      --bg-base: #fff6fa;
+      --bg-grad:
+        radial-gradient(circle at 12% 10%, rgba(244, 165, 208, 0.36) 0%, transparent 45%),
+        radial-gradient(circle at 88% 22%, rgba(205, 135, 185, 0.28) 0%, transparent 48%),
+        radial-gradient(circle at 50% 90%, rgba(252, 206, 229, 0.45) 0%, transparent 55%),
+        linear-gradient(180deg, #fff8fb 0%, #fdebf4 100%);
       --paw-opacity: 0.075;
+      --text-primary: #2d1424;
+      --text-muted: #5c324d;
+      --text-accent: #8f3372;
+      --text-meta-label: #7a4767;
+      --text-link: #8f3372;
+      --card-bg: rgba(255, 255, 255, 0.9);
+      --card-bg-hover: #ffffff;
+      --card-border: rgba(205, 135, 185, 0.34);
+      --card-border-hover: rgba(181, 93, 153, 0.65);
       --tl-line: rgba(205, 135, 185, 0.55);
       --tl-marker-bg: #ffffff;
       --tl-marker-border: #b55d99;
       --tl-ph-bg1: #f9eaf3;
       --tl-ph-bg2: #f1d9e8;
+      --tl-event-bg: linear-gradient(135deg, #fce7f3 0%, #f7d9ea 55%, #fff5fa 100%);
+      --tl-event-border: rgba(205, 135, 185, 0.3);
+      --tl-summary-bg: rgba(255, 255, 255, 0.78);
+      --tl-summary-border: rgba(181, 93, 153, 0.26);
+      --badge-bg: rgba(205, 135, 185, 0.2);
+      --badge-text: #5a2849;
+      --badge-border: rgba(181, 93, 153, 0.42);
+      --filter-bg: rgba(255, 255, 255, 0.88);
+      --filter-text: #5c324d;
+      --filter-border: rgba(205, 135, 185, 0.4);
+      --header-bg: linear-gradient(135deg, #ffffff 0%, #fff0f7 55%, #fce1ee 100%);
     }
 
     body {
-      background-color: #190f16;
-      background-image:
-        radial-gradient(circle at 15% 12%, rgba(205, 135, 185, 0.28) 0%, transparent 45%),
-        radial-gradient(circle at 85% 28%, rgba(158, 88, 138, 0.24) 0%, transparent 50%),
-        radial-gradient(circle at 50% 88%, rgba(205, 135, 185, 0.16) 0%, transparent 55%),
-        linear-gradient(180deg, #21141e 0%, #170e15 100%);
-      color: #fff9fc;
+      background-color: var(--bg-base);
+      background-image: var(--bg-grad);
+      color: var(--text-primary);
       min-height: 100vh;
     }
 
@@ -109,11 +157,11 @@
     }
 
     .glass-card {
-      background: rgba(45, 28, 40, 0.66);
+      background: var(--card-bg);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
-      border: 1px solid rgba(243, 215, 235, 0.16);
-      box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.45);
+      border: 1px solid var(--card-border);
+      box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.25);
       transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
                   border-color 0.22s ease,
                   background-color 0.22s ease,
@@ -122,33 +170,49 @@
 
     .glass-card:hover {
       transform: translateY(-2px);
-      background: rgba(62, 37, 54, 0.78);
-      border-color: rgba(205, 135, 185, 0.48);
+      background: var(--card-bg-hover);
+      border-color: var(--card-border-hover);
       box-shadow: 0 14px 34px -8px rgba(205, 135, 185, 0.2);
     }
 
     .support-badge {
-      background-color: rgba(205, 135, 185, 0.25);
-      color: #f3d7eb;
-      border-color: rgba(205, 135, 185, 0.4);
+      background-color: var(--badge-bg);
+      color: var(--badge-text);
+      border-color: var(--badge-border);
     }
 
-    html[data-theme="light"] .support-badge {
-      background-color: rgba(205, 135, 185, 0.22);
-      color: #612e4f;
-      border-color: rgba(205, 135, 185, 0.45);
+    .tl-genre-badge {
+      background-color: rgba(205, 135, 185, 0.14);
+      color: var(--text-primary);
+      border: 1px solid var(--card-border);
     }
 
-    /* タイムライン専用スタイル */
+    .tl-header-bar {
+      background-color: rgba(205, 135, 185, 0.08);
+      border-bottom: 1px solid var(--card-border);
+    }
+
+    .tl-divider { border-top: 1px solid var(--card-border); }
+
+    .tl-date { color: var(--text-accent); }
+    .tl-title { color: var(--text-primary); }
+    .tl-note { color: var(--text-muted); }
+    .tl-meta-label { color: var(--text-meta-label); }
+    .tl-meta-value { color: var(--text-primary); }
+    .tl-link { color: var(--text-link); }
+
+    .site-header {
+      background-image: var(--header-bg);
+      border-color: var(--card-border);
+    }
+
     .filter-btn {
-      background: rgba(255, 255, 255, 0.08);
-      color: #f3d7eb;
-      border: 1px solid rgba(243, 215, 235, 0.2);
+      background: var(--filter-bg);
+      color: var(--filter-text);
+      border: 1px solid var(--filter-border);
       transition: all 0.2s ease;
     }
-    .filter-btn:hover {
-      background: rgba(255, 255, 255, 0.16);
-    }
+    .filter-btn:hover { border-color: var(--card-border-hover); }
     .filter-btn.active {
       background: linear-gradient(135deg, #cd87b9, #b55d99);
       color: #ffffff;
@@ -156,22 +220,7 @@
       box-shadow: 0 4px 12px rgba(205, 135, 185, 0.35);
     }
 
-    html[data-theme="light"] .filter-btn {
-      background: rgba(255, 255, 255, 0.85);
-      color: #663855;
-      border-color: rgba(205, 135, 185, 0.38);
-    }
-    html[data-theme="light"] .filter-btn:hover {
-      background: #fce7f2;
-    }
-    html[data-theme="light"] .filter-btn.active {
-      background: linear-gradient(135deg, #cd87b9, #b55d99);
-      color: #ffffff;
-    }
-
-    .timeline {
-      position: relative;
-    }
+    .timeline { position: relative; }
     .timeline::before {
       content: "";
       position: absolute;
@@ -184,11 +233,7 @@
       border-radius: 2px;
     }
 
-    .tl-item {
-      position: relative;
-      width: 50%;
-      padding: 0 26px 32px;
-    }
+    .tl-item { position: relative; width: 50%; padding: 0 26px 32px; }
     .tl-item.left { left: 0; }
     .tl-item.right { left: 50%; }
 
@@ -207,19 +252,12 @@
       z-index: 3;
       box-shadow: 0 3px 12px rgba(205, 135, 185, 0.35);
     }
-    .tl-marker svg {
-      width: 25px;
-      height: 25px;
-      display: block;
-    }
+    .tl-marker svg { width: 25px; height: 25px; display: block; }
     .tl-item.left .tl-marker { right: -20px; }
     .tl-item.right .tl-marker { left: -20px; }
 
-    .tl-ph {
-      background: linear-gradient(135deg, var(--tl-ph-bg1) 0%, var(--tl-ph-bg2) 100%);
-    }
+    .tl-ph { background: linear-gradient(135deg, var(--tl-ph-bg1) 0%, var(--tl-ph-bg2) 100%); }
 
-    /* 左上 PiP 風 YouTube サムネ */
     .tl-pip-thumb {
       position: absolute;
       top: 10px;
@@ -235,124 +273,37 @@
       z-index: 2;
       transition: transform 0.2s ease;
     }
-    .group:hover .tl-pip-thumb {
-      transform: scale(1.05);
-    }
+    .group:hover .tl-pip-thumb { transform: scale(1.05); }
 
-    /* イベント・コラボ系の画像なし専用カード */
     .tl-event-card {
-      background: linear-gradient(135deg, rgba(205, 135, 185, 0.22) 0%, rgba(158, 88, 138, 0.14) 50%, rgba(45, 28, 40, 0.9) 100%);
-      border-bottom: 1px solid rgba(243, 215, 235, 0.14);
+      background: var(--tl-event-bg);
+      border-bottom: 1px solid var(--tl-event-border);
     }
-    html[data-theme="light"] .tl-event-card {
-      background: linear-gradient(135deg, #fce7f3 0%, #f7d9ea 55%, #fff5fa 100%);
-      border-bottom-color: rgba(205, 135, 185, 0.28);
-    }
+    .tl-event-label { color: var(--text-accent); }
 
     .tl-summary-box {
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(243, 215, 235, 0.12);
+      background: var(--tl-summary-bg);
+      border: 1px solid var(--tl-summary-border);
     }
-    html[data-theme="light"] .tl-summary-box {
-      background: rgba(205, 135, 185, 0.08);
-      border-color: rgba(205, 135, 185, 0.25);
+
+    .nav-pill {
+      background: var(--filter-bg);
+      color: var(--filter-text);
+      border: 1px solid var(--filter-border);
     }
+
+    .float-menu {
+      background-color: var(--card-bg-hover);
+      border: 1px solid var(--card-border-hover);
+    }
+    html[data-theme="dark"] .float-menu { background-color: rgba(38, 22, 33, 0.96); }
+    html[data-theme="light"] .float-menu { background-color: rgba(255, 250, 252, 0.98); }
 
     @media (max-width: 768px) {
       .timeline::before { left: 16px; }
       .tl-year-heading { text-align: left !important; padding-left: 42px; }
-      .tl-item {
-        width: 100%;
-        left: 0 !important;
-        padding: 0 0 24px 42px;
-      }
-      .tl-item .tl-marker {
-        left: -4px !important;
-        right: auto !important;
-      }
-    }
-
-    /* ライトテーマ共通 */
-    html[data-theme="light"] body {
-      background-color: #fff6fa;
-      background-image:
-        radial-gradient(circle at 12% 10%, rgba(244, 165, 208, 0.36) 0%, transparent 45%),
-        radial-gradient(circle at 88% 22%, rgba(205, 135, 185, 0.28) 0%, transparent 48%),
-        radial-gradient(circle at 50% 90%, rgba(252, 206, 229, 0.45) 0%, transparent 55%),
-        linear-gradient(180deg, #fff8fb 0%, #fdebf4 100%);
-      color: #3d2033;
-    }
-
-    html[data-theme="light"] .glass-card {
-      background: rgba(255, 255, 255, 0.88);
-      border-color: rgba(205, 135, 185, 0.32);
-      box-shadow: 0 10px 26px -12px rgba(178, 92, 148, 0.2);
-      color: #3d2033;
-    }
-
-    html[data-theme="light"] .glass-card:hover {
-      background: #ffffff;
-      border-color: rgba(205, 135, 185, 0.65);
-      box-shadow: 0 14px 30px -10px rgba(205, 135, 185, 0.28);
-    }
-
-    html[data-theme="light"] .text-white { color: #35192b; }
-
-    html[data-theme="light"] .text-\[\#f3d7eb\],
-    html[data-theme="light"] .text-\[\#f3d7eb\]\/90,
-    html[data-theme="light"] .text-\[\#f3d7eb\]\/85,
-    html[data-theme="light"] .text-\[\#f3d7eb\]\/80,
-    html[data-theme="light"] .text-\[\#f3d7eb\]\/75,
-    html[data-theme="light"] .text-\[\#f3d7eb\]\/70,
-    html[data-theme="light"] .text-\[\#f3d7eb\]\/65,
-    html[data-theme="light"] .text-\[\#f3d7eb\]\/60,
-    html[data-theme="light"] .text-\[\#f3d7eb\]\/45 {
-      color: #663855;
-    }
-
-    html[data-theme="light"] .bg-white\/5,
-    html[data-theme="light"] .bg-white\/10,
-    html[data-theme="light"] .bg-white\/\[0\.04\] {
-      background-color: rgba(255, 255, 255, 0.85);
-    }
-
-    html[data-theme="light"] .hover\:bg-white\/15:hover,
-    html[data-theme="light"] .hover\:bg-white\/20:hover {
-      background-color: #fce7f2;
-    }
-
-    html[data-theme="light"] .border-white\/10,
-    html[data-theme="light"] .border-white\/15,
-    html[data-theme="light"] .border-\[\#f3d7eb\]\/20 {
-      border-color: rgba(205, 135, 185, 0.34);
-    }
-
-    html[data-theme="light"] header {
-      background-image: linear-gradient(135deg, #ffffff 0%, #fff0f7 55%, #fce1ee 100%) !important;
-      border-color: rgba(205, 135, 185, 0.38) !important;
-    }
-
-    html[data-theme="light"] #sitemapFloatMenu {
-      background-color: rgba(255, 250, 252, 0.96);
-      border-color: rgba(205, 135, 185, 0.42);
-    }
-
-    html[data-theme="light"] #sitemapFloatMenu a:not([aria-current="page"]) {
-      color: #4a263e;
-    }
-
-    html[data-theme="light"] #sitemapFloatMenu a:not([aria-current="page"]):hover {
-      background-color: #fdeaf3;
-    }
-
-    html[data-theme="light"] footer a[aria-label="X プロフィールへ"] {
-      background-color: #c772ae !important;
-      color: #ffffff !important;
-      border-color: #b45b9a !important;
-    }
-
-    html[data-theme="light"] footer a[aria-label="X プロフィールへ"]:hover {
-      background-color: #b55e9c !important;
+      .tl-item { width: 100%; left: 0 !important; padding: 0 0 24px 42px; }
+      .tl-item .tl-marker { left: -4px !important; right: auto !important; }
     }
   </style>
 </head>
@@ -361,65 +312,32 @@
 
   <div class="relative z-10 max-w-[760px] sm:max-w-[960px] mx-auto px-4 sm:px-8 py-6 sm:py-9">
 
-    <!-- 上部ナビゲーション（表示切り替え＋フロートメニュー） -->
     <div class="flex items-center justify-end gap-2 mb-5">
-      <button
-        type="button"
-        id="themeToggleBtn"
-        class="inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-1.5 sm:py-2 rounded-full text-xs sm:text-sm font-medium text-[#f3d7eb] bg-white/5 hover:bg-white/15 border border-white/15 transition cursor-pointer"
-      >
+      <button type="button" id="themeToggleBtn" class="nav-pill inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-1.5 sm:py-2 rounded-full text-xs sm:text-sm font-medium transition cursor-pointer">
         <span id="themeToggleIcon">☀️</span>
         <span id="themeToggleLabel">ライト表示</span>
       </button>
 
       <div class="relative">
-        <button
-          type="button"
-          id="sitemapMenuBtn"
-          aria-expanded="false"
-          aria-controls="sitemapFloatMenu"
-          aria-label="メニューを開く"
-          class="inline-flex items-center gap-1.5 px-3.5 py-1.5 sm:py-2 rounded-full text-xs sm:text-sm font-bold text-[#f3d7eb] bg-white/10 hover:bg-white/20 border border-white/15 transition cursor-pointer"
-        >
+        <button type="button" id="sitemapMenuBtn" aria-expanded="false" aria-controls="sitemapFloatMenu" aria-label="メニューを開く" class="nav-pill inline-flex items-center gap-1.5 px-3.5 py-1.5 sm:py-2 rounded-full text-xs sm:text-sm font-bold transition cursor-pointer">
           <span aria-hidden="true">☰</span>
           <span>メニュー</span>
         </button>
 
-        <div
-          id="sitemapFloatMenu"
-          class="hidden absolute right-0 mt-2 w-fit min-w-[240px] rounded-2xl p-2 bg-[#261621]/95 backdrop-blur-md border border-[#cd87b9]/35 shadow-xl z-30 space-y-1 text-xs sm:text-sm"
-        >
-          <a href="index.html" class="flex items-center justify-between gap-3 px-3 py-2 rounded-xl font-medium text-[#f3d7eb] hover:bg-white/10 transition whitespace-nowrap">
-            <span>さくたん 応援ポータル🎀🐾</span>
-          </a>
-          <a href="sakuna-profile.html" class="flex items-center justify-between gap-3 px-3 py-2 rounded-xl font-medium text-[#f3d7eb] hover:bg-white/10 transition whitespace-nowrap">
-            <span>さくたん 紹介🎀🐾</span>
-          </a>
-          <a href="sakuna-history.html" aria-current="page" class="flex items-center justify-between gap-3 px-3 py-2 rounded-xl font-bold text-white bg-[#cd87b9] whitespace-nowrap">
-            <span>さくたん ヒストリー🎀🐾</span>
-            <span class="text-[10px] shrink-0">表示中</span>
-          </a>
-          <a href="sakuna-ch-database.html" class="flex items-center justify-between gap-3 px-3 py-2 rounded-xl font-medium text-[#f3d7eb] hover:bg-white/10 transition whitespace-nowrap">
-            <span>さくたん チャンネルデータベース🎀🐾</span>
-          </a>
-          <a href="yuuki-sakuna-utawaku-list.html" class="flex items-center justify-between gap-3 px-3 py-2 rounded-xl font-medium text-[#f3d7eb] hover:bg-white/10 transition whitespace-nowrap">
-            <span>さくたん 歌枠リスト🎀🐾</span>
-          </a>
-          <a href="sakuna-ch-analytics.html" class="flex items-center justify-between gap-3 px-3 py-2 rounded-xl font-medium text-[#f3d7eb] hover:bg-white/10 transition whitespace-nowrap">
-            <span>さくたん 配信まとめ🎀🐾</span>
-          </a>
-          <a href="sakuna-gourmet.html" class="flex items-center justify-between gap-3 px-3 py-2 rounded-xl font-medium text-[#f3d7eb] hover:bg-white/10 transition whitespace-nowrap">
-            <span>さくたん 推し飯・グルメメモ🎀🐾</span>
-          </a>
-          <a href="special-posts.html" class="flex items-center justify-between gap-3 px-3 py-2 rounded-xl font-medium text-[#f3d7eb] hover:bg-white/10 transition whitespace-nowrap">
-            <span>さくたん 特別な節目の投稿まとめ 🎀🐾</span>
-          </a>
+        <div id="sitemapFloatMenu" class="float-menu hidden absolute right-0 mt-2 w-fit min-w-[240px] rounded-2xl p-2 backdrop-blur-md shadow-xl z-30 space-y-1 text-xs sm:text-sm">
+          <a href="index.html" class="flex items-center justify-between gap-3 px-3 py-2 rounded-xl font-medium tl-note hover:bg-[#cd87b9]/15 transition whitespace-nowrap"><span>さくたん 応援ポータル🎀🐾</span></a>
+          <a href="sakuna-profile.html" class="flex items-center justify-between gap-3 px-3 py-2 rounded-xl font-medium tl-note hover:bg-[#cd87b9]/15 transition whitespace-nowrap"><span>さくたん 紹介🎀🐾</span></a>
+          <a href="sakuna-history.html" aria-current="page" class="flex items-center justify-between gap-3 px-3 py-2 rounded-xl font-bold text-white bg-[#cd87b9] whitespace-nowrap"><span>さくたん ヒストリー🎀🐾</span><span class="text-[10px] shrink-0">表示中</span></a>
+          <a href="sakuna-ch-database.html" class="flex items-center justify-between gap-3 px-3 py-2 rounded-xl font-medium tl-note hover:bg-[#cd87b9]/15 transition whitespace-nowrap"><span>さくたん チャンネルデータベース🎀🐾</span></a>
+          <a href="yuuki-sakuna-utawaku-list.html" class="flex items-center justify-between gap-3 px-3 py-2 rounded-xl font-medium tl-note hover:bg-[#cd87b9]/15 transition whitespace-nowrap"><span>さくたん 歌枠リスト🎀🐾</span></a>
+          <a href="sakuna-ch-analytics.html" class="flex items-center justify-between gap-3 px-3 py-2 rounded-xl font-medium tl-note hover:bg-[#cd87b9]/15 transition whitespace-nowrap"><span>さくたん 配信まとめ🎀🐾</span></a>
+          <a href="sakuna-gourmet.html" class="flex items-center justify-between gap-3 px-3 py-2 rounded-xl font-medium tl-note hover:bg-[#cd87b9]/15 transition whitespace-nowrap"><span>さくたん 推し飯・グルメメモ🎀🐾</span></a>
+          <a href="special-posts.html" class="flex items-center justify-between gap-3 px-3 py-2 rounded-xl font-medium tl-note hover:bg-[#cd87b9]/15 transition whitespace-nowrap"><span>さくたん 特別な節目の投稿まとめ 🎀🐾</span></a>
         </div>
       </div>
     </div>
 
-    <!-- ヘッダー -->
-    <header class="relative rounded-2xl p-4 sm:p-6 mb-6 overflow-hidden border border-[#f3d7eb]/20 bg-gradient-to-br from-[#3d2335]/90 via-[#2a1824]/88 to-[#1f111b]/92 shadow-xl">
+    <header class="site-header relative rounded-2xl p-4 sm:p-6 mb-6 overflow-hidden border shadow-xl">
       <div class="pointer-events-none absolute -top-12 -right-12 w-36 h-36 rounded-full bg-[#cd87b9]/20 blur-2xl"></div>
       <div class="pointer-events-none absolute -bottom-14 -left-10 w-32 h-32 rounded-full bg-[#9e588a]/25 blur-2xl"></div>
 
@@ -429,32 +347,23 @@
           <span>非公式ファンサイト</span>
         </span>
 
-        <h1 class="font-maru text-2xl sm:text-4xl font-bold text-white leading-snug mb-2.5 sm:mb-3.5 drop-shadow">
-          さくたん ヒストリー🎀🐾
-        </h1>
-
-        <p class="text-xs sm:text-base text-[#f3d7eb]/90 leading-relaxed">
-          デビューから現在までのさくたんの歩みを振り返る年表です。
-        </p>
+        <h1 class="font-maru text-2xl sm:text-4xl font-bold tl-title leading-snug mb-2.5 sm:mb-3.5">さくたん ヒストリー🎀🐾</h1>
+        <p class="text-xs sm:text-base tl-note leading-relaxed">デビューから現在までのさくたんの歩みを振り返る年表です。</p>
       </div>
     </header>
 
     <main class="space-y-6">
-      <!-- 年フィルター & 並び替え & ジャンル絞り込み -->
       <div class="sm:sticky sm:top-2 z-20 flex flex-col items-center gap-2 py-2.5 px-2.5 sm:px-3.5 rounded-3xl glass-card w-full sm:w-fit mx-auto">
-        <!-- 1段目：年フィルター＋並び替え -->
-        <div class="flex items-center justify-center gap-1 sm:gap-1.5 w-full flex-nowrap">
+        <div class="flex items-center justify-center gap-1 sm:gap-1.5 w-full flex-wrap">
           <button type="button" class="filter-btn active px-2.5 sm:px-3.5 py-1 rounded-full text-[11px] sm:text-sm font-bold cursor-pointer whitespace-nowrap" data-year="ALL">すべて</button>
           <button type="button" class="filter-btn px-2.5 sm:px-3.5 py-1 rounded-full text-[11px] sm:text-sm font-bold cursor-pointer whitespace-nowrap" data-year="2024">2024</button>
           <button type="button" class="filter-btn px-2.5 sm:px-3.5 py-1 rounded-full text-[11px] sm:text-sm font-bold cursor-pointer whitespace-nowrap" data-year="2025">2025</button>
           <button type="button" class="filter-btn px-2.5 sm:px-3.5 py-1 rounded-full text-[11px] sm:text-sm font-bold cursor-pointer whitespace-nowrap" data-year="2026">2026</button>
-          <span class="h-4 w-px bg-[#f3d7eb]/25 mx-0.5 shrink-0" aria-hidden="true"></span>
-          <button type="button" id="sortToggleBtn" class="filter-btn px-2.5 sm:px-3 py-1 rounded-full text-[11px] sm:text-sm font-bold cursor-pointer whitespace-nowrap" title="並び順を切り替え">
-            ↓ 新しい順
-          </button>
+          <button type="button" class="filter-btn px-2.5 sm:px-3.5 py-1 rounded-full text-[11px] sm:text-sm font-bold cursor-pointer whitespace-nowrap" data-year="2027">2027</button>
+          <span class="h-4 w-px bg-[#cd87b9]/35 mx-0.5 shrink-0" aria-hidden="true"></span>
+          <button type="button" id="sortToggleBtn" class="filter-btn px-2.5 sm:px-3 py-1 rounded-full text-[11px] sm:text-sm font-bold cursor-pointer whitespace-nowrap" title="並び順を切り替え">↓ 新しい順</button>
         </div>
 
-        <!-- 2段目：ジャンル絞り込み（スマホは3列×2行で綺麗に揃える） -->
         <div class="grid grid-cols-3 sm:flex sm:flex-wrap items-center justify-center gap-1.5 w-full">
           <button type="button" class="filter-btn genre-btn active px-2.5 sm:px-3 py-1 rounded-full text-[11px] sm:text-xs font-bold cursor-pointer whitespace-nowrap" data-genre="ALL">全ジャンル</button>
           <button type="button" class="filter-btn genre-btn px-2.5 sm:px-3 py-1 rounded-full text-[11px] sm:text-xs font-bold cursor-pointer" data-genre="配信">配信</button>
@@ -465,51 +374,41 @@
         </div>
       </div>
 
-      <!-- タイムライン本体 -->
       <div id="timeline" class="timeline pt-2 pb-6"></div>
     </main>
 
-    <!-- フッター -->
-    <footer class="mt-10 pt-6 border-t border-white/10 text-center space-y-5">
+    <footer class="mt-10 pt-6 tl-divider text-center space-y-5">
       <div class="space-y-2">
-        <p class="text-[12px] sm:text-xs text-[#f3d7eb]/70 font-medium">🎀さくたん公式リンク🐾</p>
+        <p class="text-[12px] sm:text-xs tl-meta-label font-medium">🎀さくたん公式リンク🐾</p>
         <div class="grid grid-cols-3 sm:flex sm:flex-wrap items-stretch sm:items-center justify-center gap-1.5 sm:gap-2">
-          <a href="https://yuuki-sakuna.com/" target="_blank" rel="noopener noreferrer" class="flex flex-col sm:flex-row items-center justify-center gap-0 sm:gap-1 px-2 sm:px-3 py-1.5 sm:py-1 rounded-2xl sm:rounded-full text-[12px] sm:text-xs font-bold bg-white/10 hover:bg-white/20 text-[#f3d7eb] border border-white/15 transition leading-tight text-center whitespace-nowrap">
-            <span class="sm:hidden">オフィシャル</span>
-            <span class="sm:hidden">サイト</span>
-            <span class="hidden sm:inline">オフィシャルサイト</span>
+          <a href="https://yuuki-sakuna.com/" target="_blank" rel="noopener noreferrer" class="nav-pill flex flex-col sm:flex-row items-center justify-center gap-0 sm:gap-1 px-2 sm:px-3 py-1.5 sm:py-1 rounded-2xl sm:rounded-full text-[12px] sm:text-xs font-bold transition leading-tight text-center whitespace-nowrap">
+            <span class="sm:hidden">オフィシャル</span><span class="sm:hidden">サイト</span><span class="hidden sm:inline">オフィシャルサイト</span>
           </a>
-          <a href="https://www.youtube.com/@%E7%B5%90%E5%9F%8E%E3%81%95%E3%81%8F%E3%81%AA" target="_blank" rel="noopener noreferrer" class="flex flex-col sm:flex-row items-center justify-center gap-0 sm:gap-1 px-2 sm:px-3 py-1.5 sm:py-1 rounded-2xl sm:rounded-full text-[12px] sm:text-xs font-bold bg-white/10 hover:bg-white/20 text-[#f3d7eb] border border-white/15 transition leading-tight text-center whitespace-nowrap">
-            <span>YouTube</span>
-            <span class="text-[11px] sm:text-xs font-normal sm:font-bold text-[#f3d7eb]/80 sm:text-[#f3d7eb]">@結城さくな</span>
+          <a href="https://www.youtube.com/@%E7%B5%90%E5%9F%8E%E3%81%95%E3%81%8F%E3%81%AA" target="_blank" rel="noopener noreferrer" class="nav-pill flex flex-col sm:flex-row items-center justify-center gap-0 sm:gap-1 px-2 sm:px-3 py-1.5 sm:py-1 rounded-2xl sm:rounded-full text-[12px] sm:text-xs font-bold transition leading-tight text-center whitespace-nowrap">
+            <span>YouTube</span><span class="text-[11px] sm:text-xs font-normal sm:font-bold opacity-85">@結城さくな</span>
           </a>
-          <a href="https://x.com/yuki_sakuna" target="_blank" rel="noopener noreferrer" class="flex flex-col sm:flex-row items-center justify-center gap-0 sm:gap-1 px-2 sm:px-3 py-1.5 sm:py-1 rounded-2xl sm:rounded-full text-[12px] sm:text-xs font-bold bg-white/10 hover:bg-white/20 text-[#f3d7eb] border border-white/15 transition leading-tight text-center whitespace-nowrap">
-            <span>X</span>
-            <span class="text-[11px] sm:text-xs font-normal sm:font-bold text-[#f3d7eb]/80 sm:text-[#f3d7eb]">@yuki_sakuna</span>
+          <a href="https://x.com/yuki_sakuna" target="_blank" rel="noopener noreferrer" class="nav-pill flex flex-col sm:flex-row items-center justify-center gap-0 sm:gap-1 px-2 sm:px-3 py-1.5 sm:py-1 rounded-2xl sm:rounded-full text-[12px] sm:text-xs font-bold transition leading-tight text-center whitespace-nowrap">
+            <span>X</span><span class="text-[11px] sm:text-xs font-normal sm:font-bold opacity-85">@yuki_sakuna</span>
           </a>
         </div>
       </div>
 
       <div class="space-y-3">
-        <div class="inline-flex items-center justify-center gap-3.5 px-5 py-2 rounded-full bg-white/[0.04] border border-white/10">
-          <span class="text-xs sm:text-sm text-[#f3d7eb]/90 font-medium">
-            Created by <span class="font-maru font-bold text-white">はるくろ⚓️🎀🐾</span>
-          </span>
-
-          <a href="https://x.com/harukuro_aqua" target="_blank" rel="noopener noreferrer" aria-label="X プロフィールへ" title="X (@harukuro_aqua)" class="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-[#cd87b9]/25 hover:bg-[#cd87b9]/45 text-white border border-[#cd87b9]/45 flex items-center justify-center transition active:scale-95">
+        <div class="inline-flex items-center justify-center gap-3.5 px-5 py-2 rounded-full tl-summary-box">
+          <span class="text-xs sm:text-sm tl-note font-medium">Created by <span class="font-maru font-bold tl-title">はるくろ⚓️🎀🐾</span></span>
+          <a href="https://x.com/harukuro_aqua" target="_blank" rel="noopener noreferrer" aria-label="X プロフィールへ" title="X (@harukuro_aqua)" class="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-[#c772ae] hover:bg-[#b55e9c] text-white flex items-center justify-center transition active:scale-95">
             <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
               <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
             </svg>
           </a>
         </div>
 
-        <p class="text-[11px] text-[#f3d7eb]/45 leading-relaxed">
+        <p class="text-[11px] tl-meta-label leading-relaxed">
           ※本ページはファン個人による非公式サイトです。<br />
           ※さくたんの活動を応援していく気持ちでまとめています。
         </p>
       </div>
     </footer>
-
   </div>
 
   <script>
@@ -526,23 +425,16 @@
 
     (function () {
       syncThemeUi();
-
       const themeBtn = document.getElementById('themeToggleBtn');
       if (themeBtn) {
         themeBtn.addEventListener('click', () => {
           const nextIsLight = document.documentElement.getAttribute('data-theme') !== 'light';
           if (nextIsLight) {
             document.documentElement.setAttribute('data-theme', 'light');
-            try {
-              window.localStorage.setItem(THEME_KEY, 'light');
-              window.localStorage.setItem(LEGACY_THEME_KEY, 'light');
-            } catch (_) {}
+            try { window.localStorage.setItem(THEME_KEY, 'light'); window.localStorage.setItem(LEGACY_THEME_KEY, 'light'); } catch (_) {}
           } else {
             document.documentElement.removeAttribute('data-theme');
-            try {
-              window.localStorage.setItem(THEME_KEY, 'dark');
-              window.localStorage.setItem(LEGACY_THEME_KEY, 'dark');
-            } catch (_) {}
+            try { window.localStorage.setItem(THEME_KEY, 'dark'); window.localStorage.setItem(LEGACY_THEME_KEY, 'dark'); } catch (_) {}
           }
           syncThemeUi();
         });
@@ -551,328 +443,331 @@
       const btn = document.getElementById('sitemapMenuBtn');
       const menu = document.getElementById('sitemapFloatMenu');
       if (!btn || !menu) return;
-
-      function closeMenu() {
-        menu.classList.add('hidden');
-        btn.setAttribute('aria-expanded', 'false');
-      }
-
+      const closeMenu = () => { menu.classList.add('hidden'); btn.setAttribute('aria-expanded', 'false'); };
       btn.addEventListener('click', (e) => {
         e.stopPropagation();
         const isOpen = !menu.classList.contains('hidden');
-        if (isOpen) {
-          closeMenu();
-        } else {
-          menu.classList.remove('hidden');
-          btn.setAttribute('aria-expanded', 'true');
-        }
+        if (isOpen) closeMenu(); else { menu.classList.remove('hidden'); btn.setAttribute('aria-expanded', 'true'); }
       });
-
-      document.addEventListener('click', (e) => {
-        if (!menu.contains(e.target) && !btn.contains(e.target)) {
-          closeMenu();
-        }
-      });
-
-      document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape') closeMenu();
-      });
+      document.addEventListener('click', (e) => { if (!menu.contains(e.target) && !btn.contains(e.target)) closeMenu(); });
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeMenu(); });
     })();
 
     const TIMELINE_EVENTS = [
       {
         date: '2024/10/27', year: '2024',
         items: [
-          {
-            title: '初配信', genre: '配信', tags: ['記念'], note: '記念すべきスタートの日。',
-            url: 'https://www.youtube.com/watch?v=CgF0QVWZDRw', linkLabel: '配信を見る', showButton: false,
-            img: 'images/20241027-first-stream.webp', imgLabel: '初配信 スクショ枠'
-          },
-          {
-            title: '初歌ってみた「Henceforth」公開', genre: '動画', tags: ['歌・オリ曲'], note: '',
-            url: 'https://www.youtube.com/watch?v=zbWEZDA3xZc', linkLabel: 'MVを見る', showButton: false,
-            img: '', imgLabel: '「Henceforth」サムネ/スクショ枠'
-          }
+          { title: '初配信', genre: '配信', tags: ['記念'], note: '記念すべきスタートの日。', url: 'https://www.youtube.com/watch?v=CgF0QVWZDRw', linkLabel: '配信を見る', showButton: false, img: 'images/20241027-first-stream.webp' },
+          { title: '初歌ってみた「Henceforth」公開', genre: '動画', tags: ['歌・カバー曲'], note: '', url: 'https://www.youtube.com/watch?v=zbWEZDA3xZc', linkLabel: 'MVを見る', showButton: false, img: '' }
         ]
       },
       {
         date: '2024/11/6', year: '2024',
         items: [
-          {
-            title: 'メンバーシップ開始', genre: '配信', tags: ['記念'], note: '',
-            url: 'https://www.youtube.com/watch?v=UTmcwGFzroA', linkLabel: '詳細を見る', showButton: false,
-            img: 'images/20241106-start-membership.webp', imgLabel: 'メンシ開始 スクショ枠'
-          }
+          { title: 'メンバーシップ開始', genre: '配信', tags: ['記念'], note: '', url: 'https://www.youtube.com/watch?v=UTmcwGFzroA', linkLabel: '詳細を見る', showButton: false, img: 'images/20241106-start-membership.webp' }
         ]
       },
       {
         date: '2024/11/11', year: '2024',
         items: [
-          {
-            title: '初歌枠', genre: '配信', tags: ['歌・オリ曲'], note: '',
-            url: 'https://www.youtube.com/watch?v=RtwF9Gz2ZZA&t', linkLabel: '配信を見る', showButton: false,
-            img: 'images/20241111-first-singing.webp', imgLabel: '初歌枠 スクショ枠'
-          }
+          { title: '初歌枠', genre: '配信', tags: ['歌'], note: '', url: 'https://www.youtube.com/watch?v=RtwF9Gz2ZZA&t', linkLabel: '配信を見る', showButton: false, img: 'images/20241111-first-singing.webp' }
         ]
       },
       {
         date: '2024/12/2', year: '2024',
         items: [
-          {
-            title: '結城さくな生誕祭2024', genre: '配信', tags: ['記念'], note: '',
-            url: 'https://www.youtube.com/watch?v=eZdcQU2HoyU', linkLabel: '配信を見る', showButton: false,
-            img: '', imgLabel: '生誕祭2024 スクショ枠'
-          }
-        ]
-      },
-      {
-        date: '2024/12/13', year: '2024',
-        items: [
-          {
-            title: '初案件 nosh', genre: 'イベント', tags: ['案件・コラボ'], note: '',
-            url: 'https://www.youtube.com/watch?v=nKxriaxC-Vs', linkLabel: '関連リンク', showButton: false,
-            img: '', cardType: 'event', cardIcon: '🤝', cardLabel: '案件・コラボ'
-          }
+          { title: '結城さくな生誕祭2024', genre: '配信', tags: ['記念'], note: '', url: 'https://www.youtube.com/watch?v=eZdcQU2HoyU', linkLabel: '配信を見る', showButton: false, img: '' },
+          { title: '誕生日記念グッズ2024', genre: 'グッズ', tags: ['販売', '受注'], note: '', period: '受注期間 2024-12-02〜2025-02-14', shipping: '2025年4月頃発送', venue: '結城さくなオフィシャルストア（STORES）', contents: ['誕生日記念グッズ2024 フルセット', '誕生日記念タペストリー', '誕生日記念ラバーマット（ワイドラバーマット）', 'お名前ロゴアクリルキーホルダー 2024', 'デビューアクリルスタンド 2024', '誕生日記念缶バッチ2種セット', 'ランダムチェキ風カード'], url: 'https://yuki-sakuna.stores.jp/', linkLabel: '公式ストア', showButton: true, img: '', cardType: 'event', cardIcon: '🎂', cardLabel: 'グッズ・企画' },
+          { title: '歌ってみた「恋愛サーキュレーション」公開', genre: '動画', tags: ['歌・カバー曲'], note: '',  url: 'https://www.youtube.com/watch?v=MXN3ZMmyo98',  linkLabel: 'MVを見る', showButton: false, img: ''}
         ]
       },
       {
         date: '2024/12/26', year: '2024',
         items: [
-          {
-            title: 'チャンネル登録者数100万人突破', genre: 'その他', tags: ['記念'], note: '',
-            url: 'https://www.youtube.com/watch?v=HsWCHCE3njk', linkLabel: '関連ポスト', showButton: false,
-            img: '', imgLabel: '100万人突破 スクショ枠'
-          }
+          { title: 'チャンネル登録者数100万人突破', genre: 'その他', tags: ['記念'], note: '', url: 'https://www.youtube.com/watch?v=HsWCHCE3njk', linkLabel: '関連ポスト', showButton: false, img: '' }
         ]
       },
       {
         date: '2025/1/2', year: '2025',
         items: [
-          {
-            title: '文化放送「結城さくなにツインテールが似合うまで！」第1回＆開始', genre: 'その他', tags: ['企画・番組'], note: '',
-            period: '2025/1/2〜（要確認）',
-            venue: '文化放送 / QloveR',
-            contents: ['ラジオ番組', 'コーナー企画'],
-            url: 'https://www.joqr.co.jp/qr/program/sakuna/', linkLabel: '公式サイト', showButton: true,
-            img: '', cardType: 'event', cardIcon: '📻', cardLabel: 'ラジオ番組'
-          }
+          { title: '文化放送「結城さくなにツインテールが似合うまで！」第1回＆開始', genre: 'その他', tags: ['企画・番組'], note: '', period: '2025/1/2〜', url: 'https://www.joqr.co.jp/qr/program/sakuna/', linkLabel: '公式サイト', showButton: true, img: '', cardType: 'event', cardIcon: '📻', cardLabel: 'ラジオ番組' }
+        ]
+      },
+      {
+        date: '2025/2/10', year: '2025',
+        items: [
+          { title: 'FANBOX限定グッズ無料プレゼント（さくふぁみ限定ピンバッジ）', genre: 'グッズ', tags: ['特典', '非売品'], note: '', period: '応募締切 〜2025-02-28', shipping: '2025年5月頃到着', venue: 'pixivFANBOX', contents: ['さくふぁみ限定ピンバッジ（専用ケース入り）', 'メッセージ入りイラストカード（チェキ風カード）', 'オリジナル巾着袋（肉球マーク）'], url: 'https://yukisakuna.fanbox.cc/', linkLabel: 'FANBOX', showButton: true, img: '', cardType: 'event', cardIcon: '🎁', cardLabel: 'グッズ・企画' }
+        ]
+      },
+      {
+        date: '2025/2/14', year: '2025',
+        items: [
+          { title: '結城さくなバレンタインボイス2025', genre: 'グッズ', tags: ['販売', '一般'], note: '', period: '販売開始 2025-02-14〜', shipping: 'デジタル配信', venue: '結城さくなオフィシャルストア（STORES）', contents: ['結城さくなバレンタインボイス2025'], url: 'https://yuuki-sakuna.com/2025/02/14/valentine-voice2025/', linkLabel: '公式サイト', showButton: true, img: '', cardType: 'event', cardIcon: '🎧', cardLabel: 'グッズ・企画' }
+        ]
+      },
+      {
+        date: '2025/2/15', year: '2025',
+        items: [
+          { title: 'ギルます×結城さくな コラボイラスト記念色紙', genre: 'グッズ', tags: ['販売', '予約'], note: '', period: '予約期間 2025-02-15〜2025-03-02', shipping: '2025-04-19より順次お届け', venue: 'アニプレックス公式通販 ANIPLEX ONLINE', contents: ['ギルます×結城さくなコラボイラスト記念色紙'], url: 'https://online.aniplex.co.jp/itemSYtuaYUm.html', linkLabel: 'ANIPLEX ONLINE', showButton: true, img: '', cardType: 'event', cardIcon: '🖼️', cardLabel: 'グッズ・企画' }
+        ]
+      },
+      {
+        date: '2025/3/28', year: '2025',
+        items: [
+          { title: '結城さくな×MEDULLA コラボ限定ボトルセット「結城さくな Dress Edition」', genre: 'グッズ', tags: ['販売', '一般'], note: '', period: '告知 2025-03-28〜', shipping: '2025年頃', venue: 'MEDULLA公式EC／専用購入URL', contents: ['結城さくな×MEDULLA コラボ限定ボトルセット（Dress Edition）', '結城さくな×MEDULLA コラボカード'], url: 'https://yuuki-sakuna.com/2025/03/28/medullacollaboset/', linkLabel: '公式サイト', showButton: true, img: '', cardType: 'event', cardIcon: '🧴', cardLabel: 'グッズ・企画' }
+        ]
+      },
+      {
+        date: '2025/4/26', year: '2025',
+        items: [
+          { title: '結城さくな×おもてにゃしるーむ in Tree Village（POP-UP SHOP & CAFE）', genre: 'イベント', tags: ['販売', '一般'], note: '', period: '開催・受注 2025-04-26〜2025-06-04', shipping: '通販 2025年8月下旬以降予定', venue: 'ツリービレッジ東京店・大阪店・博多店 / 通販 GK Store', contents: ['ショッパー', 'トラベルステッカー', 'ハート型缶バッジ', 'クリアファイル', 'クリアカードコレクション〈2枚セット〉', 'アクリルキーホルダーコレクション', 'クリアポーチ', 'アクリルキャラスタンド', 'B2タペストリー', 'Tシャツ', 'アクリルプレート（アクリルパネル）', 'ポストカード（グッズ購入特典）', 'オリジナルコースター（カフェ特典）'], url: 'https://tree-village.jp/news/014357.html', linkLabel: '特設', showButton: true, img: '', cardType: 'event', cardIcon: '🏠', cardLabel: 'イベント' }
         ]
       },
       {
         date: '2025/5/11', year: '2025',
         items: [
-          {
-            title: '新衣装 和風メイドver.', genre: '配信', tags: ['衣装・ビジュ'], note: '',
-            url: 'https://www.youtube.com/watch?v=1nf_HSn1sak', linkLabel: '配信を見る', showButton: false,
-            img: '', imgLabel: '和風メイドver. スクショ枠'
-          },
-          {
-            title: 'さくなだすいぞくかん', genre: 'イベント', tags: ['イベント・タイアップ'], note: '',
-            period: '要確認',
-            venue: 'サンシャイン水族館 ほか（要確認）',
-            contents: ['コラボ展示', '等身大パネル', 'グッズ販売'],
-            url: '', linkLabel: '公式ポストを見る', showButton: false,
-            img: '', cardType: 'event', cardIcon: '🐠', cardLabel: 'イベント・タイアップ'
-          }
+          { title: '新衣装 和風メイドver.', genre: '配信', tags: ['衣装・ビジュ'], note: '', url: 'https://www.youtube.com/watch?v=1nf_HSn1sak', linkLabel: '配信を見る', showButton: false, img: '' },
+          { title: '新衣装記念グッズ2025', genre: 'グッズ', tags: ['販売', '受注'], note: '', period: '受注期間 2025-05-11〜2025-05-25', shipping: '2025年8月頃発送', venue: '結城さくなオフィシャルストア（STORES）', contents: ['新衣装記念グッズ2025 Aセット（通常衣装セット）', '新衣装記念グッズ2025 Bセット（和服メイドセット）', '結城さくな ぬいぐるみ 通常衣装Ver（Aセット）', 'シャカシャカキーホルダー 通常衣装Ver（Aセット）', 'やあねこTシャツ（Aセット）', 'KVアクリルスタンド2025（Aセット）', 'なんでもカードケース（Aセット）', '結城さくな ぬいぐるみ 和服メイドver（Bセット）', 'シャカシャカキーホルダー 和服メイドVer（Bセット）', 'びよ〜んTシャツ（Bセット）', 'アクリルスタンド 和服メイド A（Bセット）', 'アクリルスタンド 和服メイド B（Bセット）', 'Wさくなのツーショカード 通常衣装Ver（Aセット特典）', 'Wさくなのツーショカード 和服メイドVer（Bセット特典）'], url: 'https://yuuki-sakuna.com/2025/05/11/newcostumegoods/', linkLabel: '公式サイト', showButton: true, img: '', cardType: 'event', cardIcon: '👗', cardLabel: 'グッズ・企画' }
+        ]
+      },
+      {
+        date: '2025/5/26', year: '2025',
+        items: [
+          { title: 'AMICIS 結城さくな限定コラボデバイス', genre: 'グッズ', tags: ['販売', '受注'], note: '', period: '受注期間 2025-05-26〜2025-06-16', shipping: '2025年11月頃', venue: 'AMICIS公式EC', contents: ['結城さくな限定コラボキーボード', '結城さくな コラボマウスパッド'], url: 'https://amicis.jp/pages/works/yuuki-sakuna', linkLabel: '特設', showButton: true, img: '', cardType: 'event', cardIcon: '⌨️', cardLabel: 'グッズ・企画' }
+        ]
+      },
+      {
+        date: '2025/7/5', year: '2025',
+        items: [
+          { title: '結城さくな×ROUND1 コラボキャンペーン', genre: 'イベント', tags: ['販売', '一般'], note: '', period: '開催 2025-07-05〜2025-10-12', shipping: 'グッズ・プライズ 2025-08-21開始', venue: 'ROUND1各店舗（グッズは5店舗、プライズは国内99店舗）／GK Store', contents: ['グリッター缶バッジコレクション', 'オーロラアクリルキャラスタンド', 'ボウリングタオル', '応援フラッグ', 'ゲームマット', 'カプセルトイ（アクリル製）', 'ラバーストラップ（クレーンゲームプライズ）', 'B4プラマット（コラボパック／ルーム利用特典）', 'Rism専用コイン（コラボパック／ルーム特典）', 'A5クリアファイル（スコア登録／マストバイ特典）', 'オリジナルイラストカード（スタンプラリー特典）', 'オリジナルノベルティ（コラボメニュー注文特典）'], url: 'https://www.round1.co.jp/collaboration/yuki_sakuna/index.html', linkLabel: '特設', showButton: true, img: '', cardType: 'event', cardIcon: '🎳', cardLabel: 'イベント' }
+        ]
+      },
+      {
+        date: '2025/7/19', year: '2025',
+        items: [
+          {  title: '歌ってみた「Watch Me」（神楽めあ/結城さくな）',  genre: '動画', tags: ['歌・カバー曲', 'コラボ・出演'], note: '神楽めあチャンネル公開',  url: 'https://www.youtube.com/watch?v=AwAgFuab1BU',  linkLabel: 'MVを見る', showButton: false, img: '' }
+        ]
+      },
+      {
+        date: '2025/7/25', year: '2025',
+        items: [
+          { title: 'ASAP SYNERGY×結城さくな コラボキャンペーン', genre: 'グッズ', tags: ['販売', '一般'], note: '', period: '発売 2025-07-25〜', shipping: '順次発送／店頭販売', venue: 'PPIH系列（ドン・キホーテ等）、ASAP公式オンラインショップ、楽天市場等', contents: ['ASAP SYNERGY×結城さくな コラボ缶 30本入り（アクリルスタンド付き）', 'ASAP SYNERGY シナジードリンク - AWAKEN - 6本セット（結城さくなアクリルキーホルダー付き）', 'アクリルスタンド（コラボ缶30本入り購入特典）', '等身大パネル（ケース購入特典）', 'オリジナルステッカー（店頭マストバイ特典）', 'オリジナル冷蔵庫（X抽選A賞）', 'ステンレスグラス（X抽選B賞）', 'お食事シート（X抽選C賞）', '描き下ろしアクリルキーホルダー（通常缶6本セット購入特典）'], url: 'https://asap-synergy.com/yuuki-sakuna/', linkLabel: '特設', showButton: true, img: '', cardType: 'event', cardIcon: '🥤', cardLabel: 'グッズ・企画' }
+        ]
+      },
+      {
+        date: '2025/8/4', year: '2025',
+        items: [
+          { title: '結城さくな×KANGOL REWARD コラボアイテム', genre: 'グッズ', tags: ['販売', '受注'], note: '', period: '受注開始 2025-08-04〜', shipping: '2025年秋〜冬頃', venue: 'KANGOL REWARD公式WEBストア', contents: ['コラボレーション プルオーバーパーカー', '半袖Tシャツ', '長袖Tシャツ（ロングスリーブTシャツ）', 'スウェットパンツ', 'クッション'], url: 'https://kangolreward.jp/', linkLabel: '公式ストア', showButton: true, img: '', cardType: 'event', cardIcon: '🧢', cardLabel: 'グッズ・企画' }
+        ]
+      },
+      {
+        date: '2025/9/12', year: '2025',
+        items: [
+          { title: 'サンシャイン水族館×結城さくな「さくなだすいぞくかん」', genre: 'イベント', tags: ['販売', '一般'], note: '', period: '開催・通販 2025-09-12〜2025-10-19', shipping: '通販 2026年1月下旬以降予定', venue: 'サンシャイン水族館内ショップ アクアポケット／GK Store／アソビュー', contents: ['オーロラ缶バッジコレクション コンプリートセット', 'オーロラ缶バッジコレクション', 'オーロラアクリルスタンド', 'ラバーストラップ', 'B2タペストリー', 'イラストカード（店舗購入特典）', 'オリジナルトートバッグ（特典付き入場チケット）', '録り下ろし音声ガイド'], url: 'https://sunshinecity.jp/aquarium/event_performance/event/entry-33958.html', linkLabel: '特設', showButton: true, img: '', cardType: 'event', cardIcon: '🐠', cardLabel: 'イベント' }
         ]
       },
       {
         date: '2025/10/27', year: '2025',
         items: [
-          {
-            title: '1周年', genre: '配信', tags: ['記念'], note: '',
-            url: 'https://www.youtube.com/watch?v=7Iz7wW1SDHo', linkLabel: '配信を見る', showButton: false,
-            img: '', imgLabel: '1周年 スクショ枠'
-          },
-          {
-            title: '新ビジュアル公開 メイドver.2', genre: '配信', tags: ['衣装・ビジュ'], note: '',
-            url: 'https://www.youtube.com/watch?v=7Iz7wW1SDHo', linkLabel: '関連ポスト', showButton: false,
-            img: '', imgLabel: 'メイドver.2 スクショ枠'
-          }
+          { title: '1周年', genre: '配信', tags: ['記念'], note: '', url: 'https://www.youtube.com/watch?v=7Iz7wW1SDHo', linkLabel: '配信を見る', showButton: false, img: '' },
+          { title: '新ビジュアル公開 メイドver.2', genre: '配信', tags: ['衣装・ビジュ'], note: '', url: 'https://www.youtube.com/watch?v=7Iz7wW1SDHo', linkLabel: '関連ポスト', showButton: false, img: '' },
+          { title: '一周年記念プチセット（1周年記念グッズ）', genre: 'グッズ', tags: ['販売', '受注'], note: '', period: '受注締切 〜2025-11-09', shipping: '2026年2月中旬〜3月上旬頃予定', venue: '結城さくなオフィシャルストア（STORES）', contents: ['一周年記念プチセット', 'お名前ロゴアクリルキーホルダー2025', '1周年記念アクリルスタンド 2025', '1周年記念B2タペストリー', 'チェキ風カード（1周年プチセット同梱）'], url: 'https://yuki-sakuna.stores.jp/items/68f7b6fbf27b52ab1f4bb74f', linkLabel: '公式ストア', showButton: true, img: '', cardType: 'event', cardIcon: '🎉', cardLabel: 'グッズ・企画' }
         ]
       },
       {
         date: '2025/11/29', year: '2025',
         items: [
-          {
-            title: 'はじめての逆凸・初コラボ', genre: '配信', tags: ['案件・コラボ'], note: '',
-            url: 'https://www.youtube.com/watch?v=1A8fEWLke2Y', linkLabel: '配信を見る', showButton: false,
-            img: '', imgLabel: '初逆凸・初コラボ スクショ枠'
-          }
+          { title: 'はじめての逆凸・初コラボ', genre: '配信', tags: ['案件・コラボ'], note: '', url: 'https://www.youtube.com/watch?v=1A8fEWLke2Y', linkLabel: '配信を見る', showButton: false, img: '' }
         ]
       },
       {
         date: '2025/12/2', year: '2025',
         items: [
-          {
-            title: '結城さくな生誕祭2025', genre: '配信', tags: ['記念'], note: '',
-            url: 'https://www.youtube.com/watch?v=d6zY22NdVgw', linkLabel: '配信を見る', showButton: false,
-            img: '', imgLabel: '生誕祭2025 スクショ枠'
-          },
-          {
-            title: 'カーディガンお披露目', genre: '配信', tags: ['衣装・ビジュ'], note: '',
-            url: 'https://www.youtube.com/watch?v=d6zY22NdVgw', linkLabel: '関連ポスト', showButton: false,
-            img: '', imgLabel: 'カーディガン枠'
-          },
-          {
-            title: 'GALLERIAさんスポンサー決定', genre: 'その他', tags: ['衣装・ビジュ'], note: '',
-            url: 'https://www.youtube.com/watch?v=d6zY22NdVgw', linkLabel: '関連ポスト', showButton: false,
-            img: '', imgLabel: 'GALLERIAさん枠'
-          }
+          { title: '結城さくな生誕祭2025', genre: '配信', tags: ['記念'], note: '', url: 'https://www.youtube.com/watch?v=d6zY22NdVgw', linkLabel: '配信を見る', showButton: false, img: '' },
+          { title: 'カーディガンお披露目', genre: '配信', tags: ['衣装・ビジュ'], note: '', url: 'https://www.youtube.com/watch?v=d6zY22NdVgw', linkLabel: '関連ポスト', showButton: false, img: '' },
+          { title: 'GALLERIAさんスポンサー決定', genre: 'その他', tags: ['衣装・ビジュ'], note: '', url: 'https://www.youtube.com/watch?v=d6zY22NdVgw', linkLabel: '関連ポスト', showButton: false, img: '' }
+        ]
+      },
+      {
+        date: '2025/12/3', year: '2025',
+        items: [
+          { title: '誕生日記念グッズ2025「のんびりおうちセット」', genre: 'グッズ', tags: ['販売', '受注'], note: '', period: '受注締切 〜2025-12-15', shipping: '2026年5月下旬〜6月上旬頃予定', venue: '結城さくなオフィシャルストア（STORES）', contents: ['2025誕生日記念グッズセット（のんびりおうちセット）', 'さく盛りTシャツ', 'さく×たまアンブレラチャーム', 'ぐーたらブランケット', 'たまおね屋さんのマグカップ', 'さくなの日常コースター', 'チェキ風カード（誕生日2025セット特典）'], url: 'https://yuki-sakuna.stores.jp/items/692c94bb7beeeb26c89c9033', linkLabel: '公式ストア', showButton: true, img: '', cardType: 'event', cardIcon: '🎂', cardLabel: 'グッズ・企画' }
+        ]
+      },
+      {
+        date: '2026/1/1', year: '2026',
+        items: [
+          { title: 'GK Marketingグッズ 一般小売（アニメイト等）2026年1月', genre: 'イベント', tags: ['販売', '一般'], note: '', period: '発売 2026年1月頃', shipping: '店頭・通販順次', venue: 'アニメイト各店／アニメイト通販', contents: ['結城さくな クリアファイル', '結城さくな アクリルスタンド', '結城さくな トラベルステッカー'], url: 'https://www.animate-onlineshop.jp/pn/%E3%80%90%E3%82%B0%E3%83%83%E3%82%BA-%E3%82%B9%E3%82%BF%E3%83%B3%E3%83%89%E3%83%9D%E3%83%83%E3%83%97%E3%80%91%E7%B5%90%E5%9F%8E%E3%81%95%E3%81%8F%E3%81%AA+%E3%82%A2%E3%82%AF%E3%83%AA%E3%83%AB%E3%82%B9%E3%82%BF%E3%83%B3%E3%83%89+A/pd/3337862/', linkLabel: 'アニメイト通販', showButton: true, img: '', cardType: 'event', cardIcon: '🛍️', cardLabel: 'イベント' }
         ]
       },
       {
         date: '2026/1/28', year: '2026',
         items: [
-          {
-            title: '初実食レビュー モスバーガー', genre: '配信', tags: ['企画・番組'], note: '',
-            url: 'https://www.youtube.com/watch?v=2kmA5_p3iYA', linkLabel: '配信を見る', showButton: false,
-            img: '', imgLabel: 'モスバーガー実食枠'
-          }
+          { title: '初実食レビュー モスバーガー', genre: '配信', tags: ['企画・番組'], note: '', url: 'https://www.youtube.com/watch?v=2kmA5_p3iYA', linkLabel: '配信を見る', showButton: false, img: '' }
         ]
       },
       {
         date: '2026/2/15', year: '2026',
         items: [
-          {
-            title: 'さくもに開始', genre: '配信', tags: ['企画・番組'], note: '',
-            url: 'https://www.youtube.com/watch?v=3DTeTY-hu4M', linkLabel: '配信を見る', showButton: false,
-            img: '', imgLabel: 'さくもに開始 スクショ枠'
-          }
+          { title: 'さくもに開始', genre: '配信', tags: ['企画・番組'], note: '', url: 'https://www.youtube.com/watch?v=3DTeTY-hu4M', linkLabel: '配信を見る', showButton: false, img: '' }
+        ]
+      },
+      {
+        date: '2026/3/13', year: '2026',
+        items: [
+          { title: '結城さくな×オンキョー ボイス搭載ワイヤレスイヤホン', genre: 'グッズ', tags: ['販売', '受注'], note: '', period: '受注期間 2026-03-13〜2026-04-09', shipping: '2026年6月中旬〜下旬予定', venue: 'ONKYO DIRECT／ONKYO DIRECT ANIME STORE', contents: ['ワイヤレスイヤホン CP-TWS01E「結城さくな」コラボモデル', 'ワイヤレス充電器', 'イヤホンポーチ', 'マイクロファイバークロス'], url: 'https://yuuki-sakuna.com/2026/03/27/yuukisakuna_onkyo/', linkLabel: '公式サイト', showButton: true, img: '', cardType: 'event', cardIcon: '🎧', cardLabel: 'グッズ・企画' }
         ]
       },
       {
         date: '2026/4/1', year: '2026',
         items: [
-          {
-            title: '†悪魔王☆サクモデウス初配信†', genre: '配信', tags: ['企画・番組'], note: '',
-            url: 'https://www.youtube.com/watch?v=j7JkEJLrGxM', linkLabel: '配信を見る', showButton: false,
-            img: '', imgLabel: 'サクモデウス スクショ枠'
-          }
+          { title: '†悪魔王☆サクモデウス初配信†', genre: '配信', tags: ['企画・番組'], note: '', url: 'https://www.youtube.com/watch?v=j7JkEJLrGxM', linkLabel: '配信を見る', showButton: false, img: '' },
+          { title: 'JR東海×結城さくな「推し旅」古都・京都を巡る一流の猫メイド修行', genre: 'イベント', tags: ['販売', '一般'], note: '', period: '開催 2026-04-01〜2026-05-31', shipping: '現地・通販順次', venue: 'アニメイトアバンティ京都', contents: ['ホログラム缶バッジ(57mm) コンプリートセット', 'アクリルカード コンプリートセット', 'アクリルぷちスタンド コンプリートセット', 'アクリルスタンド 01/十二単', 'アクリルスタンド 02/振袖', 'ホログラム缶バッジ(57mm) ブラインド', 'アクリルカード ブラインド', 'アクリルぷちスタンド ブラインド', 'Tシャツ 01/「推しを連れて旅に出よ」', 'フェイスタオル 01/十二単&振袖', 'B2横タペストリー 01/十二単&振袖', 'キャラクリアケース 01/十二単&振袖', 'キャラクリアケース 02/旅行ver.', 'オリジナルクリアファイル（乗車特典）', 'オリジナルステッカー（スタンプラリーコンプリート特典）'], url: 'https://recommend.jr-central.co.jp/oshi-tabi/sakutabi_kyoto/', linkLabel: 'JR東海公式', showButton: true, img: '', cardType: 'event', cardIcon: '🚄', cardLabel: 'イベント' }
+        ]
+      },
+      {
+        date: '2026/4/4', year: '2026',
+        items: [
+          { title: 'オーイシマサヨシ「君は恋人」MV出演', genre: '動画', tags: ['コラボ・出演'], note: '', period: '2026/4/4', url: 'https://www.youtube.com/watch?v=mG0qU4B6YtI', linkLabel: 'MVを見る', showButton: false, img: '' }
+        ]
+      },
+      {
+        date: '2026/5/5', year: '2026',
+        items: [
+          { title: '結城さくな×ローソン×明治 クリアファイルプレゼントキャンペーン', genre: 'グッズ', tags: ['特典', '非売品'], note: '', period: '対象期間 2026-05-05〜2026-05-18', shipping: '店頭配布（なくなり次第終了）', venue: '全国のローソン', contents: ['結城さくな×明治 コラボ オリジナルクリアファイル'], url: 'https://yuuki-sakuna.com/2026/04/28/choco-sakuna/', linkLabel: '公式サイト', showButton: true, img: '', cardType: 'event', cardIcon: '🍫', cardLabel: 'グッズ・企画' }
+        ]
+      },
+      {
+        date: '2026/5/16', year: '2026',
+        items: [
+          { title: '結城さくな アニメイトフェア／オンリーショップ ～SAKUNA to Days～', genre: 'イベント', tags: ['販売', '一般'], note: '', period: '開催 2026-05-16〜2026-08-31', shipping: '店頭・通販順次', venue: 'アニメイト各店／アニメイト通販', contents: ['アクリルスタンド（フェミニン／メンズライク）', 'アクリルキーホルダー', 'ミニアクリルブロックセット', 'BIGバスタオル', 'ランダム缶バッジ', 'ランダムアクリルステッカー', 'リバーシブルトートバッグ', 'BIGクッション', 'インスタントフォトカード（購入特典）'], url: 'https://www.animate.co.jp/onlyshop/', linkLabel: 'アニメイト公式', showButton: true, img: '', cardType: 'event', cardIcon: '🛍️', cardLabel: 'イベント' }
+        ]
+      },
+      {
+        date: '2026/6/16', year: '2026',
+        items: [
+          { title: '結城さくな 描き起こしイラスト オリジナルグッズ（セブンネット）', genre: 'グッズ', tags: ['販売', '予約'], note: '', period: '予約開始 2026-06-16〜', shipping: '2026年6月頃発売', venue: 'セブンネットショッピング', contents: ['結城さくな アクリルスタンド A〜E', '結城さくな トレーディング缶バッジ'], url: 'https://7net.omni7.jp/detail/1107715642', linkLabel: 'セブンネット', showButton: true, img: '', cardType: 'event', cardIcon: '🏪', cardLabel: 'グッズ・企画' }
+        ]
+      },
+      {
+        date: '2026/6/26', year: '2026',
+        items: [
+          { title: '「IRIS OUT」／結城さくな cover', genre: '動画', tags: ['歌・カバー曲'], note: '', period: '2026/6/26', url: 'https://www.youtube.com/watch?v=1RAdvtwjBfo', linkLabel: '動画を見る', showButton: true, img: '' }
+        ]
+      },
+      {
+        date: '2026/7/22', year: '2026',
+        items: [
+          { title: '文化放送「結城さくなにツインテールが似合うまで！」SAOコラボ決定', genre: 'その他', tags: ['企画・番組', '案件・コラボ'], note: '', period: '2026/7/22', url: '', linkLabel: '詳細を見る', showButton: false, img: '', cardType: 'event', cardIcon: '📻', cardLabel: 'コラボ発表' }
         ]
       },
       {
         date: '2026/8/2', year: '2026',
         items: [
-          {
-            title: 'さくもに終了', genre: '配信', tags: ['企画・番組'], note: '',
-            url: 'https://www.youtube.com/watch?v=NV-vkJJVMT8', linkLabel: '配信を見る', showButton: false,
-            img: '', imgLabel: 'さくもに最終回枠'
-          }
+          { title: 'さくもに終了', genre: '配信', tags: ['企画・番組'], note: '', url: 'https://www.youtube.com/watch?v=NV-vkJJVMT8', linkLabel: '配信を見る', showButton: false, img: '' }
         ]
       },
       {
         date: '2026/8/8', year: '2026',
         items: [
-          {
-            title: '新ビジュアルアップデート メイドver.3', genre: '配信', tags: ['衣装・ビジュ'], note: '',
-            url: 'https://www.youtube.com/watch?v=6LujCPTLxdQ', linkLabel: '関連ポスト', showButton: false,
-            img: '', imgLabel: 'メイドver.3 スクショ枠'
-          },
-          {
-            title: '初オリ曲「Re,bloom*」公開', genre: '動画', tags: ['歌・オリ曲'], note: '',
-            url: 'https://www.youtube.com/watch?v=aeMXTgGHJCo', linkLabel: 'MVを見る', showButton: false,
-            img: '', imgLabel: '「Re,bloom*」MV/サムネ枠'
-          }
+          { title: '新ビジュアルアップデート メイドver.3', genre: '配信', tags: ['衣装・ビジュ'], note: '', url: 'https://www.youtube.com/watch?v=6LujCPTLxdQ', linkLabel: '関連ポスト', showButton: false, img: '' },
+          { title: '初オリ曲「Re,bloom*」公開', genre: '動画', tags: ['歌・オリ曲'], note: '', url: 'https://www.youtube.com/watch?v=aeMXTgGHJCo', linkLabel: 'MVを見る', showButton: false, img: '' }
+        ]
+      },
+      {
+        date: '2026/8/13', year: '2026',
+        items: [
+          { title: 'ソードアート・オンライン×結城さくな 第一弾（ファミリーマート）', genre: 'グッズ', tags: ['販売', '一般'], note: '', period: '発売・プリント 2026-08-13〜2026-10-18', shipping: '店頭・プリント順次', venue: 'ファミリーマート（缶バッジ・アクキーは約2,000店舗、プリントは約16,400店舗）', contents: ['トレーディング缶バッジ', 'トレーディングアクリルキーホルダー', 'ファミマプリント'], url: 'https://www.joqr.co.jp/news/article/180441/', linkLabel: '文化放送公式', showButton: true, img: '', cardType: 'event', cardIcon: '⚔️', cardLabel: 'グッズ・企画' }
+        ]
+      },
+      {
+        date: '2026/9/7', year: '2026',
+        items: [
+          { title: '歌ってみた「カウントダウンラブ」公開',  genre: '動画', tags: ['歌・カバー曲', 'コラボ・出演'], note: '結城さくな・星川サラ・壱百満天原サロメ・神楽めあ・しぐれうい',  url: 'https://www.youtube.com/watch?v=wIprlx8F0M4',  linkLabel: 'MVを見る', showButton: false, img: '' }
         ]
       },
       {
         date: '2026/9/12', year: '2026',
         items: [
-          {
-            title: '新衣装 制服ver.', genre: '配信', tags: ['衣装・ビジュ'], note: '',
-            url: 'https://www.youtube.com/watch?v=bMq7pfNWTzQ', linkLabel: '配信を見る', showButton: false,
-            img: '', imgLabel: '制服ver. スクショ枠'
-          },
-          {
-            title: 'さくなだ王国建国宣言', genre: '配信', tags: ['王国'], note: '',
-            url: 'https://www.youtube.com/watch?v=bMq7pfNWTzQ', linkLabel: '配信を見る', showButton: false,
-            img: '', imgLabel: '建国宣言 スクショ枠'
-          }
+          { title: '新衣装 制服ver.', genre: '配信', tags: ['衣装・ビジュ'], note: '', url: 'https://www.youtube.com/watch?v=bMq7pfNWTzQ', linkLabel: '配信を見る', showButton: false, img: '' },
+          { title: 'さくなだ王国建国宣言', genre: '配信', tags: ['王国'], note: '', url: 'https://www.youtube.com/watch?v=bMq7pfNWTzQ', linkLabel: '配信を見る', showButton: false, img: '' },
+          { title: '2026新衣装記念グッズセット 制服ver.', genre: 'グッズ', tags: ['販売', '受注'], note: '', period: '受注期間 2026-09-12〜2026-10-02', shipping: '2027年2〜3月頃', venue: '結城さくなオフィシャルストア（STORES）', contents: ['2026新衣装記念グッズセット 制服ver.', 'ラメアクリルスタンド（「遅刻確定」登校ポーズ）', 'スクールバッグ風ポーチ', '証明写真風ステッカー', 'たまおね学園 入学証ケース', 'たまおね学園 入学証カード', 'たまおね屋さんのマグカップ（黒）', '複製サイン入りチェキ風カード（セット特典）'], url: 'https://yuuki-sakuna.com/2026/09/12/newcostumegoods2026/', linkLabel: '公式サイト', showButton: true, img: '', cardType: 'event', cardIcon: '👗', cardLabel: 'グッズ・企画' }
         ]
       },
       {
         date: '2026/9/14', year: '2026',
         items: [
-          {
-            title: 'さくめあチャンネル「さくめあのなんくるないやよ」開設', genre: 'その他', tags: ['企画・番組', '案件・コラボ'], note: '',
-            url: 'https://www.youtube.com/watch?v=NjNIvywiAAs', linkLabel: 'チャンネルを見る', showButton: false,
-            img: '', imgLabel: 'さくめあch開設枠'
-          }
+          { title: 'さくめあチャンネル「さくめあのなんくるないやよ」開設', genre: 'その他', tags: ['企画・番組', '案件・コラボ'], note: '', url: 'https://www.youtube.com/watch?v=NjNIvywiAAs', linkLabel: 'チャンネルを見る', showButton: false, img: '' }
+        ]
+      },
+      {
+        date: '2026/9/24', year: '2026',
+        items: [
+          { title: '結城さくな ラバーマスコット（カプセルトイ）', genre: 'グッズ', tags: ['プライズ', '一般'], note: '', period: '2026年9月末頃〜', shipping: '順次販売', venue: '全国のカプセルトイ売り場（gashacoco等）', contents: ['結城さくな ラバーマスコット'], url: 'https://yuuki-sakuna.com/2026/09/24/capsuletoy/', linkLabel: '公式サイト', showButton: true, img: '', cardType: 'event', cardIcon: '💊', cardLabel: 'グッズ・企画' }
         ]
       },
       {
         date: '2026/9/26', year: '2026',
         items: [
-          {
-            title: 'さくなだ王国建国・第1回国勢調査', genre: '配信', tags: ['王国', '記念'], note: '',
-            url: 'https://www.youtube.com/watch?v=ejuBOl7s-uo', linkLabel: '配信を見る', showButton: false,
-            img: '', imgLabel: 'さくなだ王国建国 スクショ枠'
-          }
+          { title: 'さくなだ王国建国・第1回国勢調査', genre: '配信', tags: ['王国', '記念'], note: '', url: 'https://www.youtube.com/watch?v=ejuBOl7s-uo', linkLabel: '配信を見る', showButton: false, img: '' }
+        ]
+      },
+      {
+        date: '2026/10/8', year: '2026',
+        items: [
+          { title: 'ゲーム『さくなばーす』限定版／オフィシャルストア限定セット', genre: 'グッズ', tags: ['販売', '受注'], note: '', period: '受注期間 2026-10-08〜2027-01-03', shipping: '2027-03-11発売予定', venue: '結城さくなオフィシャルストア／一般ゲーム取扱店', contents: ['さくなばーす オフィシャルストア豪華限定セット', 'さくなばーす オフィシャルストア限定セット', 'さくなばーす 特別限定版（一般販売）'], url: 'https://yuki-sakuna.stores.jp/items/6ab916ecdbbf0d5bb74f4a82', linkLabel: '公式ストア', showButton: true, img: '', cardType: 'event', cardIcon: '🎮', cardLabel: 'グッズ・企画' }
+        ]
+      },
+      {
+        date: '2026/10/9', year: '2026',
+        items: [
+          { title: 'ソードアート・オンライン×結城さくな 第二弾', genre: 'グッズ', tags: ['販売', '予約'], note: '', period: '予約期間 2026-10-09〜2026-11-06', shipping: '2026年12月以降順次', venue: 'Chugaionline／カドスト（KADOKAWA公式）／ゲーマーズ等', contents: ['アクリルスタンド アスナA／B／C', 'アクリルスタンド 結城さくなA／B／C', 'クリアファイル'], url: 'https://store.kadokawa.co.jp/shop/series/series00081402', linkLabel: 'カドスト', showButton: true, img: '', cardType: 'event', cardIcon: '⚔️', cardLabel: 'グッズ・企画' }
         ]
       },
       {
         date: '2026/10/27', year: '2026',
         items: [
-          {
-            title: '2周年', genre: '配信', tags: ['記念'], note: '',
-            url: 'https://www.youtube.com/watch?v=TXD2G2y_O0Q', linkLabel: '配信を見る', showButton: false,
-            img: '', imgLabel: '2周年 スクショ枠'
-          },
-          {
-            title: '2ndオリ曲「にゃんにゃんきゅるるん猫濃度」公開', genre: '動画', tags: ['歌・オリ曲'], note: '',
-            url: 'https://www.youtube.com/watch?v=uzN0taK8eC4', linkLabel: 'MVを見る', showButton: false,
-            img: '', imgLabel: '「にゃんにゃんきゅるるん猫濃度」枠'
-          }
+          { title: '2周年', genre: '配信', tags: ['記念'], note: '', url: 'https://www.youtube.com/watch?v=TXD2G2y_O0Q', linkLabel: '配信を見る', showButton: false, img: '' },
+          { title: '2ndオリ曲「にゃんにゃんきゅるるん猫濃度」公開', genre: '動画', tags: ['歌・オリ曲'], note: '', url: 'https://www.youtube.com/watch?v=uzN0taK8eC4', linkLabel: 'MVを見る', showButton: false, img: '' },
+          { title: '2周年記念グッズ', genre: 'グッズ', tags: ['販売', '受注'], note: '', period: '受注期間 2026-10-27〜2026-11-27', shipping: '2027年5月頃', venue: '結城さくなオフィシャルストア（STORES）', contents: ['2周年記念グッズセット', '2周年記念アクリルスタンド 2026', '2周年記念ホログラム缶バッジセット', 'さくたんの目覚まし時計(ボイス付き)', 'さくたんと運命のペアキーホルダー', '「買わないでください」さくたんの抱き枕カバー（別売り・セット外）', '複製メッセージカード（セット特典）'], url: 'https://yuuki-sakuna.com/2026/10/27/second_anniversary/', linkLabel: '公式サイト', showButton: true, img: '', cardType: 'event', cardIcon: '🎉', cardLabel: 'グッズ・企画' }
+        ]
+      },
+      {
+        date: '2026/11/9', year: '2026',
+        items: [
+          { title: 'ハウス食品×結城さくな 監修レトルト食品', genre: 'グッズ', tags: ['販売', '抽選'], note: '', period: '抽選 2026-11-09〜／ギフト 11-30〜', shipping: '2026-12-15店頭発売予定', venue: 'イトーヨーカドーネット通販／セブンネットギフト／セブン-イレブン店頭', contents: ['イトーヨーカドーネット通販 シチュー 10個セット', 'イトーヨーカドーネット通販 カレー 10個セット', 'セブンネットギフト 10個セット（シチュー5＋カレー5）', '結城さくな監修 なめらかクリームシチュー', '結城さくな監修 いたずらキーマカレー'], url: 'https://convenicheck.com/newitem/140746/', linkLabel: 'メディア掲載', showButton: true, img: '', cardType: 'event', cardIcon: '🍛', cardLabel: 'グッズ・企画' }
+        ]
+      },
+      {
+        date: '2026/11/21', year: '2026',
+        items: [
+          { title: 'タイトーくじ 結城さくな さくなのちぇんじざこすちゅ～む！', genre: 'グッズ', tags: ['プライズ', '抽選'], note: '', period: '発売 2026-11-21〜', shipping: '順次発売', venue: '全国のミニストップ、ホビーショップ、書店等の対象店舗', contents: ['A賞 等身大タペストリー バニー', 'B賞 等身大タペストリー シスター', 'C賞 おおきなクリアスタンド バニー', 'D賞 おおきなクリアスタンド シスター', 'E賞 おおきなクリアスタンド ナース', 'F賞 おおきなクリアスタンド ポリス', 'G賞 ラバーストラップ', 'H賞 クリアコースター', 'I賞 クリアカードセット', 'LH賞 アートクッション', 'WH賞／EXH賞 等身大タペストリー（セット／いずれか）'], url: 'https://www.taito.co.jp/taitokuji/item/0000011889', linkLabel: 'タイトー公式', showButton: true, img: '', cardType: 'event', cardIcon: '🎟️', cardLabel: 'グッズ・企画' }
         ]
       },
       {
         date: '2026/12/2', year: '2026',
         items: [
-          {
-            title: '結城さくな生誕祭2026', genre: '配信', tags: ['記念'], note: '',
-            url: 'https://www.youtube.com/watch?v=p-J6bMsiPB8', linkLabel: '配信を見る', showButton: false,
-            img: '', imgLabel: '生誕祭2026 スクショ枠'
-          },
-          {
-            title: '3rdオリ曲「アピっちゃうもん♡」公開', genre: '動画', tags: ['歌・オリ曲'], note: '',
-            url: 'https://www.youtube.com/watch?v=qq-mSLxJjtw', linkLabel: 'MVを見る', showButton: false,
-            img: '', imgLabel: '「アピっちゃうもん♡」枠'
-          }
+          { title: '結城さくな生誕祭2026', genre: '配信', tags: ['記念'], note: '', url: 'https://www.youtube.com/watch?v=p-J6bMsiPB8', linkLabel: '配信を見る', showButton: false, img: '' },
+          { title: '3rdオリ曲「アピっちゃうもん♡」公開', genre: '動画', tags: ['歌・オリ曲'], note: '', url: 'https://www.youtube.com/watch?v=qq-mSLxJjtw', linkLabel: 'MVを見る', showButton: false, img: '' },
+          { title: '誕生日記念グッズ2026', genre: 'グッズ', tags: ['販売', '受注'], note: '', period: '受注期間 2026-12-02〜2027-01-04', shipping: '2027年5月上旬〜下旬予定', venue: '結城さくなオフィシャルストア（STORES）', contents: ['2026誕生日記念グッズ フルセット', '（ももこ先生描き下ろし）デスクマット', 'さくたんぬいぐるみ 通常衣装ver', '額縁風アクリルパネル', 'たまおね屋さんのスクイーズ', 'きらきら缶バッチ2種セット', '直筆サイン入りポストカード（セット特典）'], url: 'https://yuki-sakuna.stores.jp/items/6b0d95417c517efeb523bc11', linkLabel: '公式ストア', showButton: true, img: '', cardType: 'event', cardIcon: '🎂', cardLabel: 'グッズ・企画' }
         ]
-      // },
-      // {
-      //   date: '2026/12/22', year: '2026', upcoming: true,
-      //   items: [
-      //     {
-      //       title: '文化放送「結城さくなにツインテールが似合うまで！」第100回＆終了', genre: 'その他', tags: ['企画・番組'], note: '放送予定',
-      //       url: 'https://yuuki-sakuna.com/', linkLabel: '公式サイト', showButton: true,
-      //       img: '', imgLabel: 'ラジオ第100回＆最終回枠'
-      //     }
-      //   ]
       }
     ];
 
     const timelineEl = document.getElementById('timeline');
     const HISTORY_STATE_KEY = 'sakuna_history_state_v1';
+    const ALLOWED_YEARS = ['ALL', '2024', '2025', '2026', '2027'];
     const GENRES = ['ALL', '配信', '動画', 'イベント', 'グッズ', 'その他'];
 
     let currentFilterYear = 'ALL';
     let currentFilterGenre = 'ALL';
-    let sortOrder = 'desc'; // 'desc' = 新しい順, 'asc' = 古い順
+    let sortOrder = 'desc';
 
-    // 保存されている状態を読み込む
     try {
       const saved = JSON.parse(window.localStorage.getItem(HISTORY_STATE_KEY) || '{}');
-      if (saved.year && ['ALL', '2024', '2025', '2026'].includes(saved.year)) {
-        currentFilterYear = saved.year;
-      }
-      if (saved.genre && GENRES.includes(saved.genre)) {
-        currentFilterGenre = saved.genre;
-      }
-      if (saved.sort && ['desc', 'asc'].includes(saved.sort)) {
-        sortOrder = saved.sort;
-      }
+      if (saved.year && ALLOWED_YEARS.includes(saved.year)) currentFilterYear = saved.year;
+      if (saved.genre && GENRES.includes(saved.genre)) currentFilterGenre = saved.genre;
+      if (saved.sort && ['desc', 'asc'].includes(saved.sort)) sortOrder = saved.sort;
     } catch (_) {}
 
     function saveHistoryState() {
@@ -886,24 +781,14 @@
     }
 
     function syncFilterUi() {
-      document.querySelectorAll('.filter-btn[data-year]').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.year === currentFilterYear);
-      });
-      document.querySelectorAll('.filter-btn[data-genre]').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.genre === currentFilterGenre);
-      });
+      document.querySelectorAll('.filter-btn[data-year]').forEach(btn => btn.classList.toggle('active', btn.dataset.year === currentFilterYear));
+      document.querySelectorAll('.filter-btn[data-genre]').forEach(btn => btn.classList.toggle('active', btn.dataset.genre === currentFilterGenre));
       const sortBtn = document.getElementById('sortToggleBtn');
-      if (sortBtn) {
-        sortBtn.textContent = sortOrder === 'desc' ? '↓ 新しい順' : '↑ 古い順';
-      }
+      if (sortBtn) sortBtn.textContent = sortOrder === 'desc' ? '↓ 新しい順' : '↑ 古い順';
     }
 
     function escapeAttr(str) {
-      return String(str || '')
-        .replace(/&/g, '&amp;')
-        .replace(/"/g, '&quot;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;');
+      return String(str || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
     }
 
     function extractVideoId(rawUrl) {
@@ -913,24 +798,24 @@
     }
 
     function buildSummaryHtml(sub) {
-      const contentsText = Array.isArray(sub.contents)
-        ? sub.contents.filter(Boolean).join('・')
-        : (sub.contents || '');
+      let contentsHtml = '';
+      if (Array.isArray(sub.contents) && sub.contents.length > 0) {
+        const list = sub.contents.filter(Boolean);
+        contentsHtml = list.length === 1
+          ? `<span class="tl-meta-value">${escapeAttr(list[0])}</span>`
+          : `<ul class="tl-meta-value list-disc pl-4 space-y-0.5">${list.map(item => `<li>${escapeAttr(item)}</li>`).join('')}</ul>`;
+      } else if (sub.contents) {
+        contentsHtml = `<span class="tl-meta-value">${escapeAttr(sub.contents)}</span>`;
+      }
 
       const rows = [
-        sub.period
-          ? `<div class="flex gap-2"><span class="text-[#f3d7eb]/60 shrink-0 w-9">期間</span><span class="text-white">${escapeAttr(sub.period)}</span></div>`
-          : '',
-        sub.venue
-          ? `<div class="flex gap-2"><span class="text-[#f3d7eb]/60 shrink-0 w-9">場所</span><span class="text-white">${escapeAttr(sub.venue)}</span></div>`
-          : '',
-        contentsText
-          ? `<div class="flex gap-2"><span class="text-[#f3d7eb]/60 shrink-0 w-9">内容</span><span class="text-white">${escapeAttr(contentsText)}</span></div>`
-          : ''
+        sub.period ? `<div class="flex gap-2"><span class="tl-meta-label shrink-0 w-9">期間</span><span class="tl-meta-value">${escapeAttr(sub.period)}</span></div>` : '',
+        sub.shipping ? `<div class="flex gap-2"><span class="tl-meta-label shrink-0 w-9">発送</span><span class="tl-meta-value">${escapeAttr(sub.shipping)}</span></div>` : '',
+        sub.venue ? `<div class="flex gap-2"><span class="tl-meta-label shrink-0 w-9">場所</span><span class="tl-meta-value">${escapeAttr(sub.venue)}</span></div>` : '',
+        contentsHtml ? `<div class="flex gap-2"><span class="tl-meta-label shrink-0 w-9">内容</span><div class="min-w-0 flex-1">${contentsHtml}</div></div>` : ''
       ].filter(Boolean);
 
-      if (!rows.length) return '';
-      return `<div class="tl-summary-box rounded-xl px-3 py-2 text-[11px] leading-relaxed space-y-1">${rows.join('')}</div>`;
+      return rows.length ? `<div class="tl-summary-box rounded-xl px-3 py-2 text-[11px] leading-relaxed space-y-1">${rows.join('')}</div>` : '';
     }
 
     function renderTimeline(filterYear = currentFilterYear) {
@@ -940,18 +825,10 @@
       const base = TIMELINE_EVENTS
         .map((ev, origIdx) => ({ ...ev, origIdx }))
         .filter(ev => filterYear === 'ALL' || ev.year === filterYear)
-        .map(ev => {
-          if (currentFilterGenre === 'ALL') return ev;
-          const filteredItems = ev.items.filter(sub => (sub.genre || 'その他') === currentFilterGenre);
-          return { ...ev, items: filteredItems };
-        })
+        .map(ev => currentFilterGenre === 'ALL' ? ev : { ...ev, items: ev.items.filter(sub => (sub.genre || 'その他') === currentFilterGenre) })
         .filter(ev => ev.items.length > 0);
 
-      const toTime = (str) => {
-        const [y, m, d] = str.split('/').map(Number);
-        return new Date(y, m - 1, d).getTime();
-      };
-
+      const toTime = (str) => { const [y, m, d] = str.split('/').map(Number); return new Date(y, m - 1, d).getTime(); };
       base.sort((a, b) => {
         const cmp = toTime(a.date) - toTime(b.date);
         if (cmp !== 0) return sortOrder === 'desc' ? -cmp : cmp;
@@ -959,16 +836,11 @@
       });
 
       if (base.length === 0) {
-        timelineEl.innerHTML = `
-          <div class="glass-card rounded-2xl p-8 text-center text-sm text-[#f3d7eb]/80">
-            該当するできごとがありません。条件を変えてみてね。
-          </div>
-        `;
+        timelineEl.innerHTML = `<div class="glass-card rounded-2xl p-8 text-center text-sm tl-note">該当するできごとがありません。条件を変えてみてね。</div>`;
         return;
       }
 
       let lastYear = '';
-
       base.forEach((ev, idx) => {
         if (ev.year !== lastYear) {
           lastYear = ev.year;
@@ -982,25 +854,15 @@
         const item = document.createElement('article');
         item.className = `tl-item ${side}`;
 
-        const upcomingBadge = ev.upcoming
-          ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-300/90 text-amber-950">UPCOMING</span>`
-          : '';
-
         const countBadge = ev.items.length > 1
-          ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#cd87b9]/30 text-white border border-[#f7c8e6]/45">${ev.items.length}件</span>`
+          ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#cd87b9]/30 tl-title border border-[#f7c8e6]/45">${ev.items.length}件</span>`
           : '';
 
         const entriesHtml = ev.items.map((sub, subIdx) => {
-          const genreBadge = `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-white/10 text-white border border-white/20">${escapeAttr(sub.genre || 'その他')}</span>`;
-          const tagsHtml = (sub.tags || [])
-            .map(t => `<span class="support-badge px-2 py-0.5 rounded-full text-[10px] font-medium border">${escapeAttr(t)}</span>`)
-            .join('');
-
+          const genreBadge = `<span class="tl-genre-badge px-2 py-0.5 rounded-full text-[10px] font-bold">${escapeAttr(sub.genre || 'その他')}</span>`;
+          const tagsHtml = (sub.tags || []).map(t => `<span class="support-badge px-2 py-0.5 rounded-full text-[10px] font-medium border">${escapeAttr(t)}</span>`).join('');
           const resolvedVideoId = sub.videoId || extractVideoId(sub.url);
-          const ytThumbSrc = resolvedVideoId
-            ? `https://i.ytimg.com/vi/${encodeURIComponent(resolvedVideoId)}/hqdefault.jpg`
-            : '';
-
+          const ytThumbSrc = resolvedVideoId ? `https://i.ytimg.com/vi/${encodeURIComponent(resolvedVideoId)}/hqdefault.jpg` : '';
           const hasScreenshot = Boolean(sub.img);
           const hasYtThumb = Boolean(ytThumbSrc);
           const isEventNoImg = sub.cardType === 'event' || (!hasScreenshot && !hasYtThumb);
@@ -1009,67 +871,35 @@
           let mediaHtml = '';
 
           if (hasScreenshot && hasYtThumb) {
-            const inner = `
-              <img src="${escapeAttr(sub.img)}" alt="${escapeAttr(sub.title)}" loading="lazy" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300" />
-              <div class="tl-pip-thumb">
-                <img src="${escapeAttr(ytThumbSrc)}" alt="" loading="lazy" class="w-full h-full object-cover" />
-              </div>
-              <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded-md text-[10px] font-bold bg-black/75 text-white">YouTube ↗</span>
-            `;
-            mediaHtml = sub.url
-              ? `<a href="${escapeAttr(sub.url)}" target="_blank" rel="noopener noreferrer" class="group relative block w-full h-full overflow-hidden">${inner}</a>`
-              : inner;
+            const inner = `<img src="${escapeAttr(sub.img)}" alt="${escapeAttr(sub.title)}" loading="lazy" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300" /><div class="tl-pip-thumb"><img src="${escapeAttr(ytThumbSrc)}" alt="" loading="lazy" class="w-full h-full object-cover" /></div><span class="absolute bottom-2 right-2 px-2 py-0.5 rounded-md text-[10px] font-bold bg-black/75 text-white">YouTube ↗</span>`;
+            mediaHtml = sub.url ? `<a href="${escapeAttr(sub.url)}" target="_blank" rel="noopener noreferrer" class="group relative block w-full h-full overflow-hidden">${inner}</a>` : inner;
           } else if (hasScreenshot) {
             const imgEl = `<img src="${escapeAttr(sub.img)}" alt="${escapeAttr(sub.title)}" loading="lazy" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300" />`;
-            mediaHtml = sub.url
-              ? `<a href="${escapeAttr(sub.url)}" target="_blank" rel="noopener noreferrer" class="group relative block w-full h-full overflow-hidden">${imgEl}</a>`
-              : imgEl;
+            mediaHtml = sub.url ? `<a href="${escapeAttr(sub.url)}" target="_blank" rel="noopener noreferrer" class="group relative block w-full h-full overflow-hidden">${imgEl}</a>` : imgEl;
           } else if (hasYtThumb) {
             const imgEl = `<img src="${escapeAttr(ytThumbSrc)}" alt="${escapeAttr(sub.title)}" loading="lazy" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300" />`;
-            mediaHtml = sub.url
-              ? `<a href="${escapeAttr(sub.url)}" target="_blank" rel="noopener noreferrer" class="group relative block w-full h-full overflow-hidden">
-                   ${imgEl}
-                   <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded-md text-[10px] font-bold bg-black/75 text-white">YouTube ↗</span>
-                 </a>`
-              : imgEl;
+            mediaHtml = sub.url ? `<a href="${escapeAttr(sub.url)}" target="_blank" rel="noopener noreferrer" class="group relative block w-full h-full overflow-hidden">${imgEl}<span class="absolute bottom-2 right-2 px-2 py-0.5 rounded-md text-[10px] font-bold bg-black/75 text-white">YouTube ↗</span></a>` : imgEl;
           } else if (isEventNoImg) {
             wrapperClass = 'relative w-full px-3.5 sm:px-4 py-2.5 flex items-center justify-between gap-2 tl-event-card';
-            mediaHtml = `
-              <div class="flex items-center gap-2">
-                <span class="text-base leading-none">${escapeAttr(sub.cardIcon || '🎀')}</span>
-                <span class="font-maru text-xs font-bold text-[#f7c8e6]">${escapeAttr(sub.cardLabel || 'イベント・コラボ')}</span>
-              </div>
-              <span class="text-[10px] text-[#f3d7eb]/65 tracking-wider">ARCHIVE</span>
-            `;
+            mediaHtml = `<div class="flex items-center gap-2"><span class="text-base leading-none">${escapeAttr(sub.cardIcon || '🎀')}</span><span class="tl-event-label font-maru text-xs font-bold">${escapeAttr(sub.cardLabel || 'イベント・コラボ')}</span></div>`;
           } else {
-            mediaHtml = `<div class="font-maru font-bold text-xs sm:text-sm text-white">${escapeAttr(sub.imgLabel || 'スクショ枠')}</div>
-                         <div class="text-[11px] text-[#f3d7eb]/75 mt-1">16:9 画像差し替え用</div>`;
+            mediaHtml = `<div class="font-maru font-bold text-xs sm:text-sm tl-title">${escapeAttr(sub.imgLabel || 'スクショ枠')}</div><div class="text-[11px] tl-note mt-1">16:9 画像差し替え用</div>`;
           }
 
           const hasVisualMedia = hasScreenshot || hasYtThumb;
           const showTextLink = Boolean(sub.url) && (Boolean(sub.showButton) || !hasVisualMedia);
-
           const linkHtml = showTextLink
-            ? `<div class="pt-0.5">
-                 <a href="${escapeAttr(sub.url)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-bold text-[#f7c8e6] hover:underline">
-                   <span>${escapeAttr(sub.linkLabel || '詳細を見る')}</span>
-                   <span aria-hidden="true">↗</span>
-                 </a>
-               </div>`
+            ? `<div class="pt-0.5"><a href="${escapeAttr(sub.url)}" target="_blank" rel="noopener noreferrer" class="tl-link inline-flex items-center gap-1 text-xs font-bold hover:underline"><span>${escapeAttr(sub.linkLabel || '詳細を見る')}</span><span aria-hidden="true">↗</span></a></div>`
             : '';
 
-          const summaryHtml = buildSummaryHtml(sub);
-
           return `
-            <div class="${subIdx > 0 ? 'border-t border-white/15' : ''}">
-              <div class="${wrapperClass}">
-                ${mediaHtml}
-              </div>
+            <div class="${subIdx > 0 ? 'tl-divider' : ''}">
+              <div class="${wrapperClass}">${mediaHtml}</div>
               <div class="p-3.5 sm:p-4 space-y-1.5">
                 <div class="flex items-center gap-1.5 flex-wrap">${genreBadge}${tagsHtml}</div>
-                <h2 class="font-maru text-sm sm:text-base font-bold text-white leading-snug">${escapeAttr(sub.title)}</h2>
-                ${sub.note ? `<p class="text-xs text-[#f3d7eb]/80 leading-relaxed">${escapeAttr(sub.note)}</p>` : ''}
-                ${summaryHtml}
+                <h2 class="tl-title font-maru text-sm sm:text-base font-bold leading-snug">${escapeAttr(sub.title)}</h2>
+                ${sub.note ? `<p class="tl-note text-xs leading-relaxed">${escapeAttr(sub.note)}</p>` : ''}
+                ${buildSummaryHtml(sub)}
                 ${linkHtml}
               </div>
             </div>
@@ -1087,47 +917,28 @@
             </svg>
           </div>
           <div class="glass-card rounded-2xl overflow-hidden">
-            <div class="px-3.5 sm:px-4 py-2 border-b border-white/10 flex items-center justify-between gap-2 bg-white/[0.04]">
-              <span class="font-maru font-bold text-xs sm:text-sm text-[#f7c8e6]">${ev.date}</span>
-              <div class="flex items-center gap-1.5">${upcomingBadge}${countBadge}</div>
+            <div class="tl-header-bar px-3.5 sm:px-4 py-2 flex items-center justify-between gap-2">
+              <span class="tl-date font-maru font-bold text-xs sm:text-sm">${ev.date}</span>
+              <div class="flex items-center gap-1.5">${countBadge}</div>
             </div>
             ${entriesHtml}
           </div>
         `;
-
         timelineEl.appendChild(item);
       });
     }
 
     document.querySelectorAll('.filter-btn[data-year]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        currentFilterYear = btn.dataset.year;
-        saveHistoryState();
-        syncFilterUi();
-        renderTimeline(currentFilterYear);
-      });
+      btn.addEventListener('click', () => { currentFilterYear = btn.dataset.year; saveHistoryState(); syncFilterUi(); renderTimeline(currentFilterYear); });
     });
-
     document.querySelectorAll('.filter-btn[data-genre]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        currentFilterGenre = btn.dataset.genre;
-        saveHistoryState();
-        syncFilterUi();
-        renderTimeline(currentFilterYear);
-      });
+      btn.addEventListener('click', () => { currentFilterGenre = btn.dataset.genre; saveHistoryState(); syncFilterUi(); renderTimeline(currentFilterYear); });
     });
-
     const sortToggleBtn = document.getElementById('sortToggleBtn');
     if (sortToggleBtn) {
-      sortToggleBtn.addEventListener('click', () => {
-        sortOrder = sortOrder === 'desc' ? 'asc' : 'desc';
-        saveHistoryState();
-        syncFilterUi();
-        renderTimeline(currentFilterYear);
-      });
+      sortToggleBtn.addEventListener('click', () => { sortOrder = sortOrder === 'desc' ? 'asc' : 'desc'; saveHistoryState(); syncFilterUi(); renderTimeline(currentFilterYear); });
     }
 
-    // 初期表示（保存状態をボタンと年表に反映）
     syncFilterUi();
     renderTimeline(currentFilterYear);
   </script>
