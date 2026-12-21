@@ -296,7 +296,7 @@
           </div>
 
           <div class="flex items-center gap-2 flex-1 sm:max-w-[440px]">
-            <input type="search" id="searchInput" placeholder="企画名・商品名・イラストレーターで検索..." class="db-input w-full px-3.5 py-1.5 rounded-full text-xs sm:text-sm" />
+            <input type="search" id="searchInput" placeholder="企画名・商品名・シリーズ・イラストレーターで検索..." class="db-input w-full px-3.5 py-1.5 rounded-full text-xs sm:text-sm" />
             <select id="sortSelect" class="db-input px-3 py-1.5 rounded-full text-xs font-bold shrink-0 cursor-pointer">
               <option value="desc">新しい順</option>
               <option value="asc">古い順</option>
@@ -416,6 +416,101 @@
       return `¥${Number(val).toLocaleString('ja-JP')}`;
     }
 
+    function compareSortOrder(a, b) {
+      const aNum = (a === null || a === undefined || a === '' || isNaN(Number(a))) ? Number.POSITIVE_INFINITY : Number(a);
+      const bNum = (b === null || b === undefined || b === '' || isNaN(Number(b))) ? Number.POSITIVE_INFINITY : Number(b);
+      return aNum - bNum;
+    }
+
+    function groupItemsBySeries(items) {
+      const map = new Map();
+      items.forEach(it => {
+        const key = String(it.series || '').trim();
+        const mapKey = key ? `s:${key}` : `u:${it.id}`;
+        if (!map.has(mapKey)) {
+          map.set(mapKey, {
+            series: key,
+            items: [],
+            minSort: compareSortOrder(it.sortOrder, null),
+            minIdx: it._idx ?? Number.POSITIVE_INFINITY,
+          });
+        }
+        const g = map.get(mapKey);
+        g.items.push(it);
+        g.minSort = Math.min(g.minSort, compareSortOrder(it.sortOrder, null));
+        g.minIdx = Math.min(g.minIdx, it._idx ?? Number.POSITIVE_INFINITY);
+      });
+
+      return Array.from(map.values()).sort((a, b) => {
+        if (a.minSort !== b.minSort) return a.minSort - b.minSort;
+        return a.minIdx - b.minIdx;
+      });
+    }
+
+    function getGroupPriceText(items, isLottery) {
+      const prices = items
+        .map(it => fmtPrice(it.price, isLottery))
+        .filter(Boolean);
+      if (!prices.length) return '';
+      const unique = Array.from(new Set(prices));
+      return unique.length === 1 ? unique[0] : '価格要確認';
+    }
+
+    function renderPlanBreakdownHtml(items, isLottery) {
+      const groups = groupItemsBySeries(items);
+      return groups.map(g => {
+        if (!g.series) {
+          const it = g.items[0];
+          const priceText = fmtPrice(it.price, isLottery);
+          return `
+            <li class="flex items-baseline justify-between gap-3 text-[11px] leading-snug">
+              <button type="button" onclick="openProductModal('${it.id}')" class="text-left tl-link hover:underline cursor-pointer flex-1 min-w-0">${esc(it.name)}</button>
+              ${priceText ? `<span class="tl-meta-label shrink-0 tabular-nums text-right">${esc(priceText)}</span>` : ''}
+            </li>
+          `;
+        }
+
+        const groupPrice = getGroupPriceText(g.items, isLottery);
+        const firstId = g.items[0].id;
+        return `
+          <li class="flex items-baseline justify-between gap-3 text-[11px] leading-snug">
+            <button type="button" onclick="openProductModal('${firstId}')" class="text-left tl-link hover:underline cursor-pointer flex-1 min-w-0 truncate">${esc(g.series)}</button>
+            <span class="tl-meta-label shrink-0 tabular-nums text-right">[${g.items.length}点]${groupPrice ? ` ${esc(groupPrice)}` : ''}</span>
+          </li>
+        `;
+      }).join('');
+    }
+
+    function renderGroupedItemsHtml(items, isLottery, isModal = false) {
+      const groups = groupItemsBySeries(items);
+      return groups.map(g => {
+        const rowsHtml = g.items.map(it => {
+          const priceText = fmtPrice(it.price, isLottery);
+          return `
+            <li class="flex items-baseline justify-between gap-3 text-[11px] leading-snug">
+              <button type="button" onclick="openProductModal('${it.id}')" class="text-left tl-link hover:underline cursor-pointer flex-1 min-w-0">${esc(it.name)}</button>
+              ${!g.series && priceText ? `<span class="tl-meta-label shrink-0 tabular-nums text-right">${esc(priceText)}</span>` : (!g.series && isModal ? '<span class="tl-meta-label shrink-0 tabular-nums text-right">—</span>' : '')}
+            </li>
+          `;
+        }).join('');
+
+        if (!g.series) {
+          return `<ul class="space-y-1">${rowsHtml}</ul>`;
+        }
+
+        const groupPrice = getGroupPriceText(g.items, isLottery);
+        return `
+          <div class="rounded-lg px-2.5 py-1.5 bg-black/10 space-y-1">
+            <div class="flex items-center justify-between gap-2 text-[10px] font-bold tl-title">
+              <span class="truncate">【${esc(g.series)}】</span>
+              <span class="tl-meta-label tabular-nums shrink-0">${groupPrice ? `${esc(groupPrice)} / ` : ''}${g.items.length}点</span>
+            </div>
+            <ul class="space-y-1 pl-2 border-l border-[#cd87b9]/35">${rowsHtml}</ul>
+          </div>
+        `;
+      }).join('');
+    }
+
     function formatShippingRow(text) {
       const raw = String(text || '').trim();
       if (!raw) return null;
@@ -514,9 +609,15 @@
       PRODUCTS = Array.isArray(payload.products) ? payload.products : [];
       PLAN_MAP = Object.fromEntries(PLANS.map(p => [p.id, p]));
       PRODUCTS_BY_PLAN = {};
-      PRODUCTS.forEach(p => {
+      PRODUCTS.forEach((p, idx) => {
         if (!PRODUCTS_BY_PLAN[p.planId]) PRODUCTS_BY_PLAN[p.planId] = [];
-        PRODUCTS_BY_PLAN[p.planId].push(p);
+        PRODUCTS_BY_PLAN[p.planId].push({ ...p, _idx: idx });
+      });
+      Object.values(PRODUCTS_BY_PLAN).forEach(list => {
+        list.sort((a, b) => {
+          const diff = compareSortOrder(a.sortOrder, b.sortOrder);
+          return diff !== 0 ? diff : a._idx - b._idx;
+        });
       });
       document.getElementById('viewPlansBtn').textContent = `企画一覧（${PLANS.length}）`;
       document.getElementById('viewProductsBtn').textContent = `商品一覧（${PRODUCTS.length}）`;
@@ -593,7 +694,7 @@
       if (state.form !== 'ALL' && p.form !== state.form) return false;
       if (state.q) {
         const items = PRODUCTS_BY_PLAN[p.id] || [];
-        const hay = [p.title, p.desc, p.venue, p.bonus, ...items.map(i => i.name + ' ' + i.illustrator)].join(' ').toLowerCase();
+        const hay = [p.title, p.desc, p.venue, p.bonus, ...items.map(i => `${i.name} ${i.series || ''} ${i.illustrator || ''}`)].join(' ').toLowerCase();
         if (!hay.includes(state.q)) return false;
       }
       return true;
@@ -606,7 +707,7 @@
       if (state.form !== 'ALL' && p.form !== state.form) return false;
       if (state.genre !== 'ALL' && prod.genre !== state.genre) return false;
       if (state.q) {
-        const hay = [prod.name, prod.desc, prod.illustrator, p.title || ''].join(' ').toLowerCase();
+        const hay = [prod.name, prod.series, prod.desc, prod.illustrator, p.title || ''].join(' ').toLowerCase();
         if (!hay.includes(state.q)) return false;
       }
       return true;
@@ -640,15 +741,7 @@
             : '';
 
           const shipRow = formatShippingRow(p.shipping);
-          const listItemsHtml = items.map(it => {
-            const priceText = fmtPrice(it.price, isLottery);
-            return `
-              <li class="flex items-baseline justify-between gap-3 text-[11px] leading-snug">
-                <button type="button" onclick="openProductModal('${it.id}')" class="text-left tl-link hover:underline cursor-pointer flex-1 min-w-0">${esc(it.name)}</button>
-                ${priceText ? `<span class="tl-meta-label shrink-0 tabular-nums text-right">${esc(priceText)}</span>` : ''}
-              </li>
-            `;
-          }).join('');
+          const breakdownHtml = renderPlanBreakdownHtml(items, isLottery);
 
           return `
             <article class="glass-card rounded-2xl overflow-hidden flex flex-col">
@@ -673,7 +766,7 @@
                       <span>内訳</span>
                       <span class="text-[10px] tl-meta-label tabular-nums">${items.length}点</span>
                     </div>
-                    <ul class="space-y-1 pt-1 tl-divider">${listItemsHtml}</ul>
+                    <ul class="space-y-1 pt-1 tl-divider">${breakdownHtml}</ul>
                   </div>
                 ` : ''}
               </div>
@@ -681,14 +774,19 @@
           `;
         }).join('');
       } else {
-        const list = PRODUCTS.filter(productMatches).sort((a, b) => {
-          const pa = PLAN_MAP[a.planId] || { sortDate: '' };
-          const pb = PLAN_MAP[b.planId] || { sortDate: '' };
-          if (state.sort === 'price_desc') return (b.price ?? -1) - (a.price ?? -1);
-          if (state.sort === 'price_asc') return (a.price ?? 9999999) - (b.price ?? 9999999);
-          if (state.sort === 'asc') return pa.sortDate.localeCompare(pb.sortDate);
-          return pb.sortDate.localeCompare(pa.sortDate);
-        });
+        const list = PRODUCTS.map((it, idx) => ({ it, idx }))
+          .filter(({ it }) => productMatches(it))
+          .sort((a, b) => {
+            const pa = PLAN_MAP[a.it.planId] || { sortDate: '' };
+            const pb = PLAN_MAP[b.it.planId] || { sortDate: '' };
+            if (state.sort === 'price_desc') return (b.it.price ?? -1) - (a.it.price ?? -1);
+            if (state.sort === 'price_asc') return (a.it.price ?? 9999999) - (b.it.price ?? 9999999);
+            if (state.sort === 'asc') return pa.sortDate.localeCompare(pb.sortDate);
+            if (state.sort === 'desc') return pb.sortDate.localeCompare(pa.sortDate);
+            const diff = compareSortOrder(a.it.sortOrder, b.it.sortOrder);
+            return diff !== 0 ? diff : a.idx - b.idx;
+          })
+          .map(({ it }) => it);
         document.getElementById('resultCount').textContent = `表示中：${list.length} / ${PRODUCTS.length} 点`;
 
         if (!list.length) {
@@ -713,6 +811,7 @@
                 <div class="flex items-center gap-1 flex-wrap">
                   <span class="genre-badge px-1.5 py-0.5 rounded-full text-[9px] font-bold">${esc(it.genre)}</span>
                   <span class="text-[9px] tl-meta-label">${esc(it.kind)}</span>
+                  ${it.series ? `<span class="support-badge px-1.5 py-0.5 rounded-full text-[9px] font-medium border truncate max-w-[140px]">${esc(it.series)}</span>` : ''}
                   ${it.random ? `<span class="px-1.5 py-0.5 rounded text-[9px] font-bold bg-amber-400/90 text-amber-950">ランダム</span>` : ''}
                 </div>
                 <h3 class="font-maru text-xs sm:text-sm font-bold tl-title leading-snug">${esc(it.name)}</h3>
@@ -776,17 +875,9 @@
                 <span>収録アイテム</span>
                 <span class="text-[11px] tl-meta-label tabular-nums">${items.length}点</span>
               </div>
-              <ul class="summary-box rounded-xl p-3 space-y-1.5 text-xs">
-                ${items.map(it => {
-                  const priceText = fmtPrice(it.price, isLottery);
-                  return `
-                    <li class="flex items-baseline justify-between gap-3">
-                      <button type="button" onclick="openProductModal('${it.id}')" class="text-left tl-link hover:underline cursor-pointer flex-1 min-w-0">${esc(it.name)}</button>
-                      <span class="tl-meta-label shrink-0 tabular-nums text-right">${esc(priceText || '—')}</span>
-                    </li>
-                  `;
-                }).join('')}
-              </ul>
+              <div class="summary-box rounded-xl p-3 space-y-1.5">
+                ${renderGroupedItemsHtml(items, isLottery, true)}
+              </div>
             </div>
           ` : ''}
           ${linkButtons ? `<div class="flex flex-wrap gap-2 pt-1">${linkButtons}</div>` : ''}
@@ -805,6 +896,7 @@
           <div class="flex items-center gap-1.5 flex-wrap">
             <span class="genre-badge px-2 py-0.5 rounded-full text-[10px] font-bold">${esc(it.genre)}</span>
             <span class="support-badge px-2 py-0.5 rounded-full text-[10px] font-medium border">${esc(it.kind)}</span>
+            ${it.series ? `<span class="support-badge px-2 py-0.5 rounded-full text-[10px] font-medium border">${esc(it.series)}</span>` : ''}
             ${it.random ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-400/90 text-amber-950">ランダム</span>` : ''}
             ${it.status ? `<span class="text-[10px] tl-meta-label ml-auto">確認：${esc(it.status)}</span>` : ''}
           </div>
@@ -812,6 +904,7 @@
           ${priceText ? `<div class="font-maru text-lg font-bold tl-accent">${esc(priceText)} ${it.price > 0 ? '<span class="text-xs font-normal tl-meta-label">（税込）</span>' : ''}</div>` : ''}
           ${it.desc ? `<p class="text-xs sm:text-sm tl-note leading-relaxed">${esc(it.desc)}</p>` : ''}
           <div class="summary-box rounded-xl p-3 text-xs space-y-1.5">
+            ${it.series ? `<div class="flex gap-2"><span class="tl-meta-label shrink-0 w-20">シリーズ</span><span class="tl-title">${esc(it.series)}</span></div>` : ''}
             ${it.spec ? `<div class="flex gap-2"><span class="tl-meta-label shrink-0 w-20">サイズ・仕様</span><span class="tl-title">${esc(it.spec)}</span></div>` : ''}
             ${it.variation ? `<div class="flex gap-2"><span class="tl-meta-label shrink-0 w-20">バリエーション</span><span class="tl-title">${esc(it.variation)}</span></div>` : ''}
             ${it.illustrator ? `<div class="flex gap-2"><span class="tl-meta-label shrink-0 w-20">イラスト</span><span class="tl-title">${esc(it.illustrator)}</span></div>` : ''}
