@@ -291,8 +291,8 @@
       <section class="glass-card rounded-2xl p-3.5 sm:p-4 space-y-3">
         <div class="flex flex-col sm:flex-row sm:items-center gap-2.5 justify-between">
           <div class="inline-flex rounded-full p-1 summary-box self-start">
-            <button type="button" id="viewPlansBtn" class="filter-btn active px-3.5 py-1 rounded-full text-xs sm:text-sm font-bold cursor-pointer whitespace-nowrap">企画一覧（29）</button>
-            <button type="button" id="viewProductsBtn" class="filter-btn px-3.5 py-1 rounded-full text-xs sm:text-sm font-bold cursor-pointer whitespace-nowrap">商品一覧（168）</button>
+            <button type="button" id="viewPlansBtn" class="filter-btn active px-3.5 py-1 rounded-full text-xs sm:text-sm font-bold cursor-pointer whitespace-nowrap">企画一覧（--）</button>
+            <button type="button" id="viewProductsBtn" class="filter-btn px-3.5 py-1 rounded-full text-xs sm:text-sm font-bold cursor-pointer whitespace-nowrap">商品一覧（---）</button>
           </div>
 
           <div class="flex items-center gap-2 flex-1 sm:max-w-[440px]">
@@ -312,11 +312,14 @@
             <div id="yearFilters" class="flex items-center gap-1 flex-wrap"></div>
           </div>
 
-          <div class="flex items-center gap-1.5 flex-wrap">
+          <div id="productFormRow" class="flex items-center gap-1.5 flex-wrap hidden">
+            <span class="text-[11px] tl-meta-label font-bold w-10 shrink-0">形態</span>
+            <div id="formFilters" class="flex items-center gap-1 flex-wrap"></div>
+          </div>
+
+          <div id="productKubunRow" class="flex items-center gap-1.5 flex-wrap hidden">
             <span class="text-[11px] tl-meta-label font-bold w-10 shrink-0">区分</span>
             <div id="kubunFilters" class="flex items-center gap-1 flex-wrap"></div>
-            <span class="h-3.5 w-px bg-[#cd87b9]/35 mx-1" aria-hidden="true"></span>
-            <div id="formFilters" class="flex items-center gap-1 flex-wrap"></div>
           </div>
 
           <div id="productGenreRow" class="flex items-center gap-1.5 flex-wrap hidden">
@@ -364,6 +367,7 @@
 
     let PLANS = [];
     let PRODUCTS = [];
+    let PRODUCT_MAP = {};
     let PLAN_MAP = {};
     let PRODUCTS_BY_PLAN = {};
 
@@ -410,16 +414,84 @@
       return String(str || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
     }
 
+    function normalizeProductKubun(kind) {
+      const k = String(kind || '').trim();
+      if (!k) return '';
+      if (k === '特典・景品' || k.startsWith('特典')) return '特典';
+      return k;
+    }
+
     function fmtPrice(val, isLottery = false) {
-      if (val === null || val === undefined || isNaN(val)) return '';
-      if (val === 0) return isLottery ? '' : '特典';
+      if (val === null || val === undefined || val === '' || isNaN(Number(val))) return '';
+      if (Number(val) === 0) return '特典';
       return `¥${Number(val).toLocaleString('ja-JP')}`;
     }
 
+    function normalizeComponentIds(raw) {
+      if (Array.isArray(raw)) {
+        return raw.map(v => String(v || '').trim()).filter(Boolean);
+      }
+      if (raw === null || raw === undefined) return [];
+      return String(raw)
+        .split(/[,\s、/]+/)
+        .map(v => v.trim())
+        .filter(Boolean);
+    }
+
+    function toSortNum(val) {
+      if (val === null || val === undefined || val === '') return Number.POSITIVE_INFINITY;
+      const n = Number(val);
+      return Number.isFinite(n) ? n : Number.POSITIVE_INFINITY;
+    }
+
     function compareSortOrder(a, b) {
-      const aNum = (a === null || a === undefined || a === '' || isNaN(Number(a))) ? Number.POSITIVE_INFINITY : Number(a);
-      const bNum = (b === null || b === undefined || b === '' || isNaN(Number(b))) ? Number.POSITIVE_INFINITY : Number(b);
-      return aNum - bNum;
+      return toSortNum(a) - toSortNum(b);
+    }
+
+    function renderSetContentsHtml(componentIds) {
+      const ids = normalizeComponentIds(componentIds);
+      if (!ids.length) return '';
+
+      const resolved = [];
+      const missing = [];
+
+      ids.forEach((cid, orderIdx) => {
+        const comp = PRODUCT_MAP[cid];
+        if (!comp) {
+          missing.push({ cid, orderIdx });
+        } else {
+          resolved.push({ comp, orderIdx });
+        }
+      });
+
+      resolved.sort((a, b) => {
+        const diff = compareSortOrder(a.comp.sortOrder, b.comp.sortOrder);
+        if (diff !== 0) return diff;
+        return a.orderIdx - b.orderIdx;
+      });
+
+      const rows = [
+        ...resolved.map(({ comp }) => `
+          <li>
+            <button type="button" onclick="openProductModal('${esc(comp.id)}')" class="text-left tl-link hover:underline cursor-pointer">${esc(comp.name)}</button>
+          </li>
+        `),
+        ...missing.map(({ cid }) => `
+          <li class="tl-meta-label">未登録ID（${esc(cid)}）</li>
+        `),
+      ].join('');
+
+      return `
+        <div class="space-y-1.5">
+          <div class="text-xs font-bold tl-accent flex items-center justify-between">
+            <span>セット内容</span>
+            <span class="text-[11px] tl-meta-label tabular-nums">${ids.length}点</span>
+          </div>
+          <div class="summary-box rounded-xl p-3">
+            <ul class="list-disc list-inside space-y-1 text-xs tl-title leading-relaxed">${rows}</ul>
+          </div>
+        </div>
+      `;
     }
 
     function groupItemsBySeries(items) {
@@ -431,13 +503,13 @@
           map.set(mapKey, {
             series: key,
             items: [],
-            minSort: compareSortOrder(it.sortOrder, null),
+            minSort: toSortNum(it.sortOrder),
             minIdx: it._idx ?? Number.POSITIVE_INFINITY,
           });
         }
         const g = map.get(mapKey);
         g.items.push(it);
-        g.minSort = Math.min(g.minSort, compareSortOrder(it.sortOrder, null));
+        g.minSort = Math.min(g.minSort, toSortNum(it.sortOrder));
         g.minIdx = Math.min(g.minIdx, it._idx ?? Number.POSITIVE_INFINITY);
       });
 
@@ -456,8 +528,13 @@
       return unique.length === 1 ? unique[0] : '価格要確認';
     }
 
-    function renderPlanBreakdownHtml(items, isLottery) {
-      const groups = groupItemsBySeries(items);
+    function renderPlanBreakdownHtml(planId, items, isLottery) {
+      const sortedItems = [...items].sort((a, b) => {
+        const diff = compareSortOrder(a.sortOrder, b.sortOrder);
+        if (diff !== 0) return diff;
+        return (a._idx ?? Number.POSITIVE_INFINITY) - (b._idx ?? Number.POSITIVE_INFINITY);
+      });
+      const groups = groupItemsBySeries(sortedItems);
       return groups.map(g => {
         if (!g.series) {
           const it = g.items[0];
@@ -471,10 +548,9 @@
         }
 
         const groupPrice = getGroupPriceText(g.items, isLottery);
-        const firstId = g.items[0].id;
         return `
           <li class="flex items-baseline justify-between gap-3 text-[11px] leading-snug">
-            <button type="button" onclick="openProductModal('${firstId}')" class="text-left tl-link hover:underline cursor-pointer flex-1 min-w-0 truncate">${esc(g.series)}</button>
+            <button type="button" onclick="openPlanModal('${planId}')" class="text-left tl-link hover:underline cursor-pointer flex-1 min-w-0 truncate">${esc(g.series)}</button>
             <span class="tl-meta-label shrink-0 tabular-nums text-right">[${g.items.length}点]${groupPrice ? ` ${esc(groupPrice)}` : ''}</span>
           </li>
         `;
@@ -499,11 +575,14 @@
         }
 
         const groupPrice = getGroupPriceText(g.items, isLottery);
+        const seriesMetaText = isModal
+          ? `[${g.items.length}点]${groupPrice ? ` ${esc(groupPrice)}` : ''}`
+          : `${groupPrice ? `${esc(groupPrice)} / ` : ''}${g.items.length}点`;
         return `
           <div class="rounded-lg px-2.5 py-1.5 bg-black/10 space-y-1">
             <div class="flex items-center justify-between gap-2 text-[10px] font-bold tl-title">
               <span class="truncate">【${esc(g.series)}】</span>
-              <span class="tl-meta-label tabular-nums shrink-0">${groupPrice ? `${esc(groupPrice)} / ` : ''}${g.items.length}点</span>
+              <span class="tl-meta-label tabular-nums shrink-0">${seriesMetaText}</span>
             </div>
             <ul class="space-y-1 pl-2 border-l border-[#cd87b9]/35">${rowsHtml}</ul>
           </div>
@@ -565,11 +644,26 @@
     }
 
     function initFilters() {
-      const years = ['ALL', ...Array.from(new Set(PLANS.map(p => p.year).filter(Boolean))).sort()];
-      const kubuns = ['ALL', ...Array.from(new Set(PLANS.map(p => p.kubun).filter(Boolean)))];
+      const catalogProducts = PRODUCTS.filter(p => p.kind !== 'セット');
+      const years = ['ALL', ...Array.from(new Set(PLANS.map(p => p.year).filter(v => /^\d{4}$/.test(String(v || ''))))).sort()];
+      const rawKubuns = Array.from(new Set(catalogProducts.map(p => normalizeProductKubun(p.kind)).filter(Boolean)));
+      const kubunOrder = ['単品', '特典'];
+      rawKubuns.sort((a, b) => {
+        const ia = kubunOrder.indexOf(a);
+        const ib = kubunOrder.indexOf(b);
+        if (ia !== -1 && ib !== -1) return ia - ib;
+        if (ia !== -1) return -1;
+        if (ib !== -1) return 1;
+        return a.localeCompare(b, 'ja');
+      });
+      const kubuns = ['ALL', ...rawKubuns];
       const forms = ['ALL', ...Array.from(new Set(PLANS.map(p => p.form).filter(Boolean)))];
-      const rawGenres = Array.from(new Set(PRODUCTS.map(p => p.genre).filter(Boolean)));
-      const preferredOrder = ['アクスタ', '缶バッジ', 'キーホルダー', 'タペストリー', 'ぬいぐるみ', 'アパレル', 'ステッカー', '食品', 'CD・書籍', 'その他'];
+      const rawGenres = Array.from(new Set(
+        catalogProducts
+          .map(p => p.genre)
+          .filter(Boolean)
+      ));
+      const preferredOrder = ['アクスタ', '缶バッジ', 'キーホルダー', 'タペストリー', 'ぬいぐるみ', 'アパレル', 'ステッカー', '食品', 'CD', 'その他'];
       rawGenres.sort((a, b) => {
         if (a === 'その他') return 1;
         if (b === 'その他') return -1;
@@ -589,11 +683,12 @@
     }
 
     function updateSummaryStats() {
+      const catalogCount = PRODUCTS.filter(p => p.kind !== 'セット').length;
       const orderCount = PLANS.filter(p => p.form === '受注' || p.form === '予約').length;
       const eventCount = PLANS.filter(p => /POP-UP|ROUND1|アニメイト|すいぞくかん|推し旅/.test(p.title)).length;
       document.getElementById('summaryStats').innerHTML = [
         ['総企画数', PLANS.length, '件'],
-        ['総アイテム数', PRODUCTS.length, '点'],
+        ['総アイテム数', catalogCount, '点'],
         ['受注・予約', orderCount, '件'],
         ['イベント・店舗', eventCount, '件'],
       ].map(([label, num, unit]) => `
@@ -606,12 +701,16 @@
 
     function applyData(payload) {
       PLANS = Array.isArray(payload.plans) ? payload.plans : [];
-      PRODUCTS = Array.isArray(payload.products) ? payload.products : [];
+      PRODUCTS = (Array.isArray(payload.products) ? payload.products : []).map((p, idx) => ({
+        ...p,
+        _idx: p._idx ?? idx,
+      }));
+      PRODUCT_MAP = Object.fromEntries(PRODUCTS.map(p => [String(p.id), p]));
       PLAN_MAP = Object.fromEntries(PLANS.map(p => [p.id, p]));
       PRODUCTS_BY_PLAN = {};
-      PRODUCTS.forEach((p, idx) => {
+      PRODUCTS.forEach((p) => {
         if (!PRODUCTS_BY_PLAN[p.planId]) PRODUCTS_BY_PLAN[p.planId] = [];
-        PRODUCTS_BY_PLAN[p.planId].push({ ...p, _idx: idx });
+        PRODUCTS_BY_PLAN[p.planId].push(p);
       });
       Object.values(PRODUCTS_BY_PLAN).forEach(list => {
         list.sort((a, b) => {
@@ -619,8 +718,9 @@
           return diff !== 0 ? diff : a._idx - b._idx;
         });
       });
+      const catalogProducts = PRODUCTS.filter(p => p.kind !== 'セット');
       document.getElementById('viewPlansBtn').textContent = `企画一覧（${PLANS.length}）`;
-      document.getElementById('viewProductsBtn').textContent = `商品一覧（${PRODUCTS.length}）`;
+      document.getElementById('viewProductsBtn').textContent = `商品一覧（${catalogProducts.length}）`;
       updateSummaryStats();
       initFilters();
       render();
@@ -629,14 +729,14 @@
     async function loadGoodsData() {
       const container = document.getElementById('listContainer');
       try {
-        const raw = window.sessionStorage.getItem(DATA_CACHE_KEY);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          if (parsed && parsed.data && (Date.now() - parsed.ts) < DATA_CACHE_TTL_MS) {
-            applyData(parsed.data);
-            return;
-          }
-        }
+        // const raw = window.sessionStorage.getItem(DATA_CACHE_KEY);
+        // if (raw) {
+        //   const parsed = JSON.parse(raw);
+        //   if (parsed && parsed.data && (Date.now() - parsed.ts) < DATA_CACHE_TTL_MS) {
+        //     applyData(parsed.data);
+        //     return;
+        //   }
+        // }
       } catch (_) {}
 
       container.innerHTML = `<div class="glass-card rounded-2xl p-8 text-center text-sm tl-note">グッズデータを読み込み中...</div>`;
@@ -653,11 +753,18 @@
       }
     }
 
+    function syncProductFilterRows() {
+      const isProducts = state.view === 'products';
+      document.getElementById('productFormRow').classList.toggle('hidden', !isProducts);
+      document.getElementById('productKubunRow').classList.toggle('hidden', !isProducts);
+      document.getElementById('productGenreRow').classList.toggle('hidden', !isProducts);
+    }
+
     document.getElementById('viewPlansBtn').addEventListener('click', () => {
       state.view = 'plans';
       document.getElementById('viewPlansBtn').classList.add('active');
       document.getElementById('viewProductsBtn').classList.remove('active');
-      document.getElementById('productGenreRow').classList.add('hidden');
+      syncProductFilterRows();
       render();
     });
 
@@ -665,7 +772,7 @@
       state.view = 'products';
       document.getElementById('viewProductsBtn').classList.add('active');
       document.getElementById('viewPlansBtn').classList.remove('active');
-      document.getElementById('productGenreRow').classList.remove('hidden');
+      syncProductFilterRows();
       render();
     });
 
@@ -690,20 +797,25 @@
 
     function planMatches(p) {
       if (state.year !== 'ALL' && p.year !== state.year) return false;
-      if (state.kubun !== 'ALL' && p.kubun !== state.kubun) return false;
-      if (state.form !== 'ALL' && p.form !== state.form) return false;
       if (state.q) {
         const items = PRODUCTS_BY_PLAN[p.id] || [];
-        const hay = [p.title, p.desc, p.venue, p.bonus, ...items.map(i => `${i.name} ${i.series || ''} ${i.illustrator || ''}`)].join(' ').toLowerCase();
+        const hay = [
+          p.title,
+          p.desc,
+          p.venue,
+          p.bonus,
+          ...items.map(i => `${i.name} ${i.series || ''} ${i.illustrator || ''}`)
+        ].join(' ').toLowerCase();
         if (!hay.includes(state.q)) return false;
       }
       return true;
     }
 
     function productMatches(prod) {
+      if (prod.kind === 'セット') return false;
       const p = PLAN_MAP[prod.planId] || {};
       if (state.year !== 'ALL' && p.year !== state.year) return false;
-      if (state.kubun !== 'ALL' && p.kubun !== state.kubun) return false;
+      if (state.kubun !== 'ALL' && normalizeProductKubun(prod.kind) !== state.kubun) return false;
       if (state.form !== 'ALL' && p.form !== state.form) return false;
       if (state.genre !== 'ALL' && prod.genre !== state.genre) return false;
       if (state.q) {
@@ -714,8 +826,11 @@
     }
 
     function render() {
+      syncProductFilterRows();
       const container = document.getElementById('listContainer');
-      const isFiltered = state.year !== 'ALL' || state.kubun !== 'ALL' || state.form !== 'ALL' || state.genre !== 'ALL' || Boolean(state.q);
+      const catalogCount = PRODUCTS.filter(it => it.kind !== 'セット').length;
+      const hasProductFilters = state.view === 'products' && (state.kubun !== 'ALL' || state.genre !== 'ALL');
+      const isFiltered = state.year !== 'ALL' || state.form !== 'ALL' || hasProductFilters || Boolean(state.q);
       document.getElementById('resetFilterBtn').classList.toggle('hidden', !isFiltered);
 
       if (state.view === 'plans') {
@@ -723,7 +838,7 @@
           if (state.sort === 'asc') return a.sortDate.localeCompare(b.sortDate);
           return b.sortDate.localeCompare(a.sortDate);
         });
-        document.getElementById('resultCount').textContent = `表示中：${list.length} / ${PLANS.length} 企画`;
+        document.getElementById('resultCount').textContent = `表示中：${list.length} / ${PLANS.length} 件`;
 
         if (!list.length) {
           container.innerHTML = `<div class="glass-card rounded-2xl p-8 text-center text-sm tl-note">該当する企画が見つかりませんでした。</div>`;
@@ -741,16 +856,15 @@
             : '';
 
           const shipRow = formatShippingRow(p.shipping);
-          const breakdownHtml = renderPlanBreakdownHtml(items, isLottery);
+          const breakdownHtml = renderPlanBreakdownHtml(p.id, items, isLottery);
 
           return `
             <article class="glass-card rounded-2xl overflow-hidden flex flex-col">
               ${mediaHtml}
               <div class="p-4 flex-1 flex flex-col gap-2.5">
                 <div class="flex items-center gap-1.5 flex-wrap">
-                  <span class="tl-accent font-maru text-[11px] font-bold">${esc(p.sortDate)}</span>
-                  ${p.kubun ? `<span class="genre-badge px-2 py-0.5 rounded-full text-[10px] font-bold">${esc(p.kubun)}</span>` : ''}
                   ${p.form ? `<span class="support-badge px-2 py-0.5 rounded-full text-[10px] font-medium border">${esc(p.form)}</span>` : ''}
+                  ${p.status ? `<span class="text-[10px] tl-meta-label ml-auto">確認：${esc(p.status)}</span>` : ''}
                 </div>
                 <h2 class="font-maru text-sm sm:text-base font-bold tl-title leading-snug">
                   <button type="button" onclick="openPlanModal('${p.id}')" class="text-left hover:underline cursor-pointer">${esc(p.title)}</button>
@@ -779,15 +893,24 @@
           .sort((a, b) => {
             const pa = PLAN_MAP[a.it.planId] || { sortDate: '' };
             const pb = PLAN_MAP[b.it.planId] || { sortDate: '' };
-            if (state.sort === 'price_desc') return (b.it.price ?? -1) - (a.it.price ?? -1);
-            if (state.sort === 'price_asc') return (a.it.price ?? 9999999) - (b.it.price ?? 9999999);
-            if (state.sort === 'asc') return pa.sortDate.localeCompare(pb.sortDate);
-            if (state.sort === 'desc') return pb.sortDate.localeCompare(pa.sortDate);
-            const diff = compareSortOrder(a.it.sortOrder, b.it.sortOrder);
-            return diff !== 0 ? diff : a.idx - b.idx;
+            if (state.sort === 'price_desc') {
+              const pDiff = (b.it.price ?? -1) - (a.it.price ?? -1);
+              if (pDiff !== 0) return pDiff;
+            } else if (state.sort === 'price_asc') {
+              const pDiff = (a.it.price ?? 9999999) - (b.it.price ?? 9999999);
+              if (pDiff !== 0) return pDiff;
+            } else if (state.sort === 'asc') {
+              const dDiff = pa.sortDate.localeCompare(pb.sortDate);
+              if (dDiff !== 0) return dDiff;
+            } else {
+              const dDiff = pb.sortDate.localeCompare(pa.sortDate);
+              if (dDiff !== 0) return dDiff;
+            }
+            const sDiff = compareSortOrder(a.it.sortOrder, b.it.sortOrder);
+            return sDiff !== 0 ? sDiff : a.idx - b.idx;
           })
           .map(({ it }) => it);
-        document.getElementById('resultCount').textContent = `表示中：${list.length} / ${PRODUCTS.length} 点`;
+        document.getElementById('resultCount').textContent = `表示中：${list.length} / ${catalogCount} 点`;
 
         if (!list.length) {
           container.innerHTML = `<div class="glass-card rounded-2xl p-8 text-center text-sm tl-note">該当する商品が見つかりませんでした。</div>`;
@@ -797,8 +920,9 @@
         container.className = 'grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3 items-start';
         container.innerHTML = list.map(it => {
           const p = PLAN_MAP[it.planId] || {};
-          const isLottery = /くじ/.test(p.title || '');
+          const isLottery = Boolean(it.lottery) || /くじ/.test(p.title || '');
           const priceText = fmtPrice(it.price, isLottery);
+          const kubunLabel = normalizeProductKubun(it.kind);
           const thumbHtml = it.img
             ? `<div class="ph-box relative w-full aspect-[16/9] overflow-hidden">
                  <img src="${esc(it.img)}" alt="${esc(it.name)}" class="w-full h-full object-cover" loading="lazy" />
@@ -810,9 +934,10 @@
               <div class="p-3 flex-1 flex flex-col gap-1.5">
                 <div class="flex items-center gap-1 flex-wrap">
                   <span class="genre-badge px-1.5 py-0.5 rounded-full text-[9px] font-bold">${esc(it.genre)}</span>
-                  <span class="text-[9px] tl-meta-label">${esc(it.kind)}</span>
+                  ${kubunLabel ? `<span class="text-[9px] tl-meta-label">${esc(kubunLabel)}</span>` : ''}
                   ${it.series ? `<span class="support-badge px-1.5 py-0.5 rounded-full text-[9px] font-medium border truncate max-w-[140px]">${esc(it.series)}</span>` : ''}
                   ${it.random ? `<span class="px-1.5 py-0.5 rounded text-[9px] font-bold bg-amber-400/90 text-amber-950">ランダム</span>` : ''}
+                  ${it.lottery ? `<span class="px-1.5 py-0.5 rounded text-[9px] font-bold bg-pink-400/90 text-pink-950">抽選</span>` : ''}
                 </div>
                 <h3 class="font-maru text-xs sm:text-sm font-bold tl-title leading-snug">${esc(it.name)}</h3>
                 ${p.title ? `<p class="text-[10px] tl-meta-label truncate">${esc(p.title)}</p>` : ''}
@@ -886,29 +1011,34 @@
     };
 
     window.openProductModal = function (id) {
-      const it = PRODUCTS.find(x => x.id === id);
+      const it = PRODUCT_MAP[String(id)] || PRODUCTS.find(x => String(x.id) === String(id));
       if (!it) return;
       const p = PLAN_MAP[it.planId] || {};
-      const isLottery = /くじ/.test(p.title || '');
+      const isLottery = Boolean(it.lottery) || /くじ/.test(p.title || '');
       const priceText = fmtPrice(it.price, isLottery);
+      const kubunLabel = normalizeProductKubun(it.kind);
+      const setContentsHtml = renderSetContentsHtml(it.componentIds);
+
       openModal(`
         <div class="space-y-3">
           <div class="flex items-center gap-1.5 flex-wrap">
             <span class="genre-badge px-2 py-0.5 rounded-full text-[10px] font-bold">${esc(it.genre)}</span>
-            <span class="support-badge px-2 py-0.5 rounded-full text-[10px] font-medium border">${esc(it.kind)}</span>
+            ${kubunLabel ? `<span class="support-badge px-2 py-0.5 rounded-full text-[10px] font-medium border">${esc(kubunLabel)}</span>` : ''}
             ${it.series ? `<span class="support-badge px-2 py-0.5 rounded-full text-[10px] font-medium border">${esc(it.series)}</span>` : ''}
             ${it.random ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-400/90 text-amber-950">ランダム</span>` : ''}
+            ${it.lottery ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-pink-400/90 text-pink-950">抽選</span>` : ''}
             ${it.status ? `<span class="text-[10px] tl-meta-label ml-auto">確認：${esc(it.status)}</span>` : ''}
           </div>
           <h2 class="font-maru text-lg sm:text-xl font-bold tl-title leading-snug">${esc(it.name)}</h2>
           ${priceText ? `<div class="font-maru text-lg font-bold tl-accent">${esc(priceText)} ${it.price > 0 ? '<span class="text-xs font-normal tl-meta-label">（税込）</span>' : ''}</div>` : ''}
           ${it.desc ? `<p class="text-xs sm:text-sm tl-note leading-relaxed">${esc(it.desc)}</p>` : ''}
+          ${setContentsHtml}
           <div class="summary-box rounded-xl p-3 text-xs space-y-1.5">
-            ${it.series ? `<div class="flex gap-2"><span class="tl-meta-label shrink-0 w-20">シリーズ</span><span class="tl-title">${esc(it.series)}</span></div>` : ''}
-            ${it.spec ? `<div class="flex gap-2"><span class="tl-meta-label shrink-0 w-20">サイズ・仕様</span><span class="tl-title">${esc(it.spec)}</span></div>` : ''}
-            ${it.variation ? `<div class="flex gap-2"><span class="tl-meta-label shrink-0 w-20">バリエーション</span><span class="tl-title">${esc(it.variation)}</span></div>` : ''}
-            ${it.illustrator ? `<div class="flex gap-2"><span class="tl-meta-label shrink-0 w-20">イラスト</span><span class="tl-title">${esc(it.illustrator)}</span></div>` : ''}
-            ${p.title ? `<div class="flex gap-2"><span class="tl-meta-label shrink-0 w-20">収録企画</span><button type="button" onclick="openPlanModal('${p.id}')" class="text-left tl-link hover:underline cursor-pointer">${esc(p.title)}</button></div>` : ''}
+            ${it.series ? `<div class="flex gap-2 items-baseline"><span class="tl-meta-label shrink-0 w-24 whitespace-nowrap">シリーズ</span><span class="tl-title">${esc(it.series)}</span></div>` : ''}
+            ${it.spec ? `<div class="flex gap-2 items-baseline"><span class="tl-meta-label shrink-0 w-24 whitespace-nowrap">サイズ・仕様</span><span class="tl-title">${esc(it.spec)}</span></div>` : ''}
+            ${it.variation ? `<div class="flex gap-2 items-baseline"><span class="tl-meta-label shrink-0 w-24 whitespace-nowrap">バリエーション</span><span class="tl-title">${esc(it.variation)}</span></div>` : ''}
+            ${it.illustrator ? `<div class="flex gap-2 items-baseline"><span class="tl-meta-label shrink-0 w-24 whitespace-nowrap">イラスト</span><span class="tl-title">${esc(it.illustrator)}</span></div>` : ''}
+            ${p.title ? `<div class="flex gap-2 items-baseline"><span class="tl-meta-label shrink-0 w-24 whitespace-nowrap">収録企画</span><button type="button" onclick="openPlanModal('${p.id}')" class="text-left tl-link hover:underline cursor-pointer">${esc(p.title)}</button></div>` : ''}
           </div>
         </div>
       `);
