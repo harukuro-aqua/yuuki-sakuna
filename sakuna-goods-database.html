@@ -462,6 +462,19 @@
       return `¥${Number(val).toLocaleString('ja-JP')}`;
     }
 
+    function formatPlanSortDate(sortDate, year) {
+      const raw = String(sortDate || '').trim();
+      const m = raw.match(/^(\d{4})-(\d{2})-(\d{2})/);
+      if (m) {
+        return `${m[1]}/${Number(m[2])}/${Number(m[3])}`;
+      }
+      const ym = raw.match(/^(\d{4})-(\d{2})/);
+      if (ym) {
+        return `${ym[1]}/${Number(ym[2])}`;
+      }
+      return String(year || '').trim();
+    }
+
     function normalizeComponentIds(raw) {
       if (Array.isArray(raw)) {
         return raw.map(v => String(v || '').trim()).filter(Boolean);
@@ -918,6 +931,7 @@
                </button>`
             : '';
 
+          const planDateText = formatPlanSortDate(p.sortDate, p.year);
           const shipRow = formatShippingRow(p.shipping);
           const breakdownHtml = renderPlanBreakdownHtml(p.id, buckets, isLottery);
 
@@ -926,6 +940,7 @@
               ${mediaHtml}
               <div class="p-4 flex-1 flex flex-col gap-2.5">
                 <div class="flex items-center gap-1.5 flex-wrap">
+                  ${planDateText ? `<span class="text-[11px] font-maru font-bold tl-accent tabular-nums">${esc(planDateText)}</span>` : ''}
                   ${p.form ? `<span class="support-badge px-2 py-0.5 rounded-full text-[10px] font-medium border">${esc(p.form)}</span>` : ''}
                   ${p.status ? `<span class="text-[10px] tl-meta-label ml-auto">確認：${esc(p.status)}</span>` : ''}
                 </div>

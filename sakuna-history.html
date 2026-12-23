@@ -477,7 +477,16 @@
         date: '2024/12/2', year: '2024',
         items: [
           { title: '結城さくな生誕祭2024', genre: '配信', tags: ['記念'], note: '', url: 'https://www.youtube.com/watch?v=eZdcQU2HoyU', linkLabel: '配信を見る', showButton: false, img: '' },
-          { title: '誕生日記念グッズ2024', genre: 'グッズ', tags: ['販売', '受注'], note: '', period: '受注期間 2024年12月2日〜2025年2月14日', shipping: '2025年4月頃発送予定', venue: '結城さくなオフィシャルストア（STORES）', contents: ['誕生日記念グッズ2024 フルセット', '誕生日記念タペストリー', 'お名前ロゴアクリルキーホルダー 2024', 'デビューアクリルスタンド 2024', '誕生日記念ラバーマット（ワイドラバーマット）', '誕生日記念缶バッジ2種セット', 'ランダムチェキ風カード A／B'], url: 'https://yuki-sakuna.stores.jp/', linkLabel: '公式ストア', showButton: true, img: '', cardType: 'event', cardIcon: '🎂', cardLabel: 'グッズ・企画' },
+          {
+            title: '誕生日記念グッズ2024', genre: 'グッズ', tags: ['販売', '受注'], note: '',
+            period: '受注期間 2024年12月2日〜2025年2月14日', shipping: '2025年4月頃発送予定', venue: '結城さくなオフィシャルストア（STORES）',
+            contents: {
+              single: ['誕生日記念タペストリー', 'お名前ロゴアクリルキーホルダー 2024', 'デビューアクリルスタンド 2024', '誕生日記念ラバーマット（ワイドラバーマット）', '誕生日記念缶バッジ2種セット'],
+              set: ['誕生日記念グッズ2024 フルセット'],
+              bonus: ['ランダムチェキ風カード A／B']
+            },
+            url: 'https://yuki-sakuna.stores.jp/', linkLabel: '公式ストア', showButton: true, img: '', cardType: 'event', cardIcon: '🎂', cardLabel: 'グッズ・企画'
+          },
           { title: '歌ってみた「恋愛サーキュレーション」公開', genre: '動画', tags: ['歌・カバー曲'], note: '', url: 'https://www.youtube.com/watch?v=MXN3ZMmyo98', linkLabel: 'MVを見る', showButton: false, img: '' }
         ]
       },
@@ -496,50 +505,116 @@
       {
         date: '2025/2/10', year: '2025',
         items: [
-          { title: 'FANBOX限定グッズ無料プレゼント（さくふぁみ限定ピンバッジ）', genre: 'グッズ', tags: ['特典', '非売品'], note: '', period: '応募締切 〜2025年2月28日', shipping: '2025年5月頃到着', venue: 'pixivFANBOX', contents: ['さくふぁみ限定ピンバッジ（専用ケース入り）', 'メッセージ入りイラストカード（チェキ風カード）', 'オリジナル巾着袋（肉球マーク）'], url: 'https://yukisakuna.fanbox.cc/', linkLabel: 'FANBOX', showButton: true, img: '', cardType: 'event', cardIcon: '🎁', cardLabel: 'グッズ・企画' }
+          {
+            title: 'FANBOX限定グッズ無料プレゼント（さくふぁみ限定ピンバッジ）', genre: 'グッズ', tags: ['特典', '非売品'], note: '',
+            period: '応募締切 〜2025年2月28日', shipping: '2025年5月頃到着', venue: 'pixivFANBOX',
+            contents: {
+              bonus: ['さくふぁみ限定ピンバッジ（専用ケース入り）', 'メッセージ入りイラストカード（チェキ風カード）', 'オリジナル巾着袋（肉球マーク）']
+            },
+            url: 'https://yukisakuna.fanbox.cc/', linkLabel: 'FANBOX', showButton: true, img: '', cardType: 'event', cardIcon: '🎁', cardLabel: 'グッズ・企画'
+          }
         ]
       },
       {
         date: '2025/2/14', year: '2025',
         items: [
-          { title: '結城さくなバレンタインボイス2025', genre: 'グッズ', tags: ['販売', '一般'], note: '', period: '販売開始 2025年2月14日〜', shipping: 'デジタル配信', venue: '結城さくなオフィシャルストア（STORES）', contents: ['結城さくなバレンタインボイス2025'], url: 'https://yuuki-sakuna.com/2025/02/14/valentine-voice2025/', linkLabel: '公式サイト', showButton: true, img: '', cardType: 'event', cardIcon: '🎧', cardLabel: 'グッズ・企画' }
+          {
+            title: '結城さくなバレンタインボイス2025', genre: 'グッズ', tags: ['販売', '一般'], note: '',
+            period: '販売開始 2025年2月14日〜', shipping: 'デジタル配信', venue: '結城さくなオフィシャルストア（STORES）',
+            contents: {
+              single: ['結城さくなバレンタインボイス2025']
+            },
+            url: 'https://yuuki-sakuna.com/2025/02/14/valentine-voice2025/', linkLabel: '公式サイト', showButton: true, img: '', cardType: 'event', cardIcon: '🎧', cardLabel: 'グッズ・企画'
+          }
         ]
       },
       {
         date: '2025/2/15', year: '2025',
         items: [
-          { title: 'ギルます×結城さくな コラボイラスト記念色紙', genre: 'グッズ', tags: ['販売', '予約'], note: '', period: '予約期間 2025年2月15日〜2025年3月2日', shipping: '2025年4月19日より順次お届け', venue: 'アニプレックス公式通販 ANIPLEX ONLINE', contents: ['ギルます×結城さくなコラボイラスト記念色紙'], url: 'https://online.aniplex.co.jp/itemSYtuaYUm.html', linkLabel: 'ANIPLEX ONLINE', showButton: true, img: '', cardType: 'event', cardIcon: '🖼️', cardLabel: 'グッズ・企画' }
+          {
+            title: 'ギルます×結城さくな コラボイラスト記念色紙', genre: 'グッズ', tags: ['販売', '予約'], note: '',
+            period: '予約期間 2025年2月15日〜2025年3月2日', shipping: '2025年4月19日より順次お届け', venue: 'アニプレックス公式通販 ANIPLEX ONLINE',
+            contents: {
+              single: ['ギルます×結城さくなコラボイラスト記念色紙']
+            },
+            url: 'https://online.aniplex.co.jp/itemSYtuaYUm.html', linkLabel: 'ANIPLEX ONLINE', showButton: true, img: '', cardType: 'event', cardIcon: '🖼️', cardLabel: 'グッズ・企画'
+          }
         ]
       },
       {
         date: '2025/3/28', year: '2025',
         items: [
-          { title: '結城さくな×MEDULLA コラボ限定ボトルセット「結城さくな Dress Edition」', genre: 'グッズ', tags: ['販売', '一般'], note: '', period: '告知 2025年3月28日〜', shipping: '2025年頃', venue: 'MEDULLA公式EC／専用購入URL', contents: ['結城さくな×MEDULLA コラボ限定ボトルセット（Dress Edition）', '結城さくな×MEDULLA コラボカード'], url: 'https://yuuki-sakuna.com/2025/03/28/medullacollaboset/', linkLabel: '公式サイト', showButton: true, img: '', cardType: 'event', cardIcon: '🧴', cardLabel: 'グッズ・企画' }
+          {
+            title: '結城さくな×MEDULLA コラボ限定ボトルセット「結城さくな Dress Edition」', genre: 'グッズ', tags: ['販売', '一般'], note: '',
+            period: '告知 2025年3月28日〜', shipping: '2025年頃', venue: 'MEDULLA公式EC／専用購入URL',
+            contents: {
+              set: ['結城さくな×MEDULLA コラボ限定ボトルセット（Dress Edition）'],
+              bonus: ['結城さくな×MEDULLA コラボカード']
+            },
+            url: 'https://yuuki-sakuna.com/2025/03/28/medullacollaboset/', linkLabel: '公式サイト', showButton: true, img: '', cardType: 'event', cardIcon: '🧴', cardLabel: 'グッズ・企画'
+          }
         ]
       },
       {
         date: '2025/4/26', year: '2025',
         items: [
-          { title: '結城さくな×おもてにゃしるーむ in Tree Village（POP-UP SHOP & CAFE）', genre: 'イベント', tags: ['販売', '一般'], note: '', period: '開催・受注 2025年4月26日〜2025年6月4日', shipping: '通販 2025年8月下旬以降発送予定', venue: 'ツリービレッジ東京店・大阪店・博多店 / 通販 GK Store', contents: ['ショッパー', 'トラベルステッカー', 'ハート型缶バッジ', 'クリアファイル', 'クリアカードコレクション〈2枚セット〉', 'アクリルキーホルダーコレクション', 'クリアポーチ', 'アクリルキャラスタンド', 'B2タペストリー', 'Tシャツ', 'アクリルプレート（アクリルパネル）', 'ポストカード（グッズ購入特典）', 'オリジナルコースター（カフェ特典）'], url: 'https://tree-village.jp/news/014357.html', linkLabel: '特設', showButton: true, img: '', cardType: 'event', cardIcon: '🏠', cardLabel: 'イベント' }
+          {
+            title: '結城さくな×おもてにゃしるーむ in Tree Village（POP-UP SHOP & CAFE）', genre: 'イベント', genres: ['イベント', 'グッズ'], tags: ['販売', '一般'], note: '',
+            period: '開催・受注 2025年4月26日〜2025年6月4日', shipping: '通販 2025年8月下旬以降発送予定', venue: 'ツリービレッジ東京店・大阪店・博多店 / 通販 GK Store',
+            contents: {
+              single: ['ショッパー', 'トラベルステッカー', 'ハート型缶バッジ', 'クリアファイル', 'クリアカードコレクション〈2枚セット〉', 'アクリルキーホルダーコレクション', 'クリアポーチ', 'アクリルキャラスタンド', 'B2タペストリー', 'Tシャツ', 'アクリルプレート（アクリルパネル）'],
+              set: ['コンプリートセット（通販限定）'],
+              bonus: ['ポストカード（グッズ購入特典）', 'オリジナルコースター（カフェ特典）'],
+              food: ['さくなだオムライス', '甘口♡メロメロピンクカレー', 'コラボドリンク・フード各種']
+            },
+            url: 'https://tree-village.jp/news/014357.html', linkLabel: '特設', showButton: true, img: '', cardType: 'event', cardIcon: '🏠', cardLabel: 'イベント'
+          }
         ]
       },
       {
         date: '2025/5/11', year: '2025',
         items: [
           { title: '新衣装 和風メイドver.', genre: '配信', tags: ['衣装・ビジュ'], note: '', url: 'https://www.youtube.com/watch?v=1nf_HSn1sak', linkLabel: '配信を見る', showButton: false, img: '' },
-          { title: '新衣装記念グッズ2025', genre: 'グッズ', tags: ['販売', '受注'], note: '', period: '受注期間 2025年5月11日〜2025年5月25日', shipping: '2025年8月頃発送予定', venue: '結城さくなオフィシャルストア（STORES）', contents: ['新衣装記念グッズ2025 Aセット（通常衣装セット）', '結城さくな ぬいぐるみ 通常衣装Ver', 'シャカシャカキーホルダー 通常衣装Ver', 'やあねこTシャツ', 'KVアクリルスタンド2025', 'なんでもカードケース', 'Wさくなのツーショカード 通常衣装Ver（Aセット特典）', '新衣装記念グッズ2025 Bセット（和服メイドセット）', '結城さくな ぬいぐるみ 和服メイドver', 'シャカシャカキーホルダー 和服メイドVer', 'びよ〜んTシャツ', 'アクリルスタンド 和服メイド A', 'アクリルスタンド 和服メイド B', 'Wさくなのツーショカード 和服メイドVer（Bセット特典）'], url: 'https://yuuki-sakuna.com/2025/05/11/newcostumegoods/', linkLabel: '公式サイト', showButton: true, img: '', cardType: 'event', cardIcon: '👗', cardLabel: 'グッズ・企画' }
+          {
+            title: '新衣装記念グッズ2025', genre: 'グッズ', tags: ['販売', '受注'], note: '',
+            period: '受注期間 2025年5月11日〜2025年5月25日', shipping: '2025年8月頃発送予定', venue: '結城さくなオフィシャルストア（STORES）',
+            contents: {
+              single: ['結城さくな ぬいぐるみ 通常衣装Ver', 'シャカシャカキーホルダー 通常衣装Ver', 'やあねこTシャツ', 'KVアクリルスタンド2025', 'なんでもカードケース', '結城さくな ぬいぐるみ 和服メイドver', 'シャカシャカキーホルダー 和服メイドVer', 'びよ〜んTシャツ', 'アクリルスタンド 和服メイド A', 'アクリルスタンド 和服メイド B'],
+              set: ['新衣装記念グッズ2025 Aセット（通常衣装セット）', '新衣装記念グッズ2025 Bセット（和服メイドセット）'],
+              bonus: ['Wさくなのツーショカード 通常衣装Ver（Aセット特典）', 'Wさくなのツーショカード 和服メイドVer（Bセット特典）']
+            },
+            url: 'https://yuuki-sakuna.com/2025/05/11/newcostumegoods/', linkLabel: '公式サイト', showButton: true, img: '', cardType: 'event', cardIcon: '👗', cardLabel: 'グッズ・企画'
+          }
         ]
       },
       {
         date: '2025/5/26', year: '2025',
         items: [
-          { title: 'AMICIS 結城さくな限定コラボデバイス', genre: 'グッズ', tags: ['販売', '受注'], note: '', period: '受注期間 2025年5月26日〜2025年6月16日', shipping: '2025年11月頃発送予定', venue: 'AMICIS公式EC', contents: ['結城さくな限定コラボキーボード', '結城さくな コラボマウスパッド'], url: 'https://amicis.jp/pages/works/yuuki-sakuna', linkLabel: '特設', showButton: true, img: '', cardType: 'event', cardIcon: '⌨️', cardLabel: 'グッズ・企画' }
+          {
+            title: 'AMICIS 結城さくな限定コラボデバイス', genre: 'グッズ', tags: ['販売', '受注'], note: '',
+            period: '受注期間 2025年5月26日〜2025年6月16日', shipping: '2025年11月頃発送予定', venue: 'AMICIS公式EC',
+            contents: {
+              single: ['結城さくな限定コラボキーボード', '結城さくな コラボマウスパッド'],
+              bonus: ['結城さくなゲーミングキーボード×マウスパッド特典ホログラムカード']
+            },
+            url: 'https://amicis.jp/pages/works/yuuki-sakuna', linkLabel: '特設', showButton: true, img: '', cardType: 'event', cardIcon: '⌨️', cardLabel: 'グッズ・企画'
+          }
         ]
       },
       {
         date: '2025/7/5', year: '2025',
         items: [
-          { title: '結城さくな×ROUND1 コラボキャンペーン', genre: 'イベント', tags: ['販売', '一般'], note: '', period: '開催 2025年7月5日〜2025年10月12日', shipping: 'グッズ・プライズ 2025年8月21日開始', venue: 'ROUND1各店舗（グッズは5店舗、プライズは国内99店舗）／GK Store', contents: ['グリッター缶バッジコレクション', 'オーロラアクリルキャラスタンド', 'ボウリングタオル', '応援フラッグ', 'ゲームマット', 'カプセルトイ（アクリル製）', 'ラバーストラップ（クレーンゲームプライズ）', 'B4プラマット（コラボパック／ルーム利用特典）', 'Rism専用コイン（コラボパック／ルーム特典）', 'A5クリアファイル（スコア登録／マストバイ特典）', 'オリジナルイラストカード（スタンプラリー特典）', 'オリジナルノベルティ（コラボメニュー注文特典）'], url: 'https://www.round1.co.jp/collaboration/yuki_sakuna/index.html', linkLabel: '特設', showButton: true, img: '', cardType: 'event', cardIcon: '🎳', cardLabel: 'イベント' }
+          {
+            title: '結城さくな×ROUND1 コラボキャンペーン', genre: 'イベント', genres: ['イベント', 'グッズ'], tags: ['販売', '一般'], note: '',
+            period: '開催 2025年7月5日〜2025年10月12日', shipping: 'グッズ・プライズ 2025年8月21日開始', venue: 'ROUND1各店舗（グッズは5店舗、プライズは国内99店舗）／GK Store',
+            contents: {
+              single: ['グリッター缶バッジコレクション', 'オーロラアクリルキャラスタンド', 'ボウリングタオル', '応援フラッグ', 'ゲームマット', 'カプセルトイ（アクリル製）', 'ラバーストラップ（クレーンゲームプライズ）'],
+              set: ['グリッター缶バッジコレクション コンプリートセット[通販限定]'],
+              bonus: ['B4プラマット（コラボパック／ルーム利用特典）', 'Rism専用コイン（コラボパック／ルーム特典）', 'A5クリアファイル（スコア登録／マストバイ特典）', 'オリジナルイラストカード（スタンプラリー特典）', 'オリジナルノベルティ（コラボメニュー注文特典）'],
+              food: ['コラボドリンク各種', '結城さくなのツインなパーティープレート']
+            },
+            url: 'https://www.round1.co.jp/collaboration/yuki_sakuna/index.html', linkLabel: '特設', showButton: true, img: '', cardType: 'event', cardIcon: '🎳', cardLabel: 'イベント'
+          }
         ]
       },
       {
@@ -551,19 +626,44 @@
       {
         date: '2025/7/25', year: '2025',
         items: [
-          { title: 'ASAP SYNERGY×結城さくな コラボキャンペーン', genre: 'グッズ', tags: ['販売', '一般'], note: '', period: '発売 2025年7月25日〜', shipping: '順次発送／店頭販売', venue: 'PPIH系列（ドン・キホーテ等）、ASAP公式オンラインショップ、楽天市場等', contents: ['アクリルスタンド（コラボ缶30本入り購入特典）', '描き下ろしアクリルキーホルダー（通常缶6本セット購入特典）', '等身大パネル（ケース購入特典）', 'オリジナルステッカー（店頭マストバイ特典）', 'オリジナル冷蔵庫（X抽選A賞）', 'ステンレスグラス（X抽選B賞）', 'お食事シート（X抽選C賞）'], url: 'https://asap-synergy.com/yuuki-sakuna/', linkLabel: '特設', showButton: true, img: '', cardType: 'event', cardIcon: '🥤', cardLabel: 'グッズ・企画' }
+          {
+            title: 'ASAP SYNERGY×結城さくな コラボキャンペーン', genre: 'グッズ', tags: ['販売', '一般'], note: '',
+            period: '発売 2025年7月25日〜', shipping: '順次発送／店頭販売', venue: 'PPIH系列（ドン・キホーテ等）、ASAP公式オンラインショップ、楽天市場等',
+            contents: {
+              single: ['ASAP SYNERGY×結城さくな コラボ缶'],
+              set: ['ASAP SYNERGY×結城さくな コラボ缶 30本入り', 'ASAP SYNERGY シナジードリンク - AWAKEN - 6本セット'],
+              bonus: ['アクリルスタンド（コラボ缶30本入り購入特典）', '描き下ろしアクリルキーホルダー（通常缶6本セット購入特典）', '等身大パネル（ケース購入特典）', 'オリジナルステッカー（店頭マストバイ特典）', 'オリジナル冷蔵庫（X抽選A賞）', 'ステンレスグラス（X抽選B賞）', 'お食事シート（X抽選C賞）']
+            },
+            url: 'https://asap-synergy.com/yuuki-sakuna/', linkLabel: '特設', showButton: true, img: '', cardType: 'event', cardIcon: '🥤', cardLabel: 'グッズ・企画'
+          }
         ]
       },
       {
         date: '2025/8/4', year: '2025',
         items: [
-          { title: '結城さくな×KANGOL REWARD コラボアイテム', genre: 'グッズ', tags: ['販売', '受注'], note: '', period: '受注開始 2025年8月4日〜', shipping: '2025年秋〜冬頃発送予定', venue: 'KANGOL REWARD公式WEBストア', contents: ['コラボレーション プルオーバーパーカー', '半袖Tシャツ', '長袖Tシャツ（ロングスリーブTシャツ）', 'スウェットパンツ', 'クッション'], url: 'https://kangolreward.jp/', linkLabel: '公式ストア', showButton: true, img: '', cardType: 'event', cardIcon: '🧢', cardLabel: 'グッズ・企画' }
+          {
+            title: '結城さくな×KANGOL REWARD コラボアイテム', genre: 'グッズ', tags: ['販売', '受注'], note: '',
+            period: '受注開始 2025年8月4日〜', shipping: '2025年秋〜冬頃発送予定', venue: 'KANGOL REWARD公式WEBストア',
+            contents: {
+              single: ['コラボレーション プルオーバーパーカー', '半袖Tシャツ', '長袖Tシャツ（ロングスリーブTシャツ）', 'スウェットパンツ', 'クッション']
+            },
+            url: 'https://kangolreward.jp/', linkLabel: '公式ストア', showButton: true, img: '', cardType: 'event', cardIcon: '🧢', cardLabel: 'グッズ・企画'
+          }
         ]
       },
       {
         date: '2025/9/12', year: '2025',
         items: [
-          { title: 'サンシャイン水族館×結城さくな「さくなだすいぞくかん」', genre: 'イベント', tags: ['販売', '一般'], note: '', period: '開催・通販 2025年9月12日〜2025年10月19日', shipping: '通販 2026年1月下旬以降発送予定', venue: 'サンシャイン水族館内ショップ アクアポケット／GK Store／アソビュー', contents: ['オーロラ缶バッジコレクション', 'オーロラアクリルスタンド', 'ラバーストラップ', 'B2タペストリー', 'イラストカード（店舗購入特典）', 'オリジナルトートバッグ（特典付き入場チケット）', '録り下ろし音声ガイド'], url: 'https://sunshinecity.jp/aquarium/event_performance/event/entry-33958.html', linkLabel: '特設', showButton: true, img: '', cardType: 'event', cardIcon: '🐠', cardLabel: 'イベント' }
+          {
+            title: 'サンシャイン水族館×結城さくな「さくなだすいぞくかん」', genre: 'イベント', genres: ['イベント', 'グッズ'], tags: ['販売', '一般'], note: '',
+            period: '開催・通販 2025年9月12日〜2025年10月19日', shipping: '通販 2026年1月下旬以降発送予定', venue: 'サンシャイン水族館内ショップ アクアポケット／GK Store／アソビュー',
+            contents: {
+              single: ['オーロラ缶バッジコレクション', 'オーロラアクリルスタンド', 'ラバーストラップ', 'B2タペストリー', '録り下ろし音声ガイド'],
+              set: ['オーロラ缶バッジコレクション コンプリートセット'],
+              bonus: ['イラストカード（店舗購入特典）', 'オリジナルトートバッグ（特典付き入場チケット）']
+            },
+            url: 'https://sunshinecity.jp/aquarium/event_performance/event/entry-33958.html', linkLabel: '特設', showButton: true, img: '', cardType: 'event', cardIcon: '🐠', cardLabel: 'イベント'
+          }
         ]
       },
       {
@@ -571,7 +671,16 @@
         items: [
           { title: '1周年', genre: '配信', tags: ['記念'], note: '', url: 'https://www.youtube.com/watch?v=7Iz7wW1SDHo', linkLabel: '配信を見る', showButton: false, img: '' },
           { title: '新ビジュアル公開 メイドver.2', genre: '配信', tags: ['衣装・ビジュ'], note: '', url: 'https://www.youtube.com/watch?v=7Iz7wW1SDHo', linkLabel: '関連ポスト', showButton: false, img: '' },
-          { title: '一周年記念プチセット（1周年記念グッズ）', genre: 'グッズ', tags: ['販売', '受注'], note: '', period: '受注締切 〜2025年11月9日', shipping: '2026年2月中旬〜3月上旬頃発送予定', venue: '結城さくなオフィシャルストア（STORES）', contents: ['1周年記念プチセット', 'お名前ロゴアクリルキーホルダー2025', '1周年記念アクリルスタンド 2025', '1周年記念B2タペストリー', 'チェキ風カード（1周年プチセット同梱）'], url: 'https://yuki-sakuna.stores.jp/items/68f7b6fbf27b52ab1f4bb74f', linkLabel: '公式ストア', showButton: true, img: '', cardType: 'event', cardIcon: '🎉', cardLabel: 'グッズ・企画' }
+          {
+            title: '一周年記念プチセット（1周年記念グッズ）', genre: 'グッズ', tags: ['販売', '受注'], note: '',
+            period: '受注締切 〜2025年11月9日', shipping: '2026年2月中旬〜3月上旬頃発送予定', venue: '結城さくなオフィシャルストア（STORES）',
+            contents: {
+              single: ['お名前ロゴアクリルキーホルダー2025', '1周年記念アクリルスタンド 2025', '1周年記念B2タペストリー'],
+              set: ['1周年記念プチセット'],
+              bonus: ['チェキ風カード（1周年プチセット同梱）']
+            },
+            url: 'https://yuki-sakuna.stores.jp/items/68f7b6fbf27b52ab1f4bb74f', linkLabel: '公式ストア', showButton: true, img: '', cardType: 'event', cardIcon: '🎉', cardLabel: 'グッズ・企画'
+          }
         ]
       },
       {
@@ -591,7 +700,16 @@
       {
         date: '2025/12/3', year: '2025',
         items: [
-          { title: '誕生日記念グッズ2025「のんびりおうちセット」', genre: 'グッズ', tags: ['販売', '受注'], note: '', period: '受注締切 〜2025年12月15日', shipping: '2026年5月下旬〜6月上旬頃発送予定', venue: '結城さくなオフィシャルストア（STORES）', contents: ['2025誕生日記念グッズセット（のんびりおうちセット）', 'さく盛りTシャツ', 'さく×たまアンブレラチャーム', 'ぐーたらブランケット', 'たまおね屋さんのマグカップ', 'さくなの日常コースター', 'チェキ風カード（誕生日2025セット特典）'], url: 'https://yuki-sakuna.stores.jp/items/692c94bb7beeeb26c89c9033', linkLabel: '公式ストア', showButton: true, img: '', cardType: 'event', cardIcon: '🎂', cardLabel: 'グッズ・企画' }
+          {
+            title: '誕生日記念グッズ2025「のんびりおうちセット」', genre: 'グッズ', tags: ['販売', '受注'], note: '',
+            period: '受注締切 〜2025年12月15日', shipping: '2026年5月下旬〜6月上旬頃発送予定', venue: '結城さくなオフィシャルストア（STORES）',
+            contents: {
+              single: ['さく盛りTシャツ', 'さく×たまアンブレラチャーム', 'ぐーたらブランケット', 'たまおね屋さんのマグカップ', 'さくなの日常コースター'],
+              set: ['2025誕生日記念グッズセット（のんびりおうちセット）'],
+              bonus: ['チェキ風カード（誕生日2025セット特典）']
+            },
+            url: 'https://yuki-sakuna.stores.jp/items/692c94bb7beeeb26c89c9033', linkLabel: '公式ストア', showButton: true, img: '', cardType: 'event', cardIcon: '🎂', cardLabel: 'グッズ・企画'
+          }
         ]
       },
       {
@@ -609,14 +727,30 @@
       {
         date: '2026/3/13', year: '2026',
         items: [
-          { title: '結城さくな×オンキョー ボイス搭載ワイヤレスイヤホン', genre: 'グッズ', tags: ['販売', '受注'], note: '', period: '受注期間 2026年3月13日〜2026年4月9日', shipping: '2026年6月中旬〜下旬発送予定', venue: 'ONKYO DIRECT／ONKYO DIRECT ANIME STORE', contents: ['ワイヤレスイヤホン CP-TWS01E「結城さくな」コラボモデル', 'ワイヤレス充電器', 'イヤホンポーチ', 'マイクロファイバークロス'], url: 'https://yuuki-sakuna.com/2026/03/27/yuukisakuna_onkyo/', linkLabel: '公式サイト', showButton: true, img: '', cardType: 'event', cardIcon: '🎧', cardLabel: 'グッズ・企画' }
+          {
+            title: '結城さくな×オンキョー ボイス搭載ワイヤレスイヤホン', genre: 'グッズ', tags: ['販売', '受注'], note: '',
+            period: '受注期間 2026年3月13日〜2026年4月9日', shipping: '2026年6月中旬〜下旬発送予定', venue: 'ONKYO DIRECT／ONKYO DIRECT ANIME STORE',
+            contents: {
+              single: ['ワイヤレスイヤホン CP-TWS01E「結城さくな」コラボモデル', 'ワイヤレス充電器', 'イヤホンポーチ', 'マイクロファイバークロス']
+            },
+            url: 'https://yuuki-sakuna.com/2026/03/27/yuukisakuna_onkyo/', linkLabel: '公式サイト', showButton: true, img: '', cardType: 'event', cardIcon: '🎧', cardLabel: 'グッズ・企画'
+          }
         ]
       },
       {
         date: '2026/4/1', year: '2026',
         items: [
           { title: '†悪魔王☆サクモデウス初配信†', genre: '配信', tags: ['企画・番組'], note: '', url: 'https://www.youtube.com/watch?v=j7JkEJLrGxM', linkLabel: '配信を見る', showButton: false, img: 'images/20260401-saklumodeusu.webp' },
-          { title: 'JR東海×結城さくな「推し旅」古都・京都を巡る一流の猫メイド修行', genre: 'イベント', tags: ['販売', '一般'], note: '', period: '開催 2026年4月1日〜2026年5月31日', shipping: '現地・通販順次', venue: 'アニメイトアバンティ京都', contents: ['アクリルスタンド 01/十二単', 'アクリルスタンド 02/振袖', 'ホログラム缶バッジ(57mm)(ブラインド)', 'アクリルカード(ブラインド)', 'アクリルぷちスタンド(ブラインド)', 'Tシャツ 01/「推しを連れて旅に出よ」', 'フェイスタオル 01/十二単&振袖', 'B2横タペストリー 01/十二単&振袖', 'キャラクリアケース 01/描き下ろしイラスト', 'キャラクリアケース 02/ミニキャラ.', 'オリジナルクリアファイル（乗車特典）', 'オリジナルステッカー（スタンプラリーコンプリート特典）'], url: 'https://recommend.jr-central.co.jp/oshi-tabi/sakutabi_kyoto/', linkLabel: 'JR東海公式', showButton: true, img: '', cardType: 'event', cardIcon: '🚄', cardLabel: 'イベント' }
+          {
+            title: 'JR東海×結城さくな「推し旅」古都・京都を巡る一流の猫メイド修行', genre: 'イベント', genres: ['イベント', 'グッズ'], tags: ['販売', '一般'], note: '',
+            period: '開催 2026年4月1日〜2026年5月31日', shipping: '現地・通販順次', venue: 'アニメイトアバンティ京都',
+            contents: {
+              single: ['アクリルスタンド 01/十二単', 'アクリルスタンド 02/振袖', 'ホログラム缶バッジ(57mm)(ブラインド)', 'アクリルカード(ブラインド)', 'アクリルぷちスタンド(ブラインド)', 'Tシャツ 01/「推しを連れて旅に出よ」', 'フェイスタオル 01/十二単&振袖', 'B2横タペストリー 01/十二単&振袖', 'キャラクリアケース 01/描き下ろしイラスト', 'キャラクリアケース 02/ミニキャラ'],
+              set: ['コンプリートセット各種'],
+              bonus: ['オリジナルクリアファイル（乗車特典）', 'オリジナルステッカー（スタンプラリーコンプリート特典）']
+            },
+            url: 'https://recommend.jr-central.co.jp/oshi-tabi/sakutabi_kyoto/', linkLabel: 'JR東海公式', showButton: true, img: '', cardType: 'event', cardIcon: '🚄', cardLabel: 'イベント'
+          }
         ]
       },
       {
@@ -628,25 +762,55 @@
       {
         date: '2026/5/5', year: '2026',
         items: [
-          { title: '結城さくな×ローソン×明治 クリアファイルプレゼントキャンペーン', genre: 'グッズ', tags: ['特典', '非売品'], note: '', period: '対象期間 2026年5月5日〜2026年5月18日', shipping: '店頭配布（なくなり次第終了）', venue: '全国のローソン', contents: ['結城さくな×明治 コラボ オリジナルクリアファイル'], url: 'https://yuuki-sakuna.com/2026/04/28/choco-sakuna/', linkLabel: '公式サイト', showButton: true, img: '', cardType: 'event', cardIcon: '🍫', cardLabel: 'グッズ・企画' }
+          {
+            title: '結城さくな×ローソン×明治 クリアファイルプレゼントキャンペーン', genre: 'グッズ', tags: ['特典', '非売品'], note: '',
+            period: '対象期間 2026年5月5日〜2026年5月18日', shipping: '店頭配布（なくなり次第終了）', venue: '全国のローソン',
+            contents: {
+              bonus: ['結城さくな×明治 コラボ オリジナルクリアファイル']
+            },
+            url: 'https://yuuki-sakuna.com/2026/04/28/choco-sakuna/', linkLabel: '公式サイト', showButton: true, img: '', cardType: 'event', cardIcon: '🍫', cardLabel: 'グッズ・企画'
+          }
         ]
       },
       {
         date: '2026/5/16', year: '2026',
         items: [
-          { title: '結城さくな アニメイトフェア／オンリーショップ ～SAKUNA to Days～', genre: 'イベント', tags: ['販売', '一般'], note: '', period: '開催 2026年5月16日〜2026年8月31日', shipping: '店頭・通販順次', venue: 'アニメイト各店／アニメイト通販', contents: ['アクリルスタンド（フェミニン／メンズライク）', 'アクリルキーホルダー（フェミニン／メンズライク）', 'ミニアクリルブロックセット', 'BIGバスタオル', 'ランダム缶バッジ', 'ランダムアクリルステッカー', 'リバーシブルトートバッグ', 'BIGクッション', 'インスタントフォトカード（購入特典）'], url: 'https://www.animate.co.jp/onlyshop/', linkLabel: 'アニメイト公式', showButton: true, img: '', cardType: 'event', cardIcon: '🛍️', cardLabel: 'イベント' }
+          {
+            title: '結城さくな アニメイトフェア／オンリーショップ ～SAKUNA to Days～', genre: 'イベント', genres: ['イベント', 'グッズ'], tags: ['販売', '一般'], note: '',
+            period: '開催 2026年5月16日〜2026年8月31日', shipping: '店頭・通販順次', venue: 'アニメイト各店／アニメイト通販',
+            contents: {
+              single: ['アクリルスタンド（フェミニン／メンズライク）', 'アクリルキーホルダー（フェミニン／メンズライク）', 'ミニアクリルブロックセット', 'BIGバスタオル', 'ランダム缶バッジ', 'ランダムアクリルステッカー', 'リバーシブルトートバッグ', 'BIGクッション'],
+              set: ['ランダム缶バッジ 1BOX', 'ランダムアクリルステッカー 1BOX'],
+              bonus: ['インスタントフォトカード（購入特典）']
+            },
+            url: 'https://www.animate.co.jp/onlyshop/', linkLabel: 'アニメイト公式', showButton: true, img: '', cardType: 'event', cardIcon: '🛍️', cardLabel: 'イベント'
+          }
         ]
       },
       {
         date: '2026/6/16', year: '2026',
         items: [
-          { title: '結城さくな 描き起こしイラスト オリジナルグッズ（セブンネット）', genre: 'グッズ', tags: ['販売', '予約'], note: '', period: '予約開始 2026年6月16日〜', shipping: '2026年6月頃発売予定', venue: 'セブンネットショッピング', contents: ['結城さくな アクリルスタンド A／B／C／D／E', '結城さくな トレーディング缶バッジ'], url: 'https://7net.omni7.jp/detail/1107715642', linkLabel: 'セブンネット', showButton: true, img: '', cardType: 'event', cardIcon: '🏪', cardLabel: 'グッズ・企画' }
+          {
+            title: '結城さくな 描き起こしイラスト オリジナルグッズ（セブンネット）', genre: 'グッズ', tags: ['販売', '予約'], note: '',
+            period: '予約開始 2026年6月16日〜', shipping: '2026年6月頃発売予定', venue: 'セブンネットショッピング',
+            contents: {
+              single: ['結城さくな アクリルスタンド A／B／C／D／E', '結城さくな トレーディング缶バッジ']
+            },
+            url: 'https://7net.omni7.jp/detail/1107715642', linkLabel: 'セブンネット', showButton: true, img: '', cardType: 'event', cardIcon: '🏪', cardLabel: 'グッズ・企画'
+          }
         ]
       },
       {
         date: '2026/6/21', year: '2026',
         items: [
-          { title: 'FANBOX限定グッズ無料プレゼント2025年度分（さくふぁみおしゃれフェイスタオル）', genre: 'グッズ', tags: ['特典', '非売品'], note: '', period: '2026年6月21日〜', shipping: '2026年6月告知発送予定', venue: 'pixivFANBOX', contents: ['さくふぁみおしゃれフェイスタオル'], url: 'https://yukisakuna.fanbox.cc/posts/12112633', linkLabel: 'FANBOX', showButton: true, img: '', cardType: 'event', cardIcon: '🎁', cardLabel: 'グッズ・企画' }
+          {
+            title: 'FANBOX限定グッズ無料プレゼント2025年度分（さくふぁみおしゃれフェイスタオル）', genre: 'グッズ', tags: ['特典', '非売品'], note: '',
+            period: '2026年6月21日〜', shipping: '2026年6月告知発送予定', venue: 'pixivFANBOX',
+            contents: {
+              bonus: ['さくふぁみおしゃれフェイスタオル']
+            },
+            url: 'https://yukisakuna.fanbox.cc/posts/12112633', linkLabel: 'FANBOX', showButton: true, img: '', cardType: 'event', cardIcon: '🎁', cardLabel: 'グッズ・企画'
+          }
         ]
       },
       {
@@ -677,7 +841,14 @@
       {
         date: '2026/8/13', year: '2026',
         items: [
-          { title: 'ソードアート・オンライン×結城さくな 第一弾（ファミリーマート）', genre: 'グッズ', tags: ['販売', '一般'], note: '', period: '発売・プリント 2026年8月13日〜2026年10月18日', shipping: '店頭・プリント順次', venue: 'ファミリーマート（缶バッジ・アクキーは約2,000店舗、プリントは約16,400店舗）', contents: ['トレーディング缶バッジ', 'トレーディングアクリルキーホルダー', 'ファミマプリント'], url: 'https://www.joqr.co.jp/news/article/180441/', linkLabel: '文化放送公式', showButton: true, img: '', cardType: 'event', cardIcon: '⚔️', cardLabel: 'グッズ・企画' }
+          {
+            title: 'ソードアート・オンライン×結城さくな 第一弾（ファミリーマート）', genre: 'グッズ', tags: ['販売', '一般'], note: '',
+            period: '発売・プリント 2026年8月13日〜2026年10月18日', shipping: '店頭・プリント順次', venue: 'ファミリーマート（缶バッジ・アクキーは約2,000店舗、プリントは約16,400店舗）',
+            contents: {
+              single: ['トレーディング缶バッジ', 'トレーディングアクリルキーホルダー', 'ファミマプリント']
+            },
+            url: 'https://www.joqr.co.jp/news/article/180441/', linkLabel: '文化放送公式', showButton: true, img: '', cardType: 'event', cardIcon: '⚔️', cardLabel: 'グッズ・企画'
+          }
         ]
       },
       {
@@ -691,7 +862,16 @@
         items: [
           { title: '新衣装 制服ver.', genre: '配信', tags: ['衣装・ビジュ'], note: '', url: 'https://www.youtube.com/watch?v=bMq7pfNWTzQ', linkLabel: '配信を見る', showButton: false, img: 'images/20260912-new-costume-seihuku.webp' },
           { title: 'さくなだ王国建国宣言', genre: '配信', tags: ['王国'], note: '', url: 'https://www.youtube.com/watch?v=bMq7pfNWTzQ', linkLabel: '配信を見る', showButton: false, img: 'images/20260912-declaration-sakunada-kingdom.webp' },
-          { title: '2026新衣装記念グッズセット 制服ver.', genre: 'グッズ', tags: ['販売', '受注'], note: '', period: '受注期間 2026年9月12日〜2026年10月2日', shipping: '2027年2月〜3月頃発送予定', venue: '結城さくなオフィシャルストア（STORES）', contents: ['2026新衣装記念グッズセット 制服ver.', 'ラメアクリルスタンド（「遅刻確定」登校ポーズ）', 'スクールバッグ風ポーチ', '証明写真風ステッカー', 'たまおね学園 入学証ケース', 'たまおね学園 入学証カード', '複製サイン入りチェキ風カード（セット特典）', 'たまおね屋さんのマグカップ（黒）'], url: 'https://yuuki-sakuna.com/2026/09/12/newcostumegoods2026/', linkLabel: '公式サイト', showButton: true, img: '', cardType: 'event', cardIcon: '👗', cardLabel: 'グッズ・企画' }
+          {
+            title: '2026新衣装記念グッズセット 制服ver.', genre: 'グッズ', tags: ['販売', '受注'], note: '',
+            period: '受注期間 2026年9月12日〜2026年10月2日', shipping: '2027年2月〜3月頃発送予定', venue: '結城さくなオフィシャルストア（STORES）',
+            contents: {
+              single: ['ラメアクリルスタンド（「遅刻確定」登校ポーズ）', 'スクールバッグ風ポーチ', '証明写真風ステッカー', 'たまおね学園 入学証ケース', 'たまおね学園 入学証カード', 'たまおね屋さんのマグカップ（黒）'],
+              set: ['2026新衣装記念グッズセット 制服ver.'],
+              bonus: ['複製サイン入りチェキ風カード（セット特典）']
+            },
+            url: 'https://yuuki-sakuna.com/2026/09/12/newcostumegoods2026/', linkLabel: '公式サイト', showButton: true, img: '', cardType: 'event', cardIcon: '👗', cardLabel: 'グッズ・企画'
+          }
         ]
       },
       {
@@ -703,7 +883,14 @@
       {
         date: '2026/9/24', year: '2026',
         items: [
-          { title: '結城さくな ラバーマスコット（カプセルトイ）', genre: 'グッズ', tags: ['プライズ', '一般'], note: '', period: '2026年9月末頃〜', shipping: '順次販売', venue: '全国のカプセルトイ売り場（gashacoco等）', contents: ['結城さくな ラバーマスコット'], url: 'https://yuuki-sakuna.com/2026/09/24/capsuletoy/', linkLabel: '公式サイト', showButton: true, img: '', cardType: 'event', cardIcon: '💊', cardLabel: 'グッズ・企画' }
+          {
+            title: '結城さくな ラバーマスコット（カプセルトイ）', genre: 'グッズ', tags: ['プライズ', '一般'], note: '',
+            period: '2026年9月末頃〜', shipping: '順次販売', venue: '全国のカプセルトイ売り場（gashacoco等）',
+            contents: {
+              single: ['結城さくな ラバーマスコット']
+            },
+            url: 'https://yuuki-sakuna.com/2026/09/24/capsuletoy/', linkLabel: '公式サイト', showButton: true, img: '', cardType: 'event', cardIcon: '💊', cardLabel: 'グッズ・企画'
+          }
         ]
       },
       {
@@ -715,13 +902,28 @@
       {
         date: '2026/10/8', year: '2026',
         items: [
-          { title: 'ゲーム『さくなばーす』限定版／オフィシャルストア限定セット', genre: 'グッズ', tags: ['販売', '受注'], note: '', period: '受注期間 2026年10月8日〜2027年1月3日', shipping: '2027年3月11日発売予定', venue: '結城さくなオフィシャルストア／一般ゲーム取扱店', contents: ['さくなばーす オフィシャルストア豪華限定セット', 'さくなばーす オフィシャルストア限定セット', 'さくなばーす 特別限定版（一般販売）'], url: 'https://yuki-sakuna.stores.jp/items/6ab916ecdbbf0d5bb74f4a82', linkLabel: '公式ストア', showButton: true, img: '', cardType: 'event', cardIcon: '🎮', cardLabel: 'グッズ・企画' }
+          {
+            title: 'ゲーム『さくなばーす』限定版／オフィシャルストア限定セット', genre: 'グッズ', tags: ['販売', '受注'], note: '',
+            period: '受注期間 2026年10月8日〜2027年1月3日', shipping: '2027年3月11日発売予定', venue: '結城さくなオフィシャルストア／一般ゲーム取扱店',
+            contents: {
+              single: ['さくなばーす 特別限定版（一般販売）'],
+              set: ['さくなばーす オフィシャルストア豪華限定セット', 'さくなばーす オフィシャルストア限定セット']
+            },
+            url: 'https://yuki-sakuna.stores.jp/items/6ab916ecdbbf0d5bb74f4a82', linkLabel: '公式ストア', showButton: true, img: '', cardType: 'event', cardIcon: '🎮', cardLabel: 'グッズ・企画'
+          }
         ]
       },
       {
         date: '2026/10/9', year: '2026',
         items: [
-          { title: 'ソードアート・オンライン×結城さくな 第二弾', genre: 'グッズ', tags: ['販売', '予約'], note: '', period: '予約期間 2026年10月9日〜2026年11月6日', shipping: '2026年12月以降順次発送予定', venue: 'Chugaionline／カドスト（KADOKAWA公式）／ゲーマーズ等', contents: ['アクリルスタンド アスナA／B／C', 'アクリルスタンド 結城さくなA／B／C', 'クリアファイル'], url: 'https://store.kadokawa.co.jp/shop/series/series00081402', linkLabel: 'カドスト', showButton: true, img: '', cardType: 'event', cardIcon: '⚔️', cardLabel: 'グッズ・企画' }
+          {
+            title: 'ソードアート・オンライン×結城さくな 第二弾', genre: 'グッズ', tags: ['販売', '予約'], note: '',
+            period: '予約期間 2026年10月9日〜2026年11月6日', shipping: '2026年12月以降順次発送予定', venue: 'Chugaionline／カドスト（KADOKAWA公式）／ゲーマーズ等',
+            contents: {
+              single: ['アクリルスタンド アスナA／B／C', 'アクリルスタンド 結城さくなA／B／C', 'クリアファイル']
+            },
+            url: 'https://store.kadokawa.co.jp/shop/series/series00081402', linkLabel: 'カドスト', showButton: true, img: '', cardType: 'event', cardIcon: '⚔️', cardLabel: 'グッズ・企画'
+          }
         ]
       },
       {
@@ -729,19 +931,44 @@
         items: [
           { title: '2周年', genre: '配信', tags: ['記念'], note: '', url: 'https://www.youtube.com/watch?v=TXD2G2y_O0Q', linkLabel: '配信を見る', showButton: false, img: 'images/20261027-2nd-anniversary2026.webp' },
           { title: '2ndオリ曲「にゃんにゃんきゅるるん猫濃度」公開', genre: '動画', tags: ['歌・オリ曲'], note: '', url: 'https://www.youtube.com/watch?v=uzN0taK8eC4', linkLabel: 'MVを見る', showButton: false, img: '' },
-          { title: '2周年記念グッズ', genre: 'グッズ', tags: ['販売', '受注'], note: '', period: '受注期間 2026年10月27日〜2026年11月27日', shipping: '2027年5月頃発送予定', venue: '結城さくなオフィシャルストア（STORES）', contents: ['2周年記念グッズセット', '2周年記念アクリルスタンド 2026', '2周年記念ホログラム缶バッジセット', 'さくたんの目覚まし時計(ボイス付き)', 'さくたんと運命のペアキーホルダー', '複製メッセージカード（セット特典）', '「買わないでください」さくたんの抱き枕カバー'], url: 'https://yuuki-sakuna.com/2026/10/27/second_anniversary/', linkLabel: '公式サイト', showButton: true, img: '', cardType: 'event', cardIcon: '🎉', cardLabel: 'グッズ・企画' }
+          {
+            title: '2周年記念グッズ', genre: 'グッズ', tags: ['販売', '受注'], note: '',
+            period: '受注期間 2026年10月27日〜2026年11月27日', shipping: '2027年5月頃発送予定', venue: '結城さくなオフィシャルストア（STORES）',
+            contents: {
+              single: ['2周年記念アクリルスタンド 2026', '2周年記念ホログラム缶バッジセット', 'さくたんの目覚まし時計(ボイス付き)', 'さくたんと運命のペアキーホルダー', '「買わないでください」さくたんの抱き枕カバー'],
+              set: ['2周年記念グッズセット'],
+              bonus: ['複製メッセージカード（セット特典）']
+            },
+            url: 'https://yuuki-sakuna.com/2026/10/27/second_anniversary/', linkLabel: '公式サイト', showButton: true, img: '', cardType: 'event', cardIcon: '🎉', cardLabel: 'グッズ・企画'
+          }
         ]
       },
       {
         date: '2026/11/9', year: '2026',
         items: [
-          { title: 'ハウス食品×結城さくな 監修レトルト食品', genre: 'グッズ', tags: ['販売', '抽選'], note: '', period: '抽選 2026年11月9日〜／ギフト 2026年11月30日〜', shipping: '2026年12月15日店頭発売予定', venue: 'イトーヨーカドーネット通販／セブンネットギフト／セブン-イレブン店頭', contents: ['イトーヨーカドーネット通販 シチュー 10個セット', 'イトーヨーカドーネット通販 カレー 10個セット', 'セブンネットギフト 10個セット（シチュー5＋カレー5）', '結城さくな監修 なめらかクリームシチュー', '結城さくな監修 いたずらキーマカレー'], url: 'https://convenicheck.com/newitem/140746/', linkLabel: 'メディア掲載', showButton: true, img: '', cardType: 'event', cardIcon: '🍛', cardLabel: 'グッズ・企画' }
+          {
+            title: 'ハウス食品×結城さくな 監修レトルト食品', genre: 'グッズ', tags: ['販売', '抽選'], note: '',
+            period: '抽選 2026年11月9日〜／ギフト 2026年11月30日〜', shipping: '2026年12月15日店頭発売予定', venue: 'イトーヨーカドーネット通販／セブンネットギフト／セブン-イレブン店頭',
+            contents: {
+              single: ['結城さくな監修 なめらかクリームシチュー', '結城さくな監修 いたずらキーマカレー'],
+              set: ['イトーヨーカドーネット通販 シチュー 10個セット', 'イトーヨーカドーネット通販 カレー 10個セット', 'セブンネットギフト 10個セット（シチュー5＋カレー5）']
+            },
+            url: 'https://convenicheck.com/newitem/140746/', linkLabel: 'メディア掲載', showButton: true, img: '', cardType: 'event', cardIcon: '🍛', cardLabel: 'グッズ・企画'
+          }
         ]
       },
       {
         date: '2026/11/21', year: '2026',
         items: [
-          { title: 'タイトーくじ 結城さくな さくなのちぇんじざこすちゅ～む！', genre: 'グッズ', tags: ['プライズ', '抽選'], note: '', period: '発売 2026年11月21日〜', shipping: '順次発売', venue: '全国のミニストップ、ホビーショップ、書店等の対象店舗', contents: ['A賞 等身大タペストリー バニー', 'B賞 等身大タペストリー シスター', 'C賞 おおきなクリアスタンド バニー', 'D賞 おおきなクリアスタンド シスター', 'E賞 おおきなクリアスタンド ナース', 'F賞 おおきなクリアスタンド ポリス', 'G賞 ラバーストラップ', 'H賞 クリアコースター', 'I賞 クリアカードセット', 'LH賞 アートクッション', 'WH賞 等身大タペストリー（A賞＋B賞セット）', 'EXH賞 等身大タペストリー（A賞またはB賞）'], url: 'https://www.taito.co.jp/taitokuji/item/0000011889', linkLabel: 'タイトー公式', showButton: true, img: '', cardType: 'event', cardIcon: '🎟️', cardLabel: 'グッズ・企画' }
+          {
+            title: 'タイトーくじ 結城さくな さくなのちぇんじざこすちゅ～む！', genre: 'グッズ', tags: ['プライズ', '抽選'], note: '',
+            period: '2026年11月21日〜', shipping: '順次発売', venue: '全国のミニストップ、ホビーショップ、書店等の対象店舗',
+            contents: {
+              single: ['A賞 等身大タペストリー バニー', 'B賞 等身大タペストリー シスター', 'C賞 おおきなクリアスタンド バニー', 'D賞 おおきなクリアスタンド シスター', 'E賞 おおきなクリアスタンド ナース', 'F賞 おおきなクリアスタンド ポリス', 'G賞 ラバーストラップ', 'H賞 クリアコースター', 'I賞 クリアカードセット'],
+              bonus: ['LH賞 アートクッション', 'WH賞 等身大タペストリー（A賞＋B賞セット）', 'EXH賞 等身大タペストリー（A賞またはB賞）']
+            },
+            url: 'https://www.taito.co.jp/taitokuji/item/0000011889', linkLabel: 'タイトー公式', showButton: true, img: '', cardType: 'event', cardIcon: '🎟️', cardLabel: 'グッズ・企画'
+          }
         ]
       },
       {
@@ -749,7 +976,16 @@
         items: [
           { title: '結城さくな生誕祭2026', genre: '配信', tags: ['記念'], note: '', url: 'https://www.youtube.com/watch?v=p-J6bMsiPB8', linkLabel: '配信を見る', showButton: false, img: 'images/20261202-birthday2026.webp' },
           { title: '3rdオリ曲「アピっちゃうもん♡」公開', genre: '動画', tags: ['歌・オリ曲'], note: '', url: 'https://www.youtube.com/watch?v=qq-mSLxJjtw', linkLabel: 'MVを見る', showButton: false, img: '' },
-          { title: '誕生日記念グッズ2026', genre: 'グッズ', tags: ['販売', '受注'], note: '', period: '受注期間 2026年12月2日〜2027年1月4日', shipping: '2027年5月上旬〜下旬発送予定', venue: '結城さくなオフィシャルストア（STORES）', contents: ['2026誕生日記念グッズ フルセット', '（ももこ先生描き下ろし）デスクマット', 'さくたんぬいぐるみ 通常衣装ver', '額縁風アクリルパネル', 'たまおね屋さんのスクイーズ', 'きらきら缶バッジ2種セット', '直筆サイン入りポストカード（セット特典）'], url: 'https://yuki-sakuna.stores.jp/items/6b0d95417c517efeb523bc11', linkLabel: '公式ストア', showButton: true, img: '', cardType: 'event', cardIcon: '🎂', cardLabel: 'グッズ・企画' }
+          {
+            title: '誕生日記念グッズ2026', genre: 'グッズ', tags: ['販売', '受注'], note: '',
+            period: '受注期間 2026年12月2日〜2027年1月4日', shipping: '2027年5月上旬〜下旬発送予定', venue: '結城さくなオフィシャルストア（STORES）',
+            contents: {
+              single: ['（ももこ先生描き下ろし）デスクマット', 'さくたんぬいぐるみ 通常衣装ver', '額縁風アクリルパネル', 'たまおね屋さんのスクイーズ', 'きらきら缶バッジ2種セット'],
+              set: ['2026誕生日記念グッズ フルセット'],
+              bonus: ['直筆サイン入りポストカード（セット特典）']
+            },
+            url: 'https://yuki-sakuna.stores.jp/items/6b0d95417c517efeb523bc11', linkLabel: '公式ストア', showButton: true, img: '', cardType: 'event', cardIcon: '🎂', cardLabel: 'グッズ・企画'
+          }
         ]
       }
     ];
@@ -797,16 +1033,43 @@
       return m ? m[1] : '';
     }
 
-    function buildSummaryHtml(sub) {
-      let contentsHtml = '';
-      if (Array.isArray(sub.contents) && sub.contents.length > 0) {
-        const list = sub.contents.filter(Boolean);
-        contentsHtml = list.length === 1
+    function getItemGenres(sub) {
+      if (Array.isArray(sub.genres) && sub.genres.length) {
+        return sub.genres.filter(Boolean);
+      }
+      return [sub.genre || 'その他'];
+    }
+
+    function formatContentsGroups(contents) {
+      if (!contents) return '';
+      if (Array.isArray(contents)) {
+        const list = contents.filter(Boolean);
+        if (!list.length) return '';
+        return list.length === 1
           ? `<span class="tl-meta-value">${escapeAttr(list[0])}</span>`
           : `<ul class="tl-meta-value list-disc pl-4 space-y-0.5">${list.map(item => `<li>${escapeAttr(item)}</li>`).join('')}</ul>`;
-      } else if (sub.contents) {
-        contentsHtml = `<span class="tl-meta-value">${escapeAttr(sub.contents)}</span>`;
       }
+      if (typeof contents === 'object') {
+        const order = [
+          ['single', '単品'],
+          ['set', 'セット'],
+          ['bonus', '特典'],
+          ['food', 'コラボフード・ドリンク'],
+        ];
+        const blocks = order
+          .map(([key, label]) => {
+            const arr = Array.isArray(contents[key]) ? contents[key].filter(Boolean) : [];
+            if (!arr.length) return '';
+            return `<div class="space-y-0.5"><div class="text-[10px] font-bold tl-meta-label">${label}</div><ul class="tl-meta-value list-disc pl-4 space-y-0.5">${arr.map(item => `<li>${escapeAttr(item)}</li>`).join('')}</ul></div>`;
+          })
+          .filter(Boolean);
+        return blocks.length ? `<div class="space-y-1.5">${blocks.join('')}</div>` : '';
+      }
+      return `<span class="tl-meta-value">${escapeAttr(contents)}</span>`;
+    }
+
+    function buildSummaryHtml(sub) {
+      const contentsHtml = formatContentsGroups(sub.contents);
 
       const rows = [
         sub.period ? `<div class="flex gap-2"><span class="tl-meta-label shrink-0 w-9">期間</span><span class="tl-meta-value">${escapeAttr(sub.period)}</span></div>` : '',
@@ -825,7 +1088,12 @@
       const base = TIMELINE_EVENTS
         .map((ev, origIdx) => ({ ...ev, origIdx }))
         .filter(ev => filterYear === 'ALL' || ev.year === filterYear)
-        .map(ev => currentFilterGenre === 'ALL' ? ev : { ...ev, items: ev.items.filter(sub => (sub.genre || 'その他') === currentFilterGenre) })
+        .map(ev => currentFilterGenre === 'ALL'
+          ? ev
+          : {
+              ...ev,
+              items: ev.items.filter(sub => getItemGenres(sub).includes(currentFilterGenre))
+            })
         .filter(ev => ev.items.length > 0);
 
       const toTime = (str) => { const [y, m, d] = str.split('/').map(Number); return new Date(y, m - 1, d).getTime(); };
@@ -859,8 +1127,14 @@
           : '';
 
         const entriesHtml = ev.items.map((sub, subIdx) => {
-          const genreBadge = `<span class="tl-genre-badge px-2 py-0.5 rounded-full text-[10px] font-bold">${escapeAttr(sub.genre || 'その他')}</span>`;
-          const tagsHtml = (sub.tags || []).map(t => `<span class="support-badge px-2 py-0.5 rounded-full text-[10px] font-medium border">${escapeAttr(t)}</span>`).join('');
+          const genreBadge = getItemGenres(sub)
+            .map(g => `<span class="tl-genre-badge px-2 py-0.5 rounded-full text-[10px] font-bold">${escapeAttr(g)}</span>`)
+            .join('');
+          const hiddenTags = new Set(['販売', '一般', '受注', '予約', '抽選', 'プライズ', '非売品']);
+          const tagsHtml = (sub.tags || [])
+            .filter(t => !hiddenTags.has(t))
+            .map(t => `<span class="support-badge px-2 py-0.5 rounded-full text-[10px] font-medium border">${escapeAttr(t)}</span>`)
+            .join('');
           const resolvedVideoId = sub.videoId || extractVideoId(sub.url);
           const ytThumbSrc = resolvedVideoId ? `https://i.ytimg.com/vi/${encodeURIComponent(resolvedVideoId)}/hqdefault.jpg` : '';
           const hasScreenshot = Boolean(sub.img);
@@ -871,10 +1145,10 @@
           let mediaHtml = '';
 
           if (hasScreenshot && hasYtThumb) {
-            const inner = `<img src="${escapeAttr(sub.img)}" alt="${escapeAttr(sub.title)}" loading="lazy" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300" /><div class="tl-pip-thumb"><img src="${escapeAttr(ytThumbSrc)}" alt="" loading="lazy" class="w-full h-full object-cover" /></div><span class="absolute bottom-2 right-2 px-2 py-0.5 rounded-md text-[10px] font-bold bg-black/75 text-white">YouTube ↗</span>`;
+            const inner = `<img src="${escapeAttr(sub.img)}" alt="${escapeAttr(sub.title)}" loading="lazy" class="w-full h-full object-contain bg-black/25 group-hover:scale-[1.03] transition-transform duration-300" /><div class="tl-pip-thumb"><img src="${escapeAttr(ytThumbSrc)}" alt="" loading="lazy" class="w-full h-full object-cover" /></div><span class="absolute bottom-2 right-2 px-2 py-0.5 rounded-md text-[10px] font-bold bg-black/75 text-white">YouTube ↗</span>`;
             mediaHtml = sub.url ? `<a href="${escapeAttr(sub.url)}" target="_blank" rel="noopener noreferrer" class="group relative block w-full h-full overflow-hidden">${inner}</a>` : inner;
           } else if (hasScreenshot) {
-            const imgEl = `<img src="${escapeAttr(sub.img)}" alt="${escapeAttr(sub.title)}" loading="lazy" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300" />`;
+            const imgEl = `<img src="${escapeAttr(sub.img)}" alt="${escapeAttr(sub.title)}" loading="lazy" class="w-full h-full object-contain bg-black/25 group-hover:scale-[1.03] transition-transform duration-300" />`;
             mediaHtml = sub.url ? `<a href="${escapeAttr(sub.url)}" target="_blank" rel="noopener noreferrer" class="group relative block w-full h-full overflow-hidden">${imgEl}</a>` : imgEl;
           } else if (hasYtThumb) {
             const imgEl = `<img src="${escapeAttr(ytThumbSrc)}" alt="${escapeAttr(sub.title)}" loading="lazy" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300" />`;
