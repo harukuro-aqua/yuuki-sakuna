@@ -417,8 +417,43 @@
     function normalizeProductKubun(kind) {
       const k = String(kind || '').trim();
       if (!k) return '';
-      if (k === '特典・景品' || k.startsWith('特典')) return '特典';
-      return k;
+      if (k === 'セット' || k === '単品' || k === '特典') return k;
+      return '';
+    }
+
+    const BREAKDOWN_BUCKETS = [
+      { key: 'single', label: '単品' },
+      { key: 'set',    label: 'セット' },
+      { key: 'bonus',  label: '特典' },
+      { key: 'food',   label: 'コラボフード・ドリンク' },
+    ];
+
+    function bucketPlanItems(items) {
+      const buckets = {
+        single: [],
+        set: [],
+        bonus: [],
+        food: [],
+      };
+      items.forEach(it => {
+        const kind = String(it.kind || '').trim();
+        if (kind === 'コラボフード・ドリンク') {
+          buckets.food.push(it);
+        } else if (kind === '単品') {
+          buckets.single.push(it);
+        } else if (kind === 'セット') {
+          buckets.set.push(it);
+        } else if (kind === '特典') {
+          buckets.bonus.push(it);
+        }
+      });
+      return BREAKDOWN_BUCKETS
+        .map(b => ({ ...b, items: buckets[b.key] }))
+        .filter(b => b.items.length > 0);
+    }
+
+    function getVisiblePlanItems(items) {
+      return bucketPlanItems(items).flatMap(b => b.items);
     }
 
     function fmtPrice(val, isLottery = false) {
@@ -528,7 +563,7 @@
       return unique.length === 1 ? unique[0] : '価格要確認';
     }
 
-    function renderPlanBreakdownHtml(planId, items, isLottery) {
+    function renderSeriesRowsHtml(planId, items, isLottery) {
       const sortedItems = [...items].sort((a, b) => {
         const diff = compareSortOrder(a.sortOrder, b.sortOrder);
         if (diff !== 0) return diff;
@@ -555,6 +590,18 @@
           </li>
         `;
       }).join('');
+    }
+
+    function renderPlanBreakdownHtml(planId, visibleBuckets, isLottery) {
+      return visibleBuckets.map((b, bIdx) => `
+        <div class="${bIdx > 0 ? 'pt-2 tl-divider' : ''} space-y-1">
+          <div class="flex items-center justify-between text-[10px] font-bold tl-meta-label">
+            <span>${esc(b.label)}</span>
+            <span class="tabular-nums">${b.items.length}点</span>
+          </div>
+          <ul class="space-y-1">${renderSeriesRowsHtml(planId, b.items, isLottery)}</ul>
+        </div>
+      `).join('');
     }
 
     function renderGroupedItemsHtml(items, isLottery, isModal = false) {
@@ -588,6 +635,20 @@
           </div>
         `;
       }).join('');
+    }
+
+    function renderModalItemsHtml(items, isLottery) {
+      const buckets = bucketPlanItems(items);
+      if (!buckets.length) return '';
+      return buckets.map((b, bIdx) => `
+        <div class="${bIdx > 0 ? 'pt-2.5 tl-divider' : ''} space-y-1.5">
+          <div class="flex items-center justify-between text-[11px] font-bold tl-meta-label">
+            <span>${esc(b.label)}</span>
+            <span class="tabular-nums">${b.items.length}点</span>
+          </div>
+          ${renderGroupedItemsHtml(b.items, isLottery, true)}
+        </div>
+      `).join('');
     }
 
     function formatShippingRow(text) {
@@ -663,7 +724,7 @@
           .map(p => p.genre)
           .filter(Boolean)
       ));
-      const preferredOrder = ['アクスタ', '缶バッジ', 'キーホルダー', 'タペストリー', 'ぬいぐるみ', 'アパレル', 'ステッカー', '食品', 'CD', 'その他'];
+      const preferredOrder = ['アクスタ', '缶バッジ', 'キーホルダー', 'タペストリー', 'ぬいぐるみ', 'アパレル', 'ステッカー', '食品・飲料', 'CD', 'その他'];
       rawGenres.sort((a, b) => {
         if (a === 'その他') return 1;
         if (b === 'その他') return -1;
@@ -798,7 +859,7 @@
     function planMatches(p) {
       if (state.year !== 'ALL' && p.year !== state.year) return false;
       if (state.q) {
-        const items = PRODUCTS_BY_PLAN[p.id] || [];
+        const items = getVisiblePlanItems(PRODUCTS_BY_PLAN[p.id] || []);
         const hay = [
           p.title,
           p.desc,
@@ -847,7 +908,9 @@
 
         container.className = 'grid grid-cols-1 md:grid-cols-2 gap-4 items-start';
         container.innerHTML = list.map(p => {
-          const items = PRODUCTS_BY_PLAN[p.id] || [];
+          const rawItems = PRODUCTS_BY_PLAN[p.id] || [];
+          const buckets = bucketPlanItems(rawItems);
+          const visibleItems = buckets.flatMap(b => b.items);
           const isLottery = /くじ/.test(p.title);
           const mediaHtml = p.img
             ? `<button type="button" onclick="openPlanModal('${p.id}')" class="ph-box relative w-full aspect-[16/9] overflow-hidden cursor-pointer block text-left">
@@ -856,7 +919,7 @@
             : '';
 
           const shipRow = formatShippingRow(p.shipping);
-          const breakdownHtml = renderPlanBreakdownHtml(p.id, items, isLottery);
+          const breakdownHtml = renderPlanBreakdownHtml(p.id, buckets, isLottery);
 
           return `
             <article class="glass-card rounded-2xl overflow-hidden flex flex-col">
@@ -874,13 +937,13 @@
                   ${shipRow ? `<div class="flex gap-2"><span class="tl-meta-label shrink-0 w-9">${esc(shipRow.label)}</span><span class="tl-title">${esc(shipRow.value)}</span></div>` : ''}
                   ${p.venue ? `<div class="flex gap-2"><span class="tl-meta-label shrink-0 w-9">場所</span><span class="tl-title">${esc(p.venue)}</span></div>` : ''}
                 </div>
-                ${items.length ? `
+                ${visibleItems.length ? `
                   <div class="summary-box rounded-xl px-3 py-2.5 space-y-1.5">
                     <div class="text-[11px] font-bold tl-accent flex items-center justify-between">
                       <span>内訳</span>
-                      <span class="text-[10px] tl-meta-label tabular-nums">${items.length}点</span>
+                      <span class="text-[10px] tl-meta-label tabular-nums">${visibleItems.length}点</span>
                     </div>
-                    <ul class="space-y-1 pt-1 tl-divider">${breakdownHtml}</ul>
+                    <div class="space-y-2 pt-1 tl-divider">${breakdownHtml}</div>
                   </div>
                 ` : ''}
               </div>
@@ -971,7 +1034,7 @@
     window.openPlanModal = function (pid) {
       const p = PLAN_MAP[pid];
       if (!p) return;
-      const items = PRODUCTS_BY_PLAN[pid] || [];
+      const visibleItems = getVisiblePlanItems(PRODUCTS_BY_PLAN[pid] || []);
       const isLottery = /くじ/.test(p.title);
       const shipRow = formatShippingRow(p.shipping);
       const linkButtons = [...p.urls, ...p.xUrls].map(u => `
@@ -994,14 +1057,14 @@
             ${p.venue ? `<div class="flex gap-2"><span class="tl-meta-label shrink-0 w-12">場所</span><span class="tl-title">${esc(p.venue)}</span></div>` : ''}
             ${p.bonus ? `<div class="flex gap-2"><span class="tl-meta-label shrink-0 w-12">特典</span><span class="tl-title">${esc(p.bonus)}</span></div>` : ''}
           </div>
-          ${items.length ? `
+          ${visibleItems.length ? `
             <div class="space-y-1.5">
               <div class="text-xs font-bold tl-accent flex items-center justify-between">
                 <span>収録アイテム</span>
-                <span class="text-[11px] tl-meta-label tabular-nums">${items.length}点</span>
+                <span class="text-[11px] tl-meta-label tabular-nums">${visibleItems.length}点</span>
               </div>
-              <div class="summary-box rounded-xl p-3 space-y-1.5">
-                ${renderGroupedItemsHtml(items, isLottery, true)}
+              <div class="summary-box rounded-xl p-3 space-y-2.5">
+                ${renderModalItemsHtml(visibleItems, isLottery)}
               </div>
             </div>
           ` : ''}
