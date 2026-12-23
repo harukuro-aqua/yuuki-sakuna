@@ -12,15 +12,15 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>さくたん グッズデータベース🎀🐾</title>
-  <meta name="description" content="結城さくなの公式グッズ・コラボ・プライズ・特典を企画別・商品別に探せるデータベースです。" />
+  <meta name="description" content="さくたんの公式グッズ・コラボグッズ・特典などを企画別・商品別に探せるデータベースです。" />
 
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://harukuro-aqua.github.io/yuuki-sakuna/sakuna-goods-database.html" />
   <meta property="og:title" content="さくたん グッズデータベース🎀🐾" />
-  <meta property="og:description" content="結城さくなの公式グッズ・コラボ・プライズ・特典を企画別・商品別に探せるデータベースです。" />
+  <meta property="og:description" content="さくたんの公式グッズ・コラボグッズ・特典などを企画別・商品別に探せるデータベースです。" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="さくたん グッズデータベース🎀🐾" />
-  <meta name="twitter:description" content="結城さくなの公式グッズ・コラボ・プライズ・特典を企画別・商品別に探せるデータベースです。" />
+  <meta name="twitter:description" content="さくたんの公式グッズ・コラボグッズ・特典などを企画別・商品別に探せるデータベースです。" />
 
   <link rel="icon" type="image/png" href="favicon.png" />
   <link rel="apple-touch-icon" href="favicon.png" />
@@ -281,7 +281,7 @@
           <span>非公式ファンサイト</span>
         </span>
         <h1 class="font-maru text-2xl sm:text-4xl font-bold tl-title leading-snug mb-2">さくたん グッズデータベース🎀🐾</h1>
-        <p class="text-xs sm:text-base tl-note leading-relaxed">公式グッズ・コラボ・プライズ・特典を企画別／商品別にまとめています。画像は順次追加予定です。</p>
+        <p class="text-xs sm:text-base tl-note leading-relaxed">さくたんの公式グッズ・コラボグッズ・特典などを企画別・商品別に探せるデータベースです。画像や情報は準備できたら追加する予定。</p>
       </div>
     </header>
 
@@ -291,8 +291,8 @@
       <section class="glass-card rounded-2xl p-3.5 sm:p-4 space-y-3">
         <div class="flex flex-col sm:flex-row sm:items-center gap-2.5 justify-between">
           <div class="inline-flex rounded-full p-1 summary-box self-start">
-            <button type="button" id="viewPlansBtn" class="filter-btn active px-3.5 py-1 rounded-full text-xs sm:text-sm font-bold cursor-pointer whitespace-nowrap">企画一覧（--）</button>
-            <button type="button" id="viewProductsBtn" class="filter-btn px-3.5 py-1 rounded-full text-xs sm:text-sm font-bold cursor-pointer whitespace-nowrap">商品一覧（---）</button>
+            <button type="button" id="viewPlansBtn" class="filter-btn active px-3.5 py-1 rounded-full text-xs sm:text-sm font-bold cursor-pointer whitespace-nowrap">企画一覧（0）</button>
+            <button type="button" id="viewProductsBtn" class="filter-btn px-3.5 py-1 rounded-full text-xs sm:text-sm font-bold cursor-pointer whitespace-nowrap">商品一覧（0）</button>
           </div>
 
           <div class="flex items-center gap-2 flex-1 sm:max-w-[440px]">
@@ -757,17 +757,27 @@
     }
 
     function updateSummaryStats() {
-      const catalogCount = PRODUCTS.filter(p => p.kind !== 'セット').length;
+      const catalogProducts = PRODUCTS.filter(p => p.kind !== 'セット');
       const orderCount = PLANS.filter(p => p.form === '受注' || p.form === '予約').length;
       const eventCount = PLANS.filter(p => /POP-UP|ROUND1|アニメイト|すいぞくかん|推し旅/.test(p.title)).length;
+
+      const singleCount = catalogProducts.filter(p => String(p.kind || '').trim() === '単品').length;
+      const setCount = PRODUCTS.filter(p => String(p.kind || '').trim() === 'セット').length;
+      const bonusCount = catalogProducts.filter(p => normalizeProductKubun(p.kind) === '特典').length;
+      const foodCount = catalogProducts.filter(p => String(p.kind || '').trim() === 'コラボフード・ドリンク').length;
+
       document.getElementById('summaryStats').innerHTML = [
         ['総企画数', PLANS.length, '件'],
-        ['総アイテム数', catalogCount, '点'],
+        ['総アイテム数', catalogCount = catalogProducts.length, '点'],
         ['受注・予約', orderCount, '件'],
         ['イベント・店舗', eventCount, '件'],
+        ['単品', singleCount, '点'],
+        ['セット', setCount, '点'],
+        ['特典', bonusCount, '点'],
+        ['コラボフード・ドリンク', foodCount, '点'],
       ].map(([label, num, unit]) => `
         <div class="glass-card rounded-xl px-3.5 py-2.5 flex items-baseline justify-between gap-2">
-          <div class="text-xs tl-meta-label font-medium truncate">${label}</div>
+          <div class="text-[11px] sm:text-xs tl-meta-label font-medium truncate">${label}</div>
           <div class="font-maru text-lg sm:text-2xl font-bold tl-title leading-tight tabular-nums shrink-0">${num}<span class="text-xs font-normal tl-note ml-0.5">${unit}</span></div>
         </div>
       `).join('');
