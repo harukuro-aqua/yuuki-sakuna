@@ -437,6 +437,17 @@
           <span>メニュー</span>
         </button>
 
+        <div id="sitemapFloatMenu" class="float-menu hidden absolute right-0 mt-2 w-fit min-w-[240px] rounded-2xl p-2 backdrop-blur-md shadow-xl z-30 space-y-1 text-xs sm:text-sm">
+          <a href="index.html" aria-current="page" class="flex items-center justify-between gap-3 px-3 py-2 rounded-xl font-bold text-white bg-[#cd87b9] whitespace-nowrap"><span>さくたん 応援ポータル🎀🐾</span><span class="text-[10px] shrink-0">表示中</span></a>
+          <a href="sakuna-profile.html" class="flex items-center justify-between gap-3 px-3 py-2 rounded-xl font-medium tl-note hover:bg-[#cd87b9]/15 transition whitespace-nowrap"><span>さくたん 紹介🎀🐾</span></a>
+          <a href="sakuna-history.html" class="flex items-center justify-between gap-3 px-3 py-2 rounded-xl font-medium tl-note hover:bg-[#cd87b9]/15 transition whitespace-nowrap"><span>さくたん ヒストリー🎀🐾</span></a>
+          <a href="sakuna-ch-database.html" class="flex items-center justify-between gap-3 px-3 py-2 rounded-xl font-medium tl-note hover:bg-[#cd87b9]/15 transition whitespace-nowrap"><span>さくたん チャンネルデータベース🎀🐾</span></a>
+          <a href="yuuki-sakuna-utawaku-list.html" class="flex items-center justify-between gap-3 px-3 py-2 rounded-xl font-medium tl-note hover:bg-[#cd87b9]/15 transition whitespace-nowrap"><span>さくたん 歌枠リスト🎀🐾</span></a>
+          <a href="sakuna-ch-analytics.html" class="flex items-center justify-between gap-3 px-3 py-2 rounded-xl font-medium tl-note hover:bg-[#cd87b9]/15 transition whitespace-nowrap"><span>さくたん 配信まとめ🎀🐾</span></a>
+          <a href="sakuna-goods-database.html" class="flex items-center justify-between gap-3 px-3 py-2 rounded-xl font-medium tl-note hover:bg-[#cd87b9]/15 transition whitespace-nowrap"><span>さくたん グッズデータベース🎀🐾</span></a>
+          <a href="sakuna-gourmet.html" class="flex items-center justify-between gap-3 px-3 py-2 rounded-xl font-medium tl-note hover:bg-[#cd87b9]/15 transition whitespace-nowrap"><span>さくたん 推し飯・グルメメモ🎀🐾</span></a>
+          <a href="special-posts.html" class="flex items-center justify-between gap-3 px-3 py-2 rounded-xl font-medium tl-note hover:bg-[#cd87b9]/15 transition whitespace-nowrap"><span>さくたん 特別な節目の投稿まとめ 🎀🐾</span></a>
+        </div>
         <div
           id="sitemapFloatMenu"
           class="hidden absolute right-0 mt-2 w-fit min-w-[240px] rounded-2xl p-2 bg-[#261621]/95 backdrop-blur-md border border-[#cd87b9]/35 shadow-xl z-30 space-y-1 text-xs sm:text-sm"
@@ -647,14 +658,14 @@
         data-filter="all"
         class="filter-btn active shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-medium border border-white/15 bg-white/5 text-[#f3d7eb] hover:bg-white/10 transition cursor-pointer"
       >
-        すべて表示 (11)
+        すべて表示 (13)
       </button>
       <button
         type="button"
         data-filter="archive"
         class="filter-btn shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-medium border border-white/15 bg-white/5 text-[#f3d7eb] hover:bg-white/10 transition cursor-pointer"
       >
-        制作リスト (5)
+        制作リスト (7)
       </button>
       <button
         type="button"
@@ -795,6 +806,78 @@
               </h3>
               <p class="text-xs sm:text-sm text-[#f3d7eb]/80 mt-1 leading-relaxed">
                 さくたんのYouTubeチャンネル「Sakuna Ch. 結城さくな」（※メン限除く）の配信内容を元に集計・分析したデータまとめ
+              </p>
+            </div>
+          </a>
+
+          <!-- 【カード】グッズデータベース -->
+          <a
+            href="sakuna-goods-database.html"
+            class="glass-card group overflow-hidden rounded-2xl flex flex-col sm:flex-row"
+          >
+            <div class="relative w-full sm:w-56 shrink-0 overflow-hidden bg-[#261722] border-b sm:border-b-0 sm:border-r border-white/10 flex items-center justify-center py-2 sm:py-0">
+              <img
+                src="list-goods.jpg"
+                alt="さくたん グッズデータベース プレビュー"
+                loading="lazy"
+                onerror="this.style.display='none'"
+                class="max-h-28 sm:max-h-none w-auto sm:w-full h-auto object-contain group-hover:scale-105 transition-transform duration-300"
+              />
+            </div>
+
+            <div class="flex-1 min-w-0 p-4 sm:p-6 flex flex-col justify-center">
+              <div class="flex items-center justify-between gap-2 mb-1.5">
+                <span class="inline-block px-2.5 py-0.5 rounded-md text-[11px] font-semibold bg-[#cd87b9]/25 text-[#f3d7eb] border border-[#cd87b9]/40">
+                  データベース・まとめ
+                </span>
+                <span class="text-[#f3d7eb]/50 group-hover:text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                  </svg>
+                </span>
+              </div>
+
+              <h3 class="font-maru text-base sm:text-xl font-bold text-white group-hover:text-[#f3d7eb] transition-colors">
+                さくたん グッズデータベース 🎀🐾
+              </h3>
+              <p class="text-xs sm:text-sm text-[#f3d7eb]/80 mt-1 leading-relaxed">
+                さくたんの公式グッズ・コラボグッズ・特典などを企画別・商品別に探せるデータベース
+              </p>
+            </div>
+          </a>
+
+          <!-- 【カード】ヒストリー -->
+          <a
+            href="sakuna-history.html"
+            class="glass-card group overflow-hidden rounded-2xl flex flex-col sm:flex-row"
+          >
+            <div class="relative w-full sm:w-56 shrink-0 overflow-hidden bg-[#261722] border-b sm:border-b-0 sm:border-r border-white/10 flex items-center justify-center py-2 sm:py-0">
+              <img
+                src="list-history.jpg"
+                alt="さくたん ヒストリー プレビュー"
+                loading="lazy"
+                onerror="this.style.display='none'"
+                class="max-h-28 sm:max-h-none w-auto sm:w-full h-auto object-contain group-hover:scale-105 transition-transform duration-300"
+              />
+            </div>
+
+            <div class="flex-1 min-w-0 p-4 sm:p-6 flex flex-col justify-center">
+              <div class="flex items-center justify-between gap-2 mb-1.5">
+                <span class="inline-block px-2.5 py-0.5 rounded-md text-[11px] font-semibold bg-[#cd87b9]/25 text-[#f3d7eb] border border-[#cd87b9]/40">
+                  年表・まとめ
+                </span>
+                <span class="text-[#f3d7eb]/50 group-hover:text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                  </svg>
+                </span>
+              </div>
+
+              <h3 class="font-maru text-base sm:text-xl font-bold text-white group-hover:text-[#f3d7eb] transition-colors">
+                さくたん ヒストリー 🎀🐾
+              </h3>
+              <p class="text-xs sm:text-sm text-[#f3d7eb]/80 mt-1 leading-relaxed">
+                デビューから現在までのさくたんの歩みを振り返る年表
               </p>
             </div>
           </a>
