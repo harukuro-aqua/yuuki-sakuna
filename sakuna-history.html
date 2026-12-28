@@ -1177,11 +1177,13 @@
           let mediaHtml = '';
 
           if (hasScreenshot && hasYtThumb) {
-            const inner = `<img src="${escapeAttr(sub.img)}" alt="${escapeAttr(sub.title)}" loading="lazy" class="w-full h-full object-contain bg-black/25 group-hover:scale-[1.03] transition-transform duration-300" /><div class="tl-pip-thumb"><img src="${escapeAttr(ytThumbSrc)}" alt="" loading="lazy" class="w-full h-full object-cover" /></div><span class="absolute bottom-2 right-2 px-2 py-0.5 rounded-md text-[10px] font-bold bg-black/75 text-white">YouTube ↗</span>`;
-            mediaHtml = sub.url ? `<a href="${escapeAttr(sub.url)}" target="_blank" rel="noopener noreferrer" class="group relative block w-full h-full overflow-hidden">${inner}</a>` : inner;
+            wrapperClass = 'relative w-full overflow-hidden bg-black/25';
+            const inner = `<img src="${escapeAttr(sub.img)}" alt="${escapeAttr(sub.title)}" loading="lazy" class="w-full h-auto block group-hover:scale-[1.03] transition-transform duration-300" /><div class="tl-pip-thumb"><img src="${escapeAttr(ytThumbSrc)}" alt="" loading="lazy" class="w-full h-full object-cover" /></div><span class="absolute bottom-2 right-2 px-2 py-0.5 rounded-md text-[10px] font-bold bg-black/75 text-white">YouTube ↗</span>`;
+            mediaHtml = sub.url ? `<a href="${escapeAttr(sub.url)}" target="_blank" rel="noopener noreferrer" class="group relative block w-full overflow-hidden">${inner}</a>` : inner;
           } else if (hasScreenshot) {
-            const imgEl = `<img src="${escapeAttr(sub.img)}" alt="${escapeAttr(sub.title)}" loading="lazy" class="w-full h-full object-contain bg-black/25 group-hover:scale-[1.03] transition-transform duration-300" />`;
-            mediaHtml = sub.url ? `<a href="${escapeAttr(sub.url)}" target="_blank" rel="noopener noreferrer" class="group relative block w-full h-full overflow-hidden">${imgEl}</a>` : imgEl;
+            wrapperClass = 'relative w-full overflow-hidden bg-black/25';
+            const imgEl = `<img src="${escapeAttr(sub.img)}" alt="${escapeAttr(sub.title)}" loading="lazy" class="w-full h-auto block group-hover:scale-[1.03] transition-transform duration-300" />`;
+            mediaHtml = sub.url ? `<a href="${escapeAttr(sub.url)}" target="_blank" rel="noopener noreferrer" class="group relative block w-full overflow-hidden">${imgEl}</a>` : imgEl;
           } else if (hasYtThumb) {
             const imgEl = `<img src="${escapeAttr(ytThumbSrc)}" alt="${escapeAttr(sub.title)}" loading="lazy" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300" />`;
             mediaHtml = sub.url ? `<a href="${escapeAttr(sub.url)}" target="_blank" rel="noopener noreferrer" class="group relative block w-full h-full overflow-hidden">${imgEl}<span class="absolute bottom-2 right-2 px-2 py-0.5 rounded-md text-[10px] font-bold bg-black/75 text-white">YouTube ↗</span></a>` : imgEl;
